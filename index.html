@@ -3812,7 +3812,7 @@ class Component extends DCLogic {
     checkItems.forEach(x => { x.ovSeg = x.done ? '#9dde4c' : (x.wait ? '#93a8b2' : '#d0dade'); });
     const ovOpen = checkItems.filter(x => !x.done);
     const ovNextItem = ovOpen.find(x => x.label !== 'Vertrag zustimmen') || ovOpen[0] || null;
-    const tabBar = isMobile && !!st.loggedIn && (st.role || 'mitarbeiter') === 'mitarbeiter' && area !== 'ag' && area !== 'haendlerportal' && area !== 'login';
+    const tabBar = isMobile && !!st.loggedIn && (st.role || 'mitarbeiter') === 'mitarbeiter' && area !== 'ag' && area !== 'haendlerportal' && area !== 'login' && !(area === 'leasing' && st.section === 'antrag' && ['freigabe', 'warenkorb', 'zusatz', 'vertrag'].includes(st.step));
 
     const kColors = { freigabe: '#B0E572', warenkorb: '#FFFA65', zusatz: '#2B373D', vertrag: '#FFBCDF' }; const kFg = { freigabe: '#2B373D', warenkorb: '#2B373D', zusatz: '#ffffff', vertrag: '#2B373D' };
     const kSel = (this.offers || []).find(o => o.id === st.selectedOfferId) || null;
