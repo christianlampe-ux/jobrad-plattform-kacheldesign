@@ -521,42 +521,40 @@
   <div style="{{ leasingWrap }}">
     <div style="{{ leasingContent }}">
   <sc-if value="{{ isUebersicht }}">
-    <div style="animation:fadeIn .2s ease">
+    <div style="animation:fadeIn .2s ease;margin:-20px calc(-1 * {{ kPadX }}) -8px">
 
-      <div style="position:relative;border-bottom:1px solid #e2efce;background:#f4faec;overflow:hidden">
-        <div style="position:relative;max-width:1200px;margin:0 auto;padding:64px {{ padX }}px 68px;display:grid;grid-template-columns: {{ heroCols }};gap:56px;align-items:center">
+      <div style="position:relative;line-height:0"><image-slot id="hero-photo" shape="rect" fit="cover" placeholder="Lifestyle-Foto" style="display:block;width:100%;height: {{ heroPhotoH }}"></image-slot></div>
+      <div style="position:relative;background:#B0E572;overflow:hidden">
+        <div style="position:relative;max-width:1200px;margin:0 auto;padding: {{ heroPad }};display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center">
           <div>
-            <h1 style="font-size: {{ heroTitleSize }}px;line-height:1.02;font-weight:700;letter-spacing:-0.038em;margin:0 0 18px">Du und wir:<br>Team Fahrrad</h1>
-            <p style="font-size:18px;line-height:1.5;color:#485e68;margin:0 0 30px;max-width:460px">Jetzt Fahrrad leasen und sparen, fit bleiben und nachhaltig mobil sein.</p>
+            <h1 style="font-size: {{ heroTitleSize }}px;line-height:1.08;font-weight:700;letter-spacing:-0.01em;margin:0 0 14px;color:#2B373D;max-width:900px">Du und wir:<br>Team Fahrrad</h1>
+            <p style="font-size: {{ heroSubSize }}px;line-height:1.35;color:#2B373D;margin:0 0 26px;max-width:760px">Jetzt Fahrrad leasen und sparen, fit bleiben und nachhaltig mobil sein.</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
               <button onClick="{{ heroCta.go }}" style="background:#2B373D;color:#fff;border:none;border-radius:999px;padding:14px 26px;font:600 15px Calmetta;cursor:pointer" style-hover="background:#29363c">{{ heroCta.label }}</button>
             </div>
             <sc-if value="{{ heroCta.hint }}">
-              <p style="display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.55;color:#57737e;margin:0 0 32px;max-width:460px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f9c0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>{{ heroCta.hint }}</p>
+              <p style="display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.55;color:#2B373D;margin:0 0 8px;max-width:620px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>{{ heroCta.hint }}</p>
             </sc-if>
             <div style="margin:4px 0 24px;max-width:480px"><sc-if value="{{ startApprMsg }}"><div style="max-width:720px;text-align:left;display:flex;flex-direction:column;gap:12px"><div role="alert" style="display:flex;gap:12px;align-items:flex-start;padding:12px 8px 14px 12px;background:#ffedeb;border:1px solid #db0a0a"><span style="flex:none;display:flex"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#db0a0a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7v6M12 16.5h.01"></path></svg></span><div style="flex:1;min-width:0;padding-top:2px"><div style="font:500 17px/1.4 Calmetta;color:#2B373D">Freigabe abgelehnt</div><div style="font:400 16px/1.6 Calmetta;color:#2B373D;margin-top:8px">Die von dir angefragte Freigabe für das Fahrrad-Leasing wurde nicht genehmigt. Bitte melde dich bei der zuständigen Ansprechperson in deinem Unternehmen, um die Ablehnung zu klären.</div></div><button onClick="{{ hideRejHint }}" aria-label="Hinweis schließen" style="flex:none;width:36px;height:36px;margin-top:-4px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#2B373D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div><button onClick="{{ requestApproval }}" style="align-self:flex-start;border:none;border-radius:128px;min-height:44px;padding:6px 20px;font:400 16px Calmetta;cursor:pointer;background:#1f2a2f;color:#fff;align-self:flex-start;width:auto;flex:none;min-width:min(240px,100%);max-width:100%;padding-left:28px;padding-right:28px" style-hover="background:#000">Freigabe erneut anfragen</button></div></sc-if><sc-if value="{{ startApprMsg }}"><div style="max-width:720px;text-align:left"><div role="status" style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#FFF1F8;border-left:4px solid #FFBCDF;border-radius:2px"><span style="flex:none;color:#2B373D;margin-top:1px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span><div style="flex:1;min-width:0"><div style="font:600 16px/1.4 Calmetta;color:#2B373D">Freigabe angefragt am {{ waitDate }}</div><div style="font:400 15px/1.5 Calmetta;color:#2B373D;margin-top:4px">Dein Unternehmen prüft gerade deine Anfrage – du musst nichts tun. Wir sagen dir Bescheid, sobald es Neuigkeiten gibt.</div></div></div></div></sc-if></div>
           </div>
-          <div style="position:relative">
-            <image-slot id="hero-photo" shape="rounded" radius="22" fit="cover" placeholder="Lifestyle-Foto" style="width:100%;height:{{ heroImgH }}px"></image-slot>
-          </div>
         </div>
       </div>
 
-      <div style="border-bottom:1px solid #e2efce;background:#fbfdf5">
-        <div style="max-width:1200px;margin:0 auto;padding:20px {{ padX }}px;display:grid;grid-template-columns: {{ trustCols }};gap:16px 28px">
-          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:10px;background:#e7f7d4;color:#267b00;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><div><div style="font-size:14px;font-weight:600;color:#2B373D">0 € Anzahlung</div><div style="font-size:12px;color:#57737e">Bequem über die Gehaltsabrechnung</div></div></div>
-          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:10px;background:#e7f7d4;color:#267b00;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div><div style="font-size:14px;font-weight:600;color:#2B373D">Versicherung &amp; Service</div><div style="font-size:12px;color:#57737e">Rundum-Schutz inklusive</div></div></div>
-          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:10px;background:#e7f7d4;color:#267b00;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span><div><div style="font-size:14px;font-weight:600;color:#2B373D">Steuerlich gefördert</div><div style="font-size:12px;color:#57737e">Meist günstiger als Barkauf</div></div></div>
-          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:10px;background:#e7f7d4;color:#267b00;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><div><div style="font-size:14px;font-weight:600;color:#2B373D">Fachhändler in deiner Nähe</div><div style="font-size:12px;color:#57737e">Deutschlandweites Netzwerk</div></div></div>
+      <div style="background:#2B373D">
+        <div style="max-width:1200px;margin:0 auto;padding:28px {{ padX }}px;display:grid;grid-template-columns: {{ trustCols }};gap:20px 28px">
+          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:999px;background:#B0E572;color:#2B373D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><div><div style="font-size:15px;font-weight:600;color:#B0E572">0 € Anzahlung</div><div style="font-size:13px;color:#d0dade">Bequem über die Gehaltsabrechnung</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:999px;background:#B0E572;color:#2B373D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div><div style="font-size:15px;font-weight:600;color:#B0E572">Versicherung &amp; Service</div><div style="font-size:13px;color:#d0dade">Rundum-Schutz inklusive</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:999px;background:#B0E572;color:#2B373D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span><div><div style="font-size:15px;font-weight:600;color:#B0E572">Steuerlich gefördert</div><div style="font-size:13px;color:#d0dade">Meist günstiger als Barkauf</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:34px;height:34px;border-radius:999px;background:#B0E572;color:#2B373D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><div><div style="font-size:15px;font-weight:600;color:#B0E572">Fachhändler in deiner Nähe</div><div style="font-size:13px;color:#d0dade">Deutschlandweites Netzwerk</div></div></div>
         </div>
       </div>
 
-      <div style="max-width:1200px;margin:0 auto;padding:56px {{ padX }}px">
+      <div style="background:#FFBCDF"><div style="max-width:1200px;margin:0 auto;padding: {{ bandPad }}">
         <div style="display:grid;grid-template-columns: {{ benefitsCols }};gap:40px;align-items:stretch">
           <div style="display:flex;flex-direction:column">
-            <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#57737e;margin-bottom:10px">Deine Vorteile</span>
-            <h2 style="font-size:32px;font-weight:700;letter-spacing:-0.03em;margin:0 0 12px">Das ist für dich drin</h2>
-            <p style="font-size:16px;line-height:1.55;color:#485e68;margin:0 0 22px;max-width:420px">Natürlich dein Traum-Fahrrad. Schick oder sportlich – ganz nach deinen Wünschen.</p>
+            <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#2B373D;margin-bottom:12px">Deine Vorteile</span>
+            <h2 style="font-size:{{ hXL }}px;font-weight:300;line-height:1.12;letter-spacing:-0.005em;margin:0 0 14px">Das ist für dich drin</h2>
+            <p style="font-size:17px;line-height:1.55;color:#2B373D;margin:0 0 22px;max-width:460px">Natürlich dein Traum-Fahrrad. Schick oder sportlich – ganz nach deinen Wünschen.</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap">
               <button onClick="{{ goKonditionen }}" style="background:#fff;color:#29363c;border:1px solid #b2c1c8;border-radius:999px;padding:12px 22px;font:600 14px Calmetta;cursor:pointer" style-hover="background:#f2f4f5">Deine Konditionen</button>
             </div>
@@ -569,25 +567,25 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:14px">
             <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="3">
-              <div style="background:#fff;border:1px solid #e6ebee;border-radius:2px;padding:20px 22px;transition:border-color .16s ease" style-hover="border-color:#7b94a0">
-                <span style="display:flex;width:44px;height:44px;border-radius:12px;background:#e7f7d4;color:#267b00;align-items:center;justify-content:center;margin-bottom:14px">
+              <div style="background:rgba(255,255,255,0.55);padding:22px 24px;transition:background .16s ease" style-hover="border-color:#7b94a0">
+                <span style="display:flex;width:44px;height:44px;border-radius:999px;background:#2B373D;color:#B0E572;align-items:center;justify-content:center;margin-bottom:14px">
                   <sc-if value="{{ b.isSave }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"></path><path d="M4 14h9"></path><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12a7.9 7.9 0 0 0 7.8 8 7.7 7.7 0 0 0 5.2-2"></path></svg></sc-if>
                   <sc-if value="{{ b.isRide }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg></sc-if>
                   <sc-if value="{{ b.isExtra }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"></path></svg></sc-if>
                 </span>
                 <div style="font-size:17px;font-weight:600;color:#2B373D;margin-bottom:5px">{{ b.title }}</div>
-                <div style="font-size:14px;line-height:1.55;color:#57737e">{{ b.text }}</div>
+                <div style="font-size:14px;line-height:1.55;color:#2B373D">{{ b.text }}</div>
               </div>
             </sc-for>
           </div>
         </div>
-      </div>
+      </div></div>
 
-            <div style="max-width:1200px;margin:0 auto;padding:8px {{ padX }}px 0">
-        <div style="background:#fff;border:1px solid #d0dade;border-radius:2px;padding:{{ padA }}">
-          <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#57737e;margin-bottom:10px">Schnellrechner</span>
-          <h2 style="font-size:30px;font-weight:700;letter-spacing:-0.03em;margin:0 0 8px">Was kostet dein Rad?</h2>
-          <p style="font-size:15px;line-height:1.6;color:#485e68;margin:0 0 24px;max-width:560px">Gib Kaufpreis und Bruttoeinkommen an und sieh sofort deine ungefähre monatliche Belastung und Ersparnis. Die genaue Berechnung machst du im JobRad®-Rechner.</p>
+            <div style="background:#fff"><div style="max-width:1200px;margin:0 auto;padding: {{ bandPad }}">
+        <div style="padding:0">
+          <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#2B373D;margin-bottom:12px">Schnellrechner</span>
+          <h2 style="font-size:{{ hXL }}px;font-weight:300;line-height:1.12;letter-spacing:-0.005em;margin:0 0 12px">Was kostet dein Rad?</h2>
+          <p style="font-size:17px;line-height:1.55;color:#2B373D;margin:0 0 26px;max-width:620px">Gib Kaufpreis und Bruttoeinkommen an und sieh sofort deine ungefähre monatliche Belastung und Ersparnis. Die genaue Berechnung machst du im JobRad®-Rechner.</p>
           <div style="display:grid;grid-template-columns: {{ col2 }};gap:24px 40px">
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px"><label style="font:600 14px Calmetta;color:#29363c">Kaufpreis (inkl. MwSt.)</label><div style="position:relative;width:130px"><input value="{{ quickPrice }}" onInput="{{ handleQuick }}" inputmode="numeric" style="width:100%;height:42px;padding:0 30px 0 12px;border:1px solid #d0dade;border-radius:9px;font:600 14px Calmetta;color:#29363c;text-align:right;outline:none"><span style="position:absolute;top:50%;right:12px;transform:translateY(-50%);pointer-events:none;color:#7b94a0;font:600 13px Calmetta">€</span></div></div>
@@ -609,13 +607,13 @@
           <div style="display:flex;justify-content:center;margin-top:18px"><button onClick="{{ goKosten }}" style="width:{{ halfBtnW }};min-width:min(280px,100%);background:#2B373D;color:#fff;border:none;border-radius:999px;padding:15px;font:600 15px Calmetta;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#29363c">Ausführliche Berechnung beginnen<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div>
           <p style="font-size:12px;color:#7b94a0;margin:12px 0 0;line-height:1.5">Beispielrechnung, Lohnsteuerjahr 2024. Die tatsächliche Ersparnis hängt von deinen steuerlichen Verhältnissen ab. Alle Angaben ohne Gewähr.</p>
         </div>
-      </div>
+      </div></div>
 
-      <div style="max-width:1200px;margin:0 auto;padding:60px {{ padX }}px 0">
-        <div style="display:grid;grid-template-columns: {{ col2 }};gap:20px">
-          <div style="background:#fff;border:1px solid #d0dade;border-radius:2px;padding:28px 30px">
+      <div style="background:#F7F7F7"><div style="max-width:1200px;margin:0 auto;padding: {{ bandPad }}">
+        <div style="display:grid;grid-template-columns: {{ col2 }};gap:0">
+          <div style="background:#fff;padding:32px 32px">
             <div style="font:600 11px Calmetta;letter-spacing:0.06em;text-transform:uppercase;color:#57737e;margin-bottom:6px">Wichtige Daten</div>
-            <h3 style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin:0 0 18px">Vorgaben deiner Organisation</h3>
+            <h3 style="font-size:26px;font-weight:300;letter-spacing:-0.005em;margin:0 0 18px">Vorgaben deiner Organisation</h3>
             <sc-if value="{{ loggedIn }}">
             <div style="display:flex;flex-direction:column">
               <div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #f2f4f5"><span style="font-size:14px;color:#57737e">Arbeitgeberin</span><span style="font-size:14px;font-weight:600;text-align:right">Muster GmbH</span></div>
@@ -635,9 +633,9 @@
             <button onClick="{{ openLogin }}" style="margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#29363c;border:1px solid #b2c1c8;border-radius:999px;padding:11px 20px;font:600 14px Calmetta;cursor:pointer" style-hover="background:#f2f4f5">Anmelden &amp; Konditionen sehen<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
             </sc-if>
           </div>
-          <div style="position:relative;background:#2B373D;border-radius:2px;padding:30px 32px;overflow:hidden;display:flex;flex-direction:column;justify-content:center">
+          <div style="position:relative;background:#2B373D;padding:32px 32px;overflow:hidden;display:flex;flex-direction:column;justify-content:center">
             
-            <h3 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#fff;margin:0 0 10px;position:relative">Kontakt bei Rückfragen</h3>
+            <h3 style="font-size:26px;font-weight:300;letter-spacing:-0.005em;color:#B0E572;margin:0 0 12px;position:relative">Kontakt bei Rückfragen</h3>
             <p style="font-size:14px;line-height:1.6;color:#b2c1c8;margin:0 0 20px;max-width:420px;position:relative">Fragen rund um dein Dienstrad-Angebot? Dein JobRad-Kundenservice und das Hilfe-Center helfen dir schnell weiter.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;position:relative">
               <button onClick="{{ goHelp }}" style="background:#2B373D;color:#fff;border:none;border-radius:999px;padding:12px 22px;font:600 14px Calmetta;cursor:pointer" style-hover="background:#29363c">Zum Hilfe-Center</button>
@@ -645,26 +643,26 @@
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
 
-            <div style="max-width:1200px;margin:0 auto;padding:60px {{ padX }}px 0">
-        <div style="margin-bottom:24px">
-          <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#4f9c0d;margin-bottom:10px">In wenigen Schritten erklärt</span>
-          <h2 style="font-size:{{ hL }}px;font-weight:700;letter-spacing:-0.032em;margin:0">So läuft's ab</h2>
+            <div style="background:#B0E572"><div style="max-width:1200px;margin:0 auto;padding: {{ bandPad }}">
+        <div style="margin-bottom:32px">
+          <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#2B373D;margin-bottom:12px">In wenigen Schritten erklärt</span>
+          <h2 style="font-size:{{ hXL }}px;font-weight:300;line-height:1.12;letter-spacing:-0.005em;margin:0">So läuft's ab</h2>
         </div>
-        <div style="background:#fff;border:1px solid #d0dade;border-radius:2px;padding:{{ padB }}">
+        <div style="padding:0">
           <div style="position:relative;display:grid;grid-template-columns: {{ col4 }};gap:16px">
-            <div style="position:absolute;top:23px;left:11%;right:11%;height:2px;background:#e7f7d4;display: {{ stepLine }}"></div>
+            <div style="position:absolute;top:23px;left:11%;right:11%;height:2px;background:rgba(43,55,61,0.25);display: {{ stepLine }}"></div>
             <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
               <div style="position:relative;text-align:center;display:flex;flex-direction:column;align-items:center">
-                <span style="width:48px;height:48px;border-radius:999px;background:#e7f7d4;color:#267b00;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 0 0 6px #fff">
-                  <sc-if value="{{ st.isCheck }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#267b00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
-                  <sc-if value="{{ st.isSearch }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#267b00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></sc-if>
-                  <sc-if value="{{ st.isShield }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#267b00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></sc-if>
-                  <sc-if value="{{ st.isBike }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#267b00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg></sc-if>
+                <span style="width:48px;height:48px;border-radius:999px;background:#B0E572;color:#2B373D;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 0 0 6px #fff">
+                  <sc-if value="{{ st.isCheck }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  <sc-if value="{{ st.isSearch }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></sc-if>
+                  <sc-if value="{{ st.isShield }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></sc-if>
+                  <sc-if value="{{ st.isBike }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg></sc-if>
                 </span>
-                <div style="font-size:16px;font-weight:700;letter-spacing:-0.01em;margin-bottom:8px">{{ st.title }}</div>
-                <div style="font-size:13.5px;line-height:1.55;color:#57737e;max-width:230px">{{ st.text }}</div>
+                <div style="font-size:19px;font-weight:700;letter-spacing:-0.005em;margin-bottom:8px">{{ st.title }}</div>
+                <div style="font-size:14px;line-height:1.55;color:#2B373D;max-width:240px">{{ st.text }}</div>
               </div>
             </sc-for>
           </div>
@@ -672,14 +670,14 @@
         <div style="margin-top:28px">
           <button onClick="{{ heroCta.go }}" style="background:#2B373D;color:#fff;border:none;border-radius:999px;padding:14px 28px;font:600 15px Calmetta;cursor:pointer;display:inline-flex;align-items:center;gap:8px" style-hover="background:#29363c">{{ heroCta.label }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
         </div>
-      </div>
+      </div></div>
 
-<div style="max-width:1200px;margin:0 auto;padding:60px {{ padX }}px 0">
-        <div style="position:relative;display:grid;grid-template-columns: {{ vorteileCols }};gap:0;background:#2B373D;border-radius:2px;overflow:hidden">
+<div style="background:#2B373D">
+        <div style="position:relative;display:grid;grid-template-columns: {{ vorteileCols }};gap:0;background:#FFFA65;overflow:hidden">
           <div style="padding:{{ padC }};display:flex;flex-direction:column;justify-content:center">
-            <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#b1e571;margin-bottom:12px">Bike-Beratung</span>
-            <h2 style="font-size:31px;font-weight:700;letter-spacing:-0.03em;color:#fff;margin:0 0 12px;line-height:1.1">Noch unsicher, welches Rad zu dir passt?</h2>
-            <p style="font-size:15px;line-height:1.6;color:#b2c1c8;margin:0 0 24px;max-width:440px">City-Bike, Trekking oder E-Bike? In der Bike-Beratung findest du mit ein paar Fragen heraus, welcher Radtyp zu deinem Alltag passt – und bekommst passende Modelle vorgeschlagen.</p>
+            <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#2B373D;margin-bottom:12px">Bike-Beratung</span>
+            <h2 style="font-size:{{ hXL }}px;font-weight:300;letter-spacing:-0.005em;color:#2B373D;margin:0 0 14px;line-height:1.12">Noch unsicher, welches Rad zu dir passt?</h2>
+            <p style="font-size:17px;line-height:1.55;color:#2B373D;margin:0 0 26px;max-width:460px">City-Bike, Trekking oder E-Bike? In der Bike-Beratung findest du mit ein paar Fragen heraus, welcher Radtyp zu deinem Alltag passt – und bekommst passende Modelle vorgeschlagen.</p>
             <button onClick="{{ goBeratung }}" style="align-self:flex-start;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:14px 26px;font:600 15px Calmetta;cursor:pointer;display:inline-flex;align-items:center;gap:8px" style-hover="background:#29363c">Zur Bike-Beratung<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
           </div>
           <div style="position:relative;min-height:260px;overflow:hidden;background:#1c262b">
@@ -688,26 +686,26 @@
         </div>
       </div>
 
-<div style="max-width:1200px;margin:0 auto;padding:60px {{ padX }}px 0">
-        <h2 style="font-size:{{ hL }}px;font-weight:700;letter-spacing:-0.032em;margin:0 0 28px">Jetzt Fahrräder entdecken und gleich bestellen</h2>
+<div style="background:#FFBCDF"><div style="max-width:1200px;margin:0 auto;padding: {{ bandPad }}">
+        <h2 style="font-size:{{ hXL }}px;font-weight:300;line-height:1.12;letter-spacing:-0.005em;margin:0 0 28px">Jetzt Fahrräder entdecken und gleich bestellen</h2>
         <div style="display:grid;grid-template-columns: {{ discoverCols }};gap:20px;align-items:stretch">
-          <div onClick="{{ goShop }}" style="border:1px solid #d0dade;border-radius:2px;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column" style-hover="border-color:#c8ed9c">
-            <div style="background:#eef2f4;aspect-ratio:4/3;position:relative;overflow:hidden"><img src="assets/bikes/1485965120184-e220f721d03e-560.jpg" alt="Stevens Jazz Forma" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"><span style="position:absolute;top:12px;right:12px;background:#fff;border:1px solid #d0dade;color:#3a4b53;font:600 11px Calmetta;padding:4px 10px;border-radius:999px">leasingfähig</span></div>
+          <div onClick="{{ goShop }}" style="overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column" style-hover="border-color:#c8ed9c">
+            <div style="background:#fff;aspect-ratio:4/3;position:relative;overflow:hidden"><img src="assets/bikes/1485965120184-e220f721d03e-560.jpg" alt="Stevens Jazz Forma" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"><span style="position:absolute;top:12px;right:12px;background:#fff;border:1px solid #d0dade;color:#3a4b53;font:600 11px Calmetta;padding:4px 10px;border-radius:999px">leasingfähig</span></div>
             <div style="padding:18px 20px 20px">
               <div style="font-size:16px;font-weight:600;margin-bottom:6px">Stevens Jazz Forma</div>
               <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600;color:#2B373D">950,00 €</span><span style="font-size:13px;color:#a80808;text-decoration:line-through">999,00 € UVP</span></div>
-              <div style="font-size:17px;font-weight:700;color:#267b00;margin-top:8px">ab 11,17 € mtl.</div>
+              <div style="font-size:17px;font-weight:700;color:#2B373D;margin-top:8px">ab 11,17 € mtl.</div>
             </div>
           </div>
-          <div onClick="{{ goShop }}" style="border:1px solid #d0dade;border-radius:2px;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column" style-hover="border-color:#c8ed9c">
-            <div style="background:#eef2f4;aspect-ratio:4/3;position:relative;overflow:hidden"><img src="assets/bikes/1532298229144-0ec0c57515c7-560.jpg" alt="KTM Chicago 272" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"><span style="position:absolute;top:12px;right:12px;background:#fff;border:1px solid #d0dade;color:#3a4b53;font:600 11px Calmetta;padding:4px 10px;border-radius:999px">leasingfähig</span></div>
+          <div onClick="{{ goShop }}" style="overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column" style-hover="border-color:#c8ed9c">
+            <div style="background:#fff;aspect-ratio:4/3;position:relative;overflow:hidden"><img src="assets/bikes/1532298229144-0ec0c57515c7-560.jpg" alt="KTM Chicago 272" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"><span style="position:absolute;top:12px;right:12px;background:#fff;border:1px solid #d0dade;color:#3a4b53;font:600 11px Calmetta;padding:4px 10px;border-radius:999px">leasingfähig</span></div>
             <div style="padding:18px 20px 20px">
               <div style="font-size:16px;font-weight:600;margin-bottom:6px">KTM Chicago 272</div>
               <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600;color:#2B373D">799,00 €</span><span style="font-size:13px;color:#a80808;text-decoration:line-through">699,00 € UVP</span></div>
-              <div style="font-size:17px;font-weight:700;color:#267b00;margin-top:8px">ab 9,39 € mtl.</div>
+              <div style="font-size:17px;font-weight:700;color:#2B373D;margin-top:8px">ab 9,39 € mtl.</div>
             </div>
           </div>
-          <div style="position:relative;border-radius:2px;overflow:hidden;background:#2B373D;min-height:320px;display:flex">
+          <div style="position:relative;overflow:hidden;background:#2B373D;min-height:320px;display:flex">
             <img src="assets/bikes/1571333250630-f0230c320b6d-760.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5" onerror="this.remove()">
             <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(17,23,26,0.92) 0%,rgba(17,23,26,0.72) 45%,rgba(17,23,26,0.35) 100%)"></div>
             <div style="position:relative;padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:520px">
@@ -717,7 +715,7 @@
             </div>
           </div>
         </div>
-        <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:#2B373D;border-radius:2px;padding:24px 28px">
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:#2B373D;padding:24px 28px">
           <span style="width:48px;height:48px;flex:none;border-radius:13px;background:rgba(255,255,255,0.1);color:#c8ed9c;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
           <div style="flex:1;min-width:min(240px,100%)">
             <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em;margin-bottom:3px;color:#fff">Lieber vor Ort beraten lassen?</div>
@@ -725,29 +723,29 @@
           </div>
           <button onClick="{{ goHaendler }}" style="flex:none;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:13px 24px;font:600 15px Calmetta;cursor:pointer;display:inline-flex;align-items:center;gap:8px" style-hover="background:#29363c">Fachhändler finden<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
         </div>
-      </div>
+      </div></div>
 
-      <div style="max-width:1200px;margin:0 auto;padding:60px {{ padX }}px">
-        <div style="margin-bottom:28px">
-          <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#57737e;margin-bottom:10px">Aus der Community</span>
+      <div style="background:#2B373D;color:#FFBCDF"><div style="max-width:1200px;margin:0 auto;padding: {{ bandPad }}">
+        <div style="margin-bottom:32px">
+          <span style="display:inline-block;font:600 11px Calmetta;letter-spacing:0.09em;text-transform:uppercase;color:#FFBCDF;margin-bottom:12px">Aus der Community</span>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
-            <h2 style="font-size:{{ hL }}px;font-weight:700;letter-spacing:-0.032em;margin:0">Stimmen &amp; Geschichten</h2>
-            <span onClick="{{ goBlog }}" style="font:600 14px Calmetta;color:#267b00;cursor:pointer;white-space:nowrap" style-hover="color:#2B373D">Zum JobRad-Blog ↗</span>
+            <h2 style="font-size:{{ hXL }}px;font-weight:300;line-height:1.12;letter-spacing:-0.005em;margin:0;color:#FFBCDF">Stimmen &amp; Geschichten</h2>
+            <span onClick="{{ goBlog }}" style="font:600 14px Calmetta;color:#FFBCDF;cursor:pointer;white-space:nowrap" style-hover="color:#2B373D">Zum JobRad-Blog ↗</span>
           </div>
         </div>
         <div style="display:grid;grid-template-columns: {{ col3 }};gap:24px">
           <sc-for list="{{ teasers }}" as="t" hint-placeholder-count="3">
-            <div onClick="{{ openGravel }}" style="background:#fff;border:1px solid #d0dade;border-radius:2px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .16s ease,background .16s ease" style-hover="border-color:#7b94a0;background:#fafbfb">
+            <div onClick="{{ openGravel }}" style="background:transparent;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .16s ease,background .16s ease" style-hover="border-color:#7b94a0;background:#fafbfb">
               <image-slot id="{{ t.slotId }}" shape="rect" fit="cover" placeholder="Foto" style="width:100%;height:200px"></image-slot>
-              <div style="padding:22px 24px;display:flex;flex-direction:column;flex:1">
-                <div style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px">{{ t.title }}</div>
-                <div style="font-size:14px;line-height:1.55;color:#57737e;margin-bottom:16px;flex:1">{{ t.text }}</div>
-                <span style="font:600 14px Calmetta;color:#267b00;cursor:pointer">{{ t.cta }} ↗</span>
+              <div style="padding:18px 0 0;display:flex;flex-direction:column;flex:1">
+                <div style="font-size:24px;font-weight:300;letter-spacing:-0.005em;margin-bottom:10px;color:#FFBCDF">{{ t.title }}</div>
+                <div style="font-size:15px;line-height:1.55;color:#FFBCDF;margin-bottom:16px;flex:1">{{ t.text }}</div>
+                <span style="font:500 15px Calmetta;color:#FFBCDF;cursor:pointer">{{ t.cta }} ↗</span>
               </div>
             </div>
           </sc-for>
         </div>
-      </div>
+      </div></div>
 
     </div>
   </sc-if>
@@ -4468,7 +4466,7 @@ class Component extends DCLogic {
       benefitsCols: isMobile ? '1fr' : '1.1fr 0.9fr',
       trustCols: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)',
       haendlerImgOrder: isMobile ? 2 : 0,
-      heroTitleSize: isMobile ? 34 : 50,
+      heroTitleSize: isMobile ? 34 : 56, heroSubSize: isMobile ? 18 : 24, heroPhotoH: isMobile ? '260px' : 'min(52vw, 560px)', heroPad: isMobile ? '32px ' + padX + 'px 36px' : '44px ' + padX + 'px 52px', bandPad: isMobile ? '48px ' + padX + 'px' : '72px ' + padX + 'px', hXL: isMobile ? 32 : 48,
       quickPrice: st.quickPrice, handleQuick: this.handleQuick,
       quickIncome: st.quickIncome, handleQuickIncome: this.handleQuickIncome,
       quickAdvanced: st.quickAdvanced, toggleQuickAdvanced: () => this.toggleQuickAdvanced(),
