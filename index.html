@@ -3828,7 +3828,7 @@ class Component extends DCLogic {
     };
     const kTiles = kTileDefs.map(t => { const done = t.pct >= 100; const rev = t.key === 'freigabe' && kAppr === 'pending'; const rej = t.key === 'freigabe' && kAppr === 'rejected'; return { ...t, tileLine: kTileText[t.key] || t.short || t.line, done, open: !done, dot: rej ? '#db0a0a' : '#1f2a2f', dotAnim: rev ? 'pulse 1.4s ease-in-out infinite' : 'none', badge: done ? 'Erledigt' : rev ? 'In Prüfung' : rej ? 'Abgelehnt' : 'Offen', badgeBg: '#fff', badgeFg: '#1f2a2f', circBd: rej ? '#db0a0a' : '#1f2a2f', circBg: done ? '#1f2a2f' : 'transparent', circAnim: rev ? 'pulse 1.4s ease-in-out infinite' : 'none', anim: 'none', color: kColors[t.key], fg: kFg[t.key], go: () => this.kOpenTile(t.key) }; });
     const kOpen = kTileDefs.filter(t => t.pct < 100).length;
-    { const onHome = area === 'leasing' && st.section === 'antrag' && st.step === 'uebersicht';
+    { const onHome = area === 'leasing' && st.section === 'antrag' && st.step === 'uebersicht' && !st.apModal && !st.rejModal;
       if (!this._kSeen) this._kSeen = new Set(kTiles.filter(t => t.done).map(t => t.key));
       kTiles.forEach(t => { if (!t.done) { this._kSeen.delete(t.key); return; } if (this._kSeen.has(t.key) || !onHome) return; t.anim = 'kFlip .9s cubic-bezier(.3,1.3,.5,1) .3s both'; t.circAnim = 'kPop .45s cubic-bezier(.3,1.6,.5,1) .75s both'; const k = t.key; setTimeout(() => { if (this._kSeen) this._kSeen.add(k); }, 1600); }); }
     kTiles.forEach(t => { if (st.kFlipKey === t.key) t.anim = 'kOpen .42s cubic-bezier(.55,0,.8,.3) both'; });
