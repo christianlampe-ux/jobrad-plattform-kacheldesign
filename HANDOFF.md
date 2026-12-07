@@ -108,6 +108,11 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   statt des grauen gestrichelten Platzhalters (07.12.2026).
 
 ## 8a. Deine Fahrräder
+- **Erfolgskarte als Abholschein (Variante D2, 07.12.2026):** grüner Ticket-Kopf (Rad, Rate, Abholdatum/Händler), Abrisskante, darunter der
+  **Abholcode**. Direkt nach dem Abschluss: Badge „Rad wird bestellt“, Code verschwommen, Text „Noch eine kurze Prüfung, dann bekommst du
+  deinen Abholcode.“ Sobald freigeschaltet: Badge „Abholbereit“, Code sichtbar, „Zeig den Code bei … vor.“ Im Prototyp schaltet der kleine
+  Demo-Schalter **„B-Bot“** oben rechts in der Karte den Code frei (und wieder zurück). Verworfen: A Radfoto, B Countdown, C Konfetti-Feier,
+  D1 QR-Code, D3 Foto-Ticket, D4 Checkliste.
 - **Nach dem Unterschreiben** landet man auf **„Dein Leasing“ mit der Erfolgsmeldung** („Alles erledigt – gute Fahrt!“), nicht auf „Deine Fahrräder“
   (geändert 07.12.2026). „Deine Fahrräder“ zeigt Vertrag, Karte „Neuer Antrag“ und die **Historie** der Anträge. „Dein Leasing“ zeigt weiterhin die Abschluss-Karte; „Neuen Antrag stellen“ dort ist dieselbe Plus-Karte wie in „Deine Fahrräder“
   (gestrichelt, ausgegrautes Plus, 520 px breit wie die grüne Karte), darunter die Historie.
