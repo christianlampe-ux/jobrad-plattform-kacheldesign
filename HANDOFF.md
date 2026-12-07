@@ -55,7 +55,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   - Verworfen: Variante 1 „Gut zu wissen“-Karten mit farbigen Icons; Überschrift „Gut zu wissen“.
   - Verworfen: Block „Deine Konditionen“ mit Button.
 - **Anfrage-Formular (Sheet):** kompakter weißer Kasten „Aus deinem Konto“ (Anrede, Name, E-Mail, Unternehmen) mit Stift-Icon
-  zum Korrigieren (44 × 44 px, Icon 24 px); fehlt die **Anrede** im Konto, wird sie als Auswahl (Frau/Herr/Divers) **im Kasten** abgefragt
+  zum Korrigieren (44 × 44 px, Icon 24 px); fehlt die **Anrede** im Konto, wird sie als Auswahl (Frau/Herr/Divers) **im Kasten, über dem Namen,** abgefragt
   (07.12.2026), nicht darunter; Felder Personalnummer, Wohnadresse; „Für die Gehaltsabrechnung“: **Vorsteuerabzug** (hierher verschoben),
   Abrechnungsnummer, Zuschuss (optional); Checkbox **Schloss-Nachweis** („im Schadensfall Kaufbeleg des Schlosses
   gegenüber der Versicherung nachweisen“). Im Prototyp werden leere Felder beim Absenden mit Demo-Werten gefüllt.
