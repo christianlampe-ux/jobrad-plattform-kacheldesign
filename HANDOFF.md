@@ -61,7 +61,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 ## 6. Warenkorb
 - Satz: „Wähle dein Wunschangebot aus – das reicht schon.“ (Annehmen ist nicht nötig, Auswählen reicht.)
 - Drei Angebote: Cube Kathmandu (lokaler Fachhändler), Cityflow C3 (JobRad Shop, online), Riverline Trail 7 (fiktiv, online).
-- Badges in den Karten: **Lokaler Fachhändler** (Maigrün, Laden-Icon) / **Onlinehändler** (Pink, Globus-Icon).
+- Badges in den Karten: **Lokaler Fachhändler** (Laden-Icon) / **Onlinehändler** (Globus-Icon) – **weiß mit feiner grauer Outline**
+  (entschieden 07.12.2026). Verworfen: farbige Badges (Maigrün / Pink).
 - **Angebotsnummer nur in der Angebotsansicht** („Angebot ansehen“), nicht in den Karten.
 
 ## 7. Zusatzleistungen
