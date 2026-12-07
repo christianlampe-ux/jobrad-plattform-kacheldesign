@@ -2,7 +2,6 @@
 	"name": "kacheldesign",
 	"version": "0.0.1",
 	"private": true,
-	"type": "module",
 	"scripts": {
 		"prebuild": "python3 tools/build.py",
 		"build": "rsbuild build"
