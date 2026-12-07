@@ -29,6 +29,7 @@ export default defineConfig({
 			{ from: "support.js" },
 			{ from: "image-slot.js" },
 			{ from: "manifest.webmanifest" },
+			{ from: ".image-slots.state.json" }, // Fotos der Bild-Slots (z. B. Startseite)
 			{ from: "vendor", to: "vendor" },
 			{ from: "assets", to: "assets" },
 		],

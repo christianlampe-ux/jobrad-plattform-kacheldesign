@@ -39,7 +39,7 @@ python3 tools/screenshot.py                                                     
 git add -A && git commit -m "…" && git push                                                  # GitHub Pages aktualisiert sich
 pnpm build                                                                                   # baut index.html + Upload nach Gears (intern)
 ```
-Gears (nur mit JobRad-Login): `pnpm build` lädt index.html, support.js, image-slot.js, vendor/ und assets/ hoch
+Gears (nur mit JobRad-Login): `pnpm build` lädt index.html, support.js, image-slot.js, .image-slots.state.json (Fotos), vendor/ und assets/ hoch
 (Konfiguration in `rsbuild.config.ts`). Gears lässt nur den persönlichen Namespace `christian.lampe` zu.
 Feste Adresse (immer neuester Upload): https://3594ea1d4986.gears.jobrad.dev/storage/christian.lampe/jobrad-plattform-kacheldesign/kacheldesign/main/index.html
 Demo-Ablauf im Prototyp: Startseite → „Leasing starten“ → Demo-Login „Lena Berger“ → Kachelseite.
