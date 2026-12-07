@@ -138,7 +138,10 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - **Übernahmecode auf „Deine Fahrräder“** (07.12.2026): In der neuesten Vertragskarte steht nach Abschluss ein grauer Kasten „Wird kurz geprüft –
   Dein Übernahmecode kommt gleich“. Sobald freigeschaltet (Demo: B-Bot-Schalter auf „Dein Leasing“), erscheint dort groß der Code mit
   „Bereit zur Übernahme“. Auf beiden Seiten heißt es jetzt einheitlich **Übernahmecode** (statt Abholcode).
-- **Verfügbare Aktionen** in den Vertrags-Details als **Secondary-Buttons im 2×2-Raster** (statt grüner Textlinks).
+- **Verfügbare Aktionen** in den Vertrags-Details als **Umschalter (Segmented Control)**: Schaden · Vertragsende · Vorzeitig beenden · Jobwechsel.
+  Desktop: 4 nebeneinander; mobil 2×2 im selben Umschalter-Stil. Darunter ein kurzer erklärender Text und ein kleiner **primärer** Button
+  (Größe wie „Herunterladen“) für den Absprung (im Prototyp ins Hilfe-Center). Verworfen: grüne Textlinks, Secondary-Buttons 2×2.
+- Angebots-Badge in „Deine Angebote“: **„Aktiv“** statt „Gewählt“ (wie in „Deine Fahrräder“).
 - **Historie** auf „Deine Fahrräder“ so klein und unauffällig wie möglich: graue 12-px-Zeilen (Datum · Titel · Status), ohne Trennlinien (07.12.2026).
 - **Details eines Vertrags ohne Icons** (07.12.2026): keine Abschnitts-Icons, keine Pfeile vor den Aktionen, keine Download-/Beleg-Icons.
   Nur der Zurück-Pfeil und der Pfeil am Button „Details ansehen/schließen“ bleiben.
