@@ -24,6 +24,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Knopf mit Doppelpfeil **unten in der Leiste** (bleibt sichtbar) → schmale Leiste (64 px) nur mit Icons; Zustand bleibt nach Neuladen
   erhalten. Der Umschalter „Mobil-Ansicht“ sitzt rechts neben der Leiste und verdeckt den Knopf nicht. Mobil unverändert.
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
+- **Navigation:** erledigte Unterpunkte unter „Dein Leasing“ mit JobRad-grünem Kreis und schwarzem Haken (07.12.2026).
 - **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein kleiner Pfeil nach rechts (ohne sichtbaren Kreis), 28 px hoch wie das Status-Badge
   (mobil oben rechts neben dem Badge, Desktop unten rechts). Pfeil dunkel, auf der dunklen Zusatzleistungen-Kachel weiß. Auf den
   Detailseiten oben ein Kreis (40 px, heller Ton: 40 % der Kachelfarbe auf Weiß, bei Anthrazit ein helleres Grau, ohne Outline) mit Pfeil nach links vor „Zurück“.
