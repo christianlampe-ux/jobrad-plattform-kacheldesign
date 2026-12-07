@@ -67,7 +67,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   offenen Feldern. „Ändern“ schaltet in den Bearbeiten-Modus (Titel „Deine Angaben für die Freigabe“, Anrede über Name).
   Verworfene Alternativen (A: eine Frage pro Bildschirm, C: Antippen statt Eintippen, D: Ziel im Blick) – Entwurfsbild nur lokal, nicht im Repo.
 - **„Anfrage ansehen“** (Secondary-Button) auf der Freigabe-Seite nach dem Absenden (In Prüfung und Freigabe aktiv): öffnet ein Sheet mit allen
-  abgeschickten Angaben, nur zum Lesen (07.12.2026).
+  abgeschickten Angaben (07.12.2026). Dort auch **„Angaben ändern“**: öffnet das Formular im Bearbeiten-Modus. Wird etwas geändert, startet die
+  Freigabe neu (Status „In Prüfung“, Hinweis „Du hast deine Angaben geändert …“, Toast). Ohne Änderung bleibt der Status, mit Hinweis-Toast.
 - **„Freigabe erneut anfragen“** nach Ablehnung öffnet das Formular im Bearbeiten-Modus („Angaben korrigieren“): roter Hinweis oben mit dem Grund,
   betroffene Felder rot markiert mit „Passt nicht zu unseren Unterlagen“. Die Markierung verschwindet, sobald der Wert geändert wurde.
   Im Prototyp sind Personalnummer und Abrechnungsnummer als Demo-Grund hinterlegt (07.12.2026).
@@ -107,8 +108,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   statt des grauen gestrichelten Platzhalters (07.12.2026).
 
 ## 8a. Deine Fahrräder
-- **Nach dem Unterschreiben** springt die Seite direkt zu „Deine Fahrräder“ (07.12.2026). Darunter: Karte „Neuer Antrag“ und die **Historie**
-  der Anträge. „Dein Leasing“ zeigt weiterhin die Abschluss-Karte; „Neuen Antrag stellen“ dort ist dieselbe Plus-Karte wie in „Deine Fahrräder“
+- **Nach dem Unterschreiben** landet man auf **„Dein Leasing“ mit der Erfolgsmeldung** („Alles erledigt – gute Fahrt!“), nicht auf „Deine Fahrräder“
+  (geändert 07.12.2026). „Deine Fahrräder“ zeigt Vertrag, Karte „Neuer Antrag“ und die **Historie** der Anträge. „Dein Leasing“ zeigt weiterhin die Abschluss-Karte; „Neuen Antrag stellen“ dort ist dieselbe Plus-Karte wie in „Deine Fahrräder“
   (gestrichelt, ausgegrautes Plus, 520 px breit wie die grüne Karte), darunter die Historie.
 - Unter dem Vertrag: Karte „Neuer Antrag“ (gestrichelter Rahmen, großes ausgegrautes Plus in der Mitte, Text „Noch ein Rad
   gewünscht? Bis zu 2 Verträge möglich.“), **gleiche Breite** wie die Vertragskarte (max. 560 px), ganze Karte klickbar,
@@ -121,6 +122,9 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 ## 8b. Anmelden
 - **Anmelden ist ein Bottom Sheet** (mobil von unten, Desktop als Fenster in der Mitte), keine eigene Seite mehr (07.12.2026).
   Die Seite dahinter bleibt stehen; Schließen per X, Klick daneben oder Herunterziehen.
+- **Ziel nach dem Anmelden** (07.12.2026): Klick in der **Navigation** auf „Dein Leasing“, „Deine Fahrräder“ oder „Deine Konditionen“ → nach dem
+  Login **genau dort**. Klick auf einen **Button der Startseite** („Anmelden & Konditionen sehen“, „Deine Konditionen“) oder Header-Login →
+  **Startseite bleibt**. „Leasing starten“ führt direkt in den Antrag.
 
 ## 9. JobRad®-Rechner (nach Vorbild businessbike.de)
 - Rechner-Seite + mobiles Berechnungs-Sheet. **Berechnen-Balken und „Rate berechnen“-Links öffnen auf Desktop die Rechner-Seite, mobil das Sheet** (07.12.2026). Module: Arbeitsverhältnis (Angestellt/Beamtet), Fahrrad-Typ-Kacheln,
