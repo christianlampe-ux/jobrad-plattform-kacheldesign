@@ -91,7 +91,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   beim Drüberfahren dunkler (07.12.2026). Verworfen: breiter Kasten mit Plus-Kreis links und Button „Neuer Antrag“.
 
 ## 9. JobRad®-Rechner (nach Vorbild businessbike.de)
-- Rechner-Seite + mobiles Berechnungs-Sheet. Module: Arbeitsverhältnis (Angestellt/Beamtet), Fahrrad-Typ-Kacheln,
+- Rechner-Seite + mobiles Berechnungs-Sheet. **Berechnen-Balken und „Rate berechnen“-Links öffnen auf Desktop die Rechner-Seite, mobil das Sheet** (07.12.2026). Module: Arbeitsverhältnis (Angestellt/Beamtet), Fahrrad-Typ-Kacheln,
   Basis-Angaben (Kaufpreis, Brutto mit Slider), „Erweiterte Einstellungen“ (UVP, Zuschuss, Service + Zahler,
   Versicherung + Zahler, KV gesetzlich/privat, Zusatzbeitrag, Steuerklasse, Bundesland, Kinderfreibeträge,
   Kirchensteuer, Rentenversicherung), „Ersparnisrechnung anzeigen“ (Tabelle Privatkauf vs. JobRad + 36-Monats-Vergleich).
