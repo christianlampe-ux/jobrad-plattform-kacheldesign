@@ -65,6 +65,11 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Block „Haben wir schon“ als Liste mit grünen Haken (Anrede, Name, E-Mail, Unternehmen …) und „Ändern“-Link; darunter „Noch x Angaben“ mit den
   offenen Feldern. „Ändern“ schaltet in den Bearbeiten-Modus (Titel „Deine Angaben für die Freigabe“, Anrede über Name).
   Verworfene Alternativen (A: eine Frage pro Bildschirm, C: Antippen statt Eintippen, D: Ziel im Blick) – Entwurfsbild nur lokal, nicht im Repo.
+- **„Anfrage ansehen“** (Secondary-Button) auf der Freigabe-Seite nach dem Absenden (In Prüfung und Freigabe aktiv): öffnet ein Sheet mit allen
+  abgeschickten Angaben, nur zum Lesen (07.12.2026).
+- **„Freigabe erneut anfragen“** nach Ablehnung öffnet das Formular im Bearbeiten-Modus („Angaben korrigieren“): roter Hinweis oben mit dem Grund,
+  betroffene Felder rot markiert mit „Passt nicht zu unseren Unterlagen“. Die Markierung verschwindet, sobald der Wert geändert wurde.
+  Im Prototyp sind Personalnummer und Abrechnungsnummer als Demo-Grund hinterlegt (07.12.2026).
 - Offene Frage: Soll die Schloss-Checkbox Pflicht sein (Absenden blockieren)?
 
 - **Neuer Antrag mit gültiger Freigabe** (07.12.2026): Die Freigabe aus dem letzten Antrag (8 Wochen) wird übernommen. „Freigabe anfragen“ entfällt;
