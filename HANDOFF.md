@@ -170,6 +170,9 @@ Wunschtermin, Stellplatz (Versicherung), bei S-Pedelec Führerschein + Kennzeich
 Bankverbindung nicht nötig (Gehaltsumwandlung).
 
 ## 12. Technik & Veröffentlichung
+- **Browserleiste in Kachelfarbe (mobil, 07.12.2026):** Auf den Detailseiten wird `theme-color` auf die Kachelfarbe gesetzt (Grün/Gelb/Pink/
+  Anthrazit), sonst Weiß. Ziel: Statusleiste/URL-Feld im mobilen Browser färben. Muss auf dem iPhone (Safari) getestet werden – Verhalten je nach iOS-Version unterschiedlich.
+  Homescreen-Start ist kein Thema (wird nicht genutzt).
 - GitHub Pages aus diesem Repo (öffentlich). PWA-Meta-Tags für Standalone-Modus.
 - Calmetta nicht öffentlich → Fira Sans. React/Leaflet lokal in `vendor/`.
 - Ursprünglich zusätzlich als Claude-Artifact „fast-lane_extended“ veröffentlicht (privat).

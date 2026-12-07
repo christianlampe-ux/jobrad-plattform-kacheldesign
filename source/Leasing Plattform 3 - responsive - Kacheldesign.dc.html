@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" id="dcThemeColor">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -3476,7 +3477,7 @@ class Component extends DCLogic {
     return { label: light.label, bg: '#2B373D', color: kind === 'erledigt' ? '#9dde4c' : kind === 'abgelehnt' ? '#ff8383' : kind === 'pruefung' ? '#fa9950' : '#7b94a0' };
   }
 
-  componentDidMount() {
+  componentDidMount() { setTimeout(() => this.syncBrowserChrome(), 0);
     try { this._prevNavSnap = this.navSnap(this.state); this._prevNavKey = JSON.stringify(this._prevNavSnap); } catch (e) {}
     this._onResize = () => { const w = window.innerWidth || document.documentElement.clientWidth || 1280; if (w && w !== this.state.winW) this.setState({ winW: w }); };
     window.addEventListener('resize', this._onResize);
@@ -3526,7 +3527,22 @@ class Component extends DCLogic {
     const p = st[st.length - 1];
     return { label: p ? 'Zurück ' + this.navName(p) : defLabel, go: () => this.navBack(fallback) };
   }
+  syncBrowserChrome() {
+    try {
+      const st = this.state; const w = (typeof window !== 'undefined' && window.innerWidth) || 1024;
+      const cols = { freigabe: '#B0E572', warenkorb: '#FFFA65', zusatz: '#2B373D', vertrag: '#FFBCDF' };
+      const onDetail = w < 768 && st.area === 'leasing' && st.section === 'antrag' && !!cols[st.step] && !!st.appActive && !st.frSheet && !st.calcOpen && !st.loginOpen && !st.reqView && !st.mobileMenu;
+      const col = onDetail ? cols[st.step] : '#ffffff';
+      if (this._chromeCol === col) return; this._chromeCol = col;
+      let m = document.querySelector('meta[name="theme-color"]');
+      if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+      m.setAttribute('content', col);
+      document.documentElement.style.backgroundColor = onDetail ? col : '#F2F1EE';
+      document.documentElement.style.colorScheme = col === '#2B373D' ? 'dark' : 'light';
+    } catch (e) {}
+  }
   componentDidUpdate(prevProps, prevState) {
+    this.syncBrowserChrome();
     const cur = this.navSig();
     const curSnap = this.navSnap(this.state); const curKey = JSON.stringify(curSnap);
     if (this._prevNavKey !== undefined && this._prevNavKey !== curKey) {
