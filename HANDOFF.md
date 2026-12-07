@@ -18,6 +18,9 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   2. Nur im Leasing: Start + vier Bereiche mit kleinen Farbkarten als Icons – gebaut, dann ebenfalls entfernt.
   Code ist noch vorhanden, aber abgeschaltet (`tabBar = false`).
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
+- **Desktop:** In der Farbfläche der Detailseiten steht ebenfalls „← Zurück“ statt der Brotkrumen „Dein Leasing / …“ (07.12.2026).
+  Weitere Rückweg-Ideen (Pill „← Dein Leasing“, „Wie geht's weiter?“, Mini-Kacheln, feste Leiste, Reiter, aufgeklappte Kachel, ✕, Meldung
+  nach dem Erledigen) wurden gezeigt und verworfen.
 
 ## 2. Startseite (Home)
 - Gestaltung im Stil von jobrad.org: vollflächige Farbbänder, leichte große Headlines; Inhalt unverändert, nur für Mitarbeitende.
