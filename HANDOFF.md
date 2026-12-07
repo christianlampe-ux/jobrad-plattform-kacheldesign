@@ -34,6 +34,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 
 ## 3. Kachelseite „Dein Leasing“
 - Vier Kacheln (eckig): Freigabe (Maigrün), Warenkorb (Gelb), Zusatzleistungen (Anthrazit), Leasingvertrag (Pink).
+  **Desktop kompakter** (07.12.2026): ab 1200 px vier Kacheln in einer Reihe (176 px hoch, Titel 20 px), darunter 2×2 mit max. 620 px Breite.
 - Status-Badges nach **Vorschlag A „Kräftige Status-Farben“** (07.12.2026): Offen weiß mit Rahmen, In Prüfung anthrazit mit Uhr, Erledigt helles
   Maigrün `#C8ED9C` (70 % von `#B0E572`) mit Haken, Abgelehnt rot mit Kreuz. Gilt für Kacheln, Farbfläche der Detailseiten und Mini-Kacheln. Verworfen: B Statusband, C Status-Kreis, D Stempel.
 - Header mit Glocke und Logo auch auf der mobilen Kachelseite; Abstand „Guten Tag, Lena“ zum Header halbiert.
