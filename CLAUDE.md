@@ -49,7 +49,7 @@ Oben rechts „State“ bzw. kleine Demo-Buttons („freigeben“, „ablehnen�
 
 ## Marke & Gestaltung
 - Farben: Anthrazit `#2B373D`, Pink `#FFBCDF`, Maigrün `#B0E572`, Gelb `#FFFA65`.
-  JobRad-Schwarz für Buttons/Icons `#1f2a2f`. Seitenhintergrund überall `#F2F1EE`. Fehler/Abgelehnt `#db0a0a`.
+  JobRad-Schwarz für Buttons/Icons `#1f2a2f`. Seitenhintergrund überall `#F2F1EE` (auch die Desktop-Seitenleiste, nur der dünne Trennstrich rechts bleibt). Fehler/Abgelehnt `#db0a0a`.
 - Kacheln: Freigabe = Maigrün, Warenkorb = Gelb, Zusatzleistungen = Anthrazit, Leasingvertrag = Pink.
 - **Buttons:** schwarze Pills (`#1f2a2f`, weiße Schrift, `border-radius:999px`). Gelb `#FFFA65` nur für CTAs auf dunklem Grund.
   **Keine grünen Buttons. Buttons nie volle Breite.**
