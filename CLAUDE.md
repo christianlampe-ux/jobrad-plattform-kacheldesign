@@ -54,7 +54,8 @@ Oben rechts „State“ bzw. kleine Demo-Buttons („freigeben“, „ablehnen�
 - **Buttons:** schwarze Pills (`#1f2a2f`, weiße Schrift, `border-radius:999px`). Gelb `#FFFA65` nur für CTAs auf dunklem Grund.
   **Keine grünen Buttons. Buttons nie volle Breite.**
 - **Badges** eckig (`border-radius:2px`), damit sie sich klar von Buttons unterscheiden.
-  Status-Badges: Offen (leerer Kreis), Erledigt (gefüllt schwarz + Haken), Abgelehnt (gefüllt rot + Kreuz).
+  Status-Badges (Vorschlag A, 07.12.2026): Offen = weiß mit dunklem Rahmen + leerer Kreis; In Prüfung = anthrazit + Uhr;
+  Erledigt = maigrün + Haken (auf maigrüner Kachel mit dunklem Rahmen); Abgelehnt = rot + Kreuz. Schrift 13 px, fett.
 - Kacheln, Karten, Boxen, Sheets und Icon-Flächen **ohne Eckenrundung** (`border-radius:0`). Rund bleiben nur Pills/Buttons, Kreise und Eingabefelder.
 - Kacheln und Karten mit eckigen Ecken. Flache, ruhige Gestaltung im Stil von jobrad.org (Farbflächen, leichte Headlines).
 - **Keine Versalien** (kein `text-transform:uppercase`), **kein Wizard, keine Schritt-Nummerierung.**

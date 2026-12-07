@@ -25,7 +25,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 
 ## 3. Kachelseite „Dein Leasing“
 - Vier Kacheln (eckig): Freigabe (Maigrün), Warenkorb (Gelb), Zusatzleistungen (Anthrazit), Leasingvertrag (Pink).
-- Status-Badges: Offen / In Prüfung / Erledigt / Abgelehnt (Abgelehnt = gefüllter roter Kreis mit Kreuz).
+- Status-Badges nach **Vorschlag A „Kräftige Status-Farben“** (07.12.2026): Offen weiß mit Rahmen, In Prüfung anthrazit mit Uhr, Erledigt maigrün
+  mit Haken, Abgelehnt rot mit Kreuz. Gilt für Kacheln, Farbfläche der Detailseiten und Mini-Kacheln. Verworfen: B Statusband, C Status-Kreis, D Stempel.
 - Header mit Glocke und Logo auch auf der mobilen Kachelseite; Abstand „Guten Tag, Lena“ zum Header halbiert.
 - Banner (Freigabe erhalten / abgelehnt) verschwinden nach „Mehr Infos“. Kachel-Flip-Animation erst nach Schließen des Modals.
 - Schwarzer **Berechnen-Balken** (Bruttorate + „Berechnen“) bleibt unten auf der Kachelseite und im Warenkorb-Bereich.
