@@ -31,7 +31,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - Status-Badges nach **Vorschlag A „Kräftige Status-Farben“** (07.12.2026): Offen weiß mit Rahmen, In Prüfung anthrazit mit Uhr, Erledigt helles
   Maigrün `#C8ED9C` (70 % von `#B0E572`) mit Haken, Abgelehnt rot mit Kreuz. Gilt für Kacheln, Farbfläche der Detailseiten und Mini-Kacheln. Verworfen: B Statusband, C Status-Kreis, D Stempel.
 - Header mit Glocke und Logo auch auf der mobilen Kachelseite; Abstand „Guten Tag, Lena“ zum Header halbiert.
-- Banner (Freigabe erhalten / abgelehnt) verschwinden nach „Mehr Infos“. Kachel-Flip-Animation erst nach Schließen des Modals.
+- **Keine Banner** „Freigabe erhalten“ / „Freigabe abgelehnt“ auf der Kachelseite mehr – das **Modal reicht** (07.12.2026).
+  Kachel-Flip-Animation erst nach Schließen des Modals.
 - Schwarzer **Berechnen-Balken** (Bruttorate + „Berechnen“) bleibt unten auf der Kachelseite und im Warenkorb-Bereich.
   Netto-Wert erscheint erst, wenn der Rechner benutzt wurde oder ein Rad im Warenkorb liegt.
 
