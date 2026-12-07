@@ -172,7 +172,8 @@ Bankverbindung nicht nötig (Gehaltsumwandlung).
 
 ## 12. Technik & Veröffentlichung
 - **Browserleiste in Kachelfarbe (mobil, 07.12.2026):** Auf den Detailseiten wird `theme-color` auf die Kachelfarbe gesetzt (Grün/Gelb/Pink/
-  Anthrazit), sonst Weiß. Ziel: Statusleiste/URL-Feld im mobilen Browser färben. Muss auf dem iPhone (Safari) getestet werden – Verhalten je nach iOS-Version unterschiedlich.
+  Anthrazit), sonst Weiß. Färbt Statusleiste/URL-Feld im mobilen Browser. **Getestet: funktioniert in Safari auf dem iPhone** (07.12.2026).
+  Edge und Firefox übernehmen die Farbe nicht (Browser-Entscheidung, nicht steuerbar). Zum Vorführen: Safari (iPhone) oder Chrome (Android).
   Homescreen-Start ist kein Thema (wird nicht genutzt).
 - GitHub Pages aus diesem Repo (öffentlich). PWA-Meta-Tags für Standalone-Modus.
 - Calmetta nicht öffentlich → Fira Sans. React/Leaflet lokal in `vendor/`.
