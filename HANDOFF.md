@@ -12,6 +12,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - **Entschieden:** Navigationsvariante A. Desktop: linke Seitenleiste mit Gruppen (Allgemein, Leasing, Shoppen …);
   unter „Dein Leasing“ die vier Bereiche als Unterpunkte (Freigabe, Warenkorb, Zusatzleistungen, Leasingvertrag).
 - **Mobil:** Header mit Logo, Warenkorb-Icon, Glocke und **Burger-Menü** (öffnet rechtes Side-Sheet mit denselben Unterpunkten).
+  Im Side-Sheet steht ganz oben, auf Höhe des Schließen-Kreuzes, der eingeloggte User (Avatar, Name, E-Mail) – 07.12.2026.
 - **Konditionen** sind Referenzinfo, keine Aufgabe → nicht als Kachel, sondern im Menü („Deine Konditionen“).
 - **Verworfen – Thumb-Navigation (Tab-Leiste unten):**
   1. Start · Leasing · Fahrräder · Warenkorb · Mehr – entfernt.
