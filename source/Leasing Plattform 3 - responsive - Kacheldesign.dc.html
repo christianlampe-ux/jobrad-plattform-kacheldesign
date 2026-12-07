@@ -3228,7 +3228,7 @@ class Component extends DCLogic {
   setBlogCat(c) { this.setState({ blogCat: c }); }
   openBlogArticle(id) { this.setState({ area: 'blog', blogArticle: id, userMenu: false, notifOpen: false, mobileMenu: false }); try { window.scrollTo(0, 0); } catch(e) {} }
   closeBlogArticle() { this.setState({ blogArticle: null }); try { window.scrollTo(0, 0); } catch(e) {} }
-  goLogin(intent) { const st = this.state; const loginReturn = st.loginOpen ? st.loginReturn : (st.area === 'leasing' && !st.loggedIn) ? { area: 'info', infoPage: 'uebersicht' } : { area: st.area, infoPage: st.infoPage, section: st.section, step: st.step, zusatzSub: st.zusatzSub, viewContractId: st.viewContractId }; this.setState({ loginOpen: true, mobileMenu: false, userMenu: false, loginIntent: intent === 'leasing' ? 'leasing' : 'stay', loginReturn }); }
+  goLogin(intent) { const st = this.state; const loginReturn = st.loginOpen ? st.loginReturn : { area: st.area, infoPage: st.infoPage, section: st.section, step: st.step, zusatzSub: st.zusatzSub, viewContractId: st.viewContractId }; this.setState({ loginOpen: true, mobileMenu: false, userMenu: false, loginIntent: intent === 'leasing' ? 'leasing' : 'stay', loginReturn }); }
   setLoginMode(m) { this.setState({ loginMode: m }); }
   loginAs(role) {
     const base = { loggedIn: true, role: role, userMenu: false, loginIntent: null, loginReturn: null, loginOpen: false, sheetDrag: null };
@@ -4233,7 +4233,7 @@ class Component extends DCLogic {
       setLoginLogin: () => this.setLoginMode('login'), setLoginRegister: () => this.setLoginMode('register'),
       loginTabLoginBg: st.loginMode !== 'register' ? '#fff' : 'transparent', loginTabLoginColor: st.loginMode !== 'register' ? '#29363c' : '#57737e',
       loginTabRegBg: st.loginMode === 'register' ? '#fff' : 'transparent', loginTabRegColor: st.loginMode === 'register' ? '#29363c' : '#57737e',
-      goKosten: () => this.goInfoPage('kosten'), goBeratung: () => this.goInfoPage('wunschrad'), goKonditionen: () => this.setState({ area: 'leasing', section: 'konditionen' , kondViaMenu: false }),
+      goKosten: () => this.goInfoPage('kosten'), goBeratung: () => this.goInfoPage('wunschrad'), goKonditionen: () => !st.loggedIn ? this.goLogin('stay') : this.setState({ area: 'leasing', section: 'konditionen' , kondViaMenu: false }),
       goWarenkorb: () => this.goStep('warenkorb'), goFreigabe: () => this.goStep('freigabe'),
       goPersoenlich: () => this.goStep('persoenlich'), goZusatz: () => { const n = this.zusatzNextSub(); if (n) this.goStep('zusatz', n); else this.goStep(this.nextOpenStep()); },
       goVertrag: () => this.goStep('vertrag'), goBikes: () => this.goBikes(),
