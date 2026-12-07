@@ -87,7 +87,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 
 ## 8a. Deine Fahrräder
 - **Nach dem Unterschreiben** springt die Seite direkt zu „Deine Fahrräder“ (07.12.2026). Darunter: Karte „Neuer Antrag“ und die **Historie**
-  der Anträge. „Dein Leasing“ zeigt weiterhin die Abschluss-Karte mit „Neuen Antrag stellen“ und der Historie.
+  der Anträge. „Dein Leasing“ zeigt weiterhin die Abschluss-Karte; „Neuen Antrag stellen“ dort ist dieselbe Plus-Karte wie in „Deine Fahrräder“
+  (gestrichelt, ausgegrautes Plus, 520 px breit wie die grüne Karte), darunter die Historie.
 - Unter dem Vertrag: Karte „Neuer Antrag“ (gestrichelter Rahmen, großes ausgegrautes Plus in der Mitte, Text „Noch ein Rad
   gewünscht? Bis zu 2 Verträge möglich.“), **gleiche Breite** wie die Vertragskarte (max. 560 px), ganze Karte klickbar,
   beim Drüberfahren dunkler (07.12.2026). Verworfen: breiter Kasten mit Plus-Kreis links und Button „Neuer Antrag“.

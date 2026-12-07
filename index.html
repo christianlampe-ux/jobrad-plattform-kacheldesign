@@ -3077,13 +3077,7 @@ class Component extends DCLogic {
           <sc-if value="{{ kHubDone }}">
             <div style="display:flex;align-items:center;gap:12px;background:#f2fbe7;border:1px solid #c8ed9c;border-radius:2px;padding:14px 18px;margin-bottom:24px;max-width:560px"><span style="width:30px;height:30px;flex:none;border-radius:999px;background:#4f9c0d;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><div style="font-size:14px;color:#267b00"><strong>Antrag abgeschlossen.</strong> Dein Vertrag liegt jetzt unter „Deine Fahrräder".</div></div>
           </sc-if>
-          <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;max-width:640px;margin-bottom:44px">
-            <div style="flex:1;min-width:min(220px,100%);background:#fff;border:1px solid #d0dade;border-radius:2px;padding:22px;display:flex;flex-direction:column">
-              <div style="font-size:16px;font-weight:700;letter-spacing:-0.01em;margin-bottom:4px">Neuen Antrag stellen</div>
-              <div style="font-size:13.5px;line-height:1.55;color:#485e68;margin-bottom:16px;flex:1">Beantrage jetzt ein Leasing-Rad für Alltag, Sport oder Freizeit.</div>
-              <button onClick="{{ startNewApp }}" style="align-self:flex-start;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:11px 22px;font:600 14px Calmetta;cursor:pointer" style-hover="background:#29363c">Starten</button>
-            </div>
-          </div>
+          <div style="margin-bottom:44px;max-width:520px"><button onClick="{{ startNewApp }}" aria-label="Neuen Antrag stellen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:none;box-sizing:border-box;min-height:180px;padding:24px 16px;background:#fff;border:1px dashed #b2c1c8;border-radius:0;cursor:pointer;font-family:Calmetta;color:#7b94a0;text-align:center" style-hover="border-color:#7b94a0;color:#2B373D"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span style="font:600 15px Calmetta">Neuen Antrag stellen</span><span style="font:400 13px/1.4 Calmetta">Beantrage jetzt ein Leasing-Rad für Alltag, Sport oder Freizeit.</span></button></div>
           <h2 style="font:700 17px Calmetta;color:#2B373D;margin:0 0 8px">Historie</h2>
           <div style="max-width:640px;border-top:1px solid #e6ebee">
             <sc-for list="{{ applicationsView }}" as="a" hint-placeholder-count="2">
