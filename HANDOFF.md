@@ -39,6 +39,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - Desktop: Berechnen-Balken **bleibt** auf den Detailseiten (entschieden 07.12.2026).
 - **Verworfen:** Farbfläche, die sich beim Scrollen zu einem schmalen Balken mit Badge zusammenschiebt (Kompakt-Balken).
 - Primäre Buttons stehen **unter dem Text**, nicht in der Farbfläche.
+- **Klick auf die gesamte Farbfläche** (Desktop und Mobil) führt zurück zu „Dein Leasing“. Buttons in der Fläche (Zurück,
+  freigeben/ablehnen, Aktion) behalten ihre eigene Funktion (entschieden 07.12.2026).
 
 ## 5. Freigabe
 - Text und Headline je Status:
