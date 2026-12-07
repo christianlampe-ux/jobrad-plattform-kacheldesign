@@ -103,5 +103,7 @@ Bankverbindung nicht nötig (Gehaltsumwandlung).
 - Calmetta nicht öffentlich → Fira Sans. React/Leaflet lokal in `vendor/`.
 - Ursprünglich zusätzlich als Claude-Artifact „fast-lane_extended“ veröffentlicht (privat).
 - **Gears (intern, 07.12.2026):** `pnpm build` lädt den Prototyp zusätzlich auf Gears hoch (nur mit JobRad-Login).
-  Erster Upload: https://3594ea1d4986.gears.jobrad.dev/storage/christian.lampe/jobrad-plattform-kacheldesign/kacheldesign/main/1/
+  Feste Adresse (leitet immer auf den neuesten Upload): https://3594ea1d4986.gears.jobrad.dev/storage/christian.lampe/jobrad-plattform-kacheldesign/kacheldesign/main/index.html
   Namespace `christianlampe-ux` und `jobrad-gmbh/christians-sandbox` lehnt Gears ab („namespace not allowed“) → persönlicher Namespace.
+- Gears verbietet per CSP `eval`/`new Function`. Deshalb bettet `tools/build.py` die Logik zusätzlich als normales Skript
+  (`window.__dcLogicFactory`) ein, und `support.js` nutzt diese statt `new Function`, wenn vorhanden.

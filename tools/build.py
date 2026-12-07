@@ -30,5 +30,10 @@ head_extra = """<meta name="apple-mobile-web-app-capable" content="yes">
 vp='<meta name="viewport" content="width=device-width, initial-scale=1">'
 assert src.count(vp)==1
 src=src.replace(vp,'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+head_extra)
+# Logik zusaetzlich als normales Skript einbetten: Gears erlaubt kein new Function/eval (CSP).
+m=re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>',src,re.S); assert m
+factory='<script>window.__dcLogicFactory=function(DCLogic,StreamableLogic,React){\n'+m.group(1)+'\n;return (typeof Component!=="undefined"&&Component)||undefined;};</script>\n'
+sup='<script src="./support.js"></script>'; assert src.count(sup)==1
+src=src.replace(sup,factory+sup,1)
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(src)
 print('index.html gebaut')

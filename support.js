@@ -840,6 +840,10 @@
     }
   };
   function evalDcLogic(src) {
+    // Von tools/build.py vorab eingebettete Logik nutzen (Gears-CSP verbietet new Function).
+    if (typeof window !== "undefined" && typeof window.__dcLogicFactory === "function") {
+      return window.__dcLogicFactory(StreamableLogic, StreamableLogic, getReact());
+    }
     //! nosemgrep: eval-and-function-constructor
     const fn = new Function(
       "DCLogic",
