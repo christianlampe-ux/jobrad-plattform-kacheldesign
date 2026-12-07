@@ -55,6 +55,7 @@ Oben rechts „State“ bzw. kleine Demo-Buttons („freigeben“, „ablehnen�
   **Keine grünen Buttons. Buttons nie volle Breite.**
 - **Badges** eckig (`border-radius:2px`), damit sie sich klar von Buttons unterscheiden.
   Status-Badges: Offen (leerer Kreis), Erledigt (gefüllt schwarz + Haken), Abgelehnt (gefüllt rot + Kreuz).
+- Kacheln, Karten, Boxen, Sheets und Icon-Flächen **ohne Eckenrundung** (`border-radius:0`). Rund bleiben nur Pills/Buttons, Kreise und Eingabefelder.
 - Kacheln und Karten mit eckigen Ecken. Flache, ruhige Gestaltung im Stil von jobrad.org (Farbflächen, leichte Headlines).
 - **Keine Versalien** (kein `text-transform:uppercase`), **kein Wizard, keine Schritt-Nummerierung.**
 - Detailseiten: **keine Notifications/Banner**; Statusinfos stehen im Seitentext (Headline + Text ändern sich je Status).
