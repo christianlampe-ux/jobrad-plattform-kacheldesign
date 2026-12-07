@@ -78,7 +78,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   (07.12.2026), nicht darunter; Felder Personalnummer, Wohnadresse; „Für die Gehaltsabrechnung“: **Vorsteuerabzug** (hierher verschoben),
   Abrechnungsnummer, Zuschuss (optional); Checkbox **Schloss-Nachweis** („im Schadensfall Kaufbeleg des Schlosses
   gegenüber der Versicherung nachweisen“). Im Prototyp werden leere Felder beim Absenden mit Demo-Werten gefüllt.
-- **Formular nach Vorschlag B „Fast geschafft“** (07.12.2026): Titel „Fast geschafft, Lena!“, Satz „x von 9 Angaben haben wir schon“, Fortschrittsbalken.
+- **Formular nach Vorschlag B „Fast geschafft“** (07.12.2026): Titel „Fast geschafft, Lena!“, Satz „x von 9 Angaben haben wir schon“, Fortschrittsbalken (gefüllte Striche in JobRad-Grün `#B0E572`).
   Block „Haben wir schon“ auf **grauer Fläche** (deutlich getrennt), als Liste mit grünen Haken (Anrede, Name, E-Mail, Unternehmen …) und „Ändern“-Link; darunter – getrennt durch eine dunkle Linie – „Noch x Angaben“ mit den
   offenen Feldern. „Ändern“ schaltet in den Bearbeiten-Modus (Titel „Deine Angaben für die Freigabe“, Anrede über Name).
   Verworfene Alternativen (A: eine Frage pro Bildschirm, C: Antippen statt Eintippen, D: Ziel im Blick) – Entwurfsbild nur lokal, nicht im Repo.
