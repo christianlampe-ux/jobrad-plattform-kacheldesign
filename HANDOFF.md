@@ -18,6 +18,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   1. Start · Leasing · Fahrräder · Warenkorb · Mehr – entfernt.
   2. Nur im Leasing: Start + vier Bereiche mit kleinen Farbkarten als Icons – gebaut, dann ebenfalls entfernt.
   Code ist noch vorhanden, aber abgeschaltet (`tabBar = false`).
+- **Desktop-Seitenleiste** (07.12.2026): bleibt beim Scrollen stehen (sticky) und endet an der Oberkante des Footers – kommt der Footer
+  ins Bild, wird die Leiste mit nach oben geschoben. Footer volle Breite.
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
 - **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein kleiner Pfeil nach rechts (ohne sichtbaren Kreis), 28 px hoch wie das Status-Badge
   (mobil oben rechts neben dem Badge, Desktop unten rechts). Pfeil dunkel, auf der dunklen Zusatzleistungen-Kachel weiß. Auf den
@@ -128,6 +130,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   deinen Abholcode.“ Sobald freigeschaltet: Badge „Abholbereit“, Code sichtbar, „Zeig den Code bei … vor.“ Im Prototyp schaltet der kleine
   Demo-Schalter **„B-Bot“** oben rechts in der Karte den Code frei (und wieder zurück). Verworfen: A Radfoto, B Countdown, C Konfetti-Feier,
   D1 QR-Code, D3 Foto-Ticket, D4 Checkliste.
+- **Kein Konfetti-Regen** mehr unter „Alles erledigt – gute Fahrt!“ (07.12.2026); die kurze Farb-Animation der Karte bleibt.
 - **Nach dem Unterschreiben** landet man auf **„Dein Leasing“ mit der Erfolgsmeldung** („Alles erledigt – gute Fahrt!“), nicht auf „Deine Fahrräder“
   (geändert 07.12.2026). „Deine Fahrräder“ zeigt Vertrag, Karte „Neuer Antrag“ und die **Historie** der Anträge. „Dein Leasing“ zeigt weiterhin die Abschluss-Karte; „Neuen Antrag stellen“ dort ist dieselbe Plus-Karte wie in „Deine Fahrräder“
   (gestrichelt, ausgegrautes Plus, 520 px breit wie die grüne Karte), darunter die Historie.
