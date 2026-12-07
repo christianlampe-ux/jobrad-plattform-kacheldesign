@@ -37,7 +37,11 @@ python3 tools/build.py                                                          
 python3 -m http.server 8765 &                                                                # lokal ansehen
 python3 tools/screenshot.py                                                                  # Screenshots nach shots/
 git add -A && git commit -m "…" && git push                                                  # GitHub Pages aktualisiert sich
+pnpm build                                                                                   # baut index.html + Upload nach Gears (intern)
 ```
+Gears (nur mit JobRad-Login): `pnpm build` lädt index.html, support.js, image-slot.js, vendor/ und assets/ hoch
+(Konfiguration in `rsbuild.config.ts`). Gears lässt nur den persönlichen Namespace `christian.lampe` zu.
+Die Build-Nummer steigt pro Upload; die Adresse steht am Ende der Build-Ausgabe.
 Demo-Ablauf im Prototyp: Startseite → „Leasing starten“ → Demo-Login „Lena Berger“ → Kachelseite.
 Oben rechts „State“ bzw. kleine Demo-Buttons („freigeben“, „ablehnen“) schalten Zustände.
 

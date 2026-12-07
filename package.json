@@ -1,0 +1,19 @@
+{
+	"name": "kacheldesign",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"prebuild": "python3 tools/build.py",
+		"build": "rsbuild build"
+	},
+	"devDependencies": {
+		"@jobrad-gmbh/gears-auth": "^1.3.0",
+		"@jobrad-gmbh/gears-plugin-rsbuild": "^0.9.7",
+		"@rsbuild/core": "^1.7.3"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"packageManager": "pnpm@10.20.0"
+}
