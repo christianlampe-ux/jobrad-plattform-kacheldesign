@@ -67,7 +67,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Abrechnungsnummer, Zuschuss (optional); Checkbox **Schloss-Nachweis** („im Schadensfall Kaufbeleg des Schlosses
   gegenüber der Versicherung nachweisen“). Im Prototyp werden leere Felder beim Absenden mit Demo-Werten gefüllt.
 - **Formular nach Vorschlag B „Fast geschafft“** (07.12.2026): Titel „Fast geschafft, Lena!“, Satz „x von 9 Angaben haben wir schon“, Fortschrittsbalken.
-  Block „Haben wir schon“ als Liste mit grünen Haken (Anrede, Name, E-Mail, Unternehmen …) und „Ändern“-Link; darunter „Noch x Angaben“ mit den
+  Block „Haben wir schon“ auf **grauer Fläche** (deutlich getrennt), als Liste mit grünen Haken (Anrede, Name, E-Mail, Unternehmen …) und „Ändern“-Link; darunter – getrennt durch eine dunkle Linie – „Noch x Angaben“ mit den
   offenen Feldern. „Ändern“ schaltet in den Bearbeiten-Modus (Titel „Deine Angaben für die Freigabe“, Anrede über Name).
   Verworfene Alternativen (A: eine Frage pro Bildschirm, C: Antippen statt Eintippen, D: Ziel im Blick) – Entwurfsbild nur lokal, nicht im Repo.
 - **„Anfrage ansehen“** (Secondary-Button) auf der Freigabe-Seite nach dem Absenden (In Prüfung und Freigabe aktiv): öffnet ein Sheet mit allen
@@ -124,6 +124,10 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   gewünscht? Bis zu 2 Verträge möglich.“), **gleiche Breite** wie die Vertragskarte (max. 560 px), ganze Karte klickbar,
   beim Drüberfahren dunkler (07.12.2026). Verworfen: breiter Kasten mit Plus-Kreis links und Button „Neuer Antrag“.
 
+- **Übernahmecode auf „Deine Fahrräder“** (07.12.2026): In der neuesten Vertragskarte steht nach Abschluss ein grauer Kasten „Wird kurz geprüft –
+  Dein Übernahmecode kommt gleich“. Sobald freigeschaltet (Demo: B-Bot-Schalter auf „Dein Leasing“), erscheint dort groß der Code mit
+  „Bereit zur Übernahme“. Auf beiden Seiten heißt es jetzt einheitlich **Übernahmecode** (statt Abholcode).
+- **Verfügbare Aktionen** in den Vertrags-Details als **Secondary-Buttons im 2×2-Raster** (statt grüner Textlinks).
 - **Historie** auf „Deine Fahrräder“ so klein und unauffällig wie möglich: graue 12-px-Zeilen (Datum · Titel · Status), ohne Trennlinien (07.12.2026).
 - **Details eines Vertrags ohne Icons** (07.12.2026): keine Abschnitts-Icons, keine Pfeile vor den Aktionen, keine Download-/Beleg-Icons.
   Nur der Zurück-Pfeil und der Pfeil am Button „Details ansehen/schließen“ bleiben.
