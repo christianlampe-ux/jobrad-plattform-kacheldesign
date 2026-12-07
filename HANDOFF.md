@@ -89,6 +89,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - Drei Angebote: Cube Kathmandu (lokaler Fachhändler), Cityflow C3 (JobRad Shop, online), Riverline Trail 7 (fiktiv, online).
 - Badges in den Karten: **Lokaler Fachhändler** (Laden-Icon) / **Onlinehändler** (Globus-Icon) – **weiß mit feiner grauer Outline**
   (entschieden 07.12.2026). Verworfen: farbige Badges (Maigrün / Pink).
+- **Shop-Tab im Warenkorb:** statt „Zur Kasse“, „PayPal · Jetzt kaufen“ und Zahlarten nur ein prominenter pinker Button **„Zum Shop →“** (07.12.2026).
 - **Angebotsnummer nur in der Angebotsansicht** („Angebot ansehen“), nicht in den Karten.
 
 ## 7. Zusatzleistungen
