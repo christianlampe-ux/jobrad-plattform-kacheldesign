@@ -118,6 +118,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Die Illustrationen von E-Bike und Fahrrad wurden auf Wunsch getauscht (07.12.2026).
 - **„Aus deinem Warenkorb“** im Rechner zeigt dieselbe Karte wie im Warenkorb (Händler-Badge, Titel, Anbieter · Lieferung,
   gelbe Preis-Pille, Zubehör, grüner Rahmen), nur mit „Im Warenkorb ändern“ statt „Angebot ansehen“.
+- Gelber Button in der Ergebniskarte: **„Leasing starten“**, solange nichts begonnen ist; **„Leasing fortsetzen“**, sobald ein Schritt
+  begonnen/erledigt ist (springt zum nächsten offenen Schritt). Abgemeldet öffnet er das Anmelde-Sheet (07.12.2026).
 - Ergebniskarte Anthrazit: Ersparnis in Maigrün, pinkes Prozent-Badge, Nettobelastung, gelber CTA „Leasing starten“.
 - **Vereinfachtes Modell** (Rate ≈ Preis × 0,0286, §32a-Tarif vereinfacht, SV-Sätze mit BBG, Übernahme 17,5 %).
   Größenordnung stimmt mit businessbike überein, keine exakten Werte.
