@@ -89,6 +89,10 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Basis-Angaben (Kaufpreis, Brutto mit Slider), „Erweiterte Einstellungen“ (UVP, Zuschuss, Service + Zahler,
   Versicherung + Zahler, KV gesetzlich/privat, Zusatzbeitrag, Steuerklasse, Bundesland, Kinderfreibeträge,
   Kirchensteuer, Rentenversicherung), „Ersparnisrechnung anzeigen“ (Tabelle Privatkauf vs. JobRad + 36-Monats-Vergleich).
+- **Fahrrad-Typ-Kacheln:** eigene Icons je Typ (E-Bike, E-MTB mit Stollenreifen, Fahrrad, Mountainbike, Lastenrad mit Ladebox).
+  Die Illustrationen von E-Bike und Fahrrad wurden auf Wunsch getauscht (07.12.2026).
+- **„Aus deinem Warenkorb“** im Rechner zeigt dieselbe Karte wie im Warenkorb (Händler-Badge, Titel, Anbieter · Lieferung,
+  gelbe Preis-Pille, Zubehör, grüner Rahmen), nur mit „Im Warenkorb ändern“ statt „Angebot ansehen“.
 - Ergebniskarte Anthrazit: Ersparnis in Maigrün, pinkes Prozent-Badge, Nettobelastung, gelber CTA „Leasing starten“.
 - **Vereinfachtes Modell** (Rate ≈ Preis × 0,0286, §32a-Tarif vereinfacht, SV-Sätze mit BBG, Übernahme 17,5 %).
   Größenordnung stimmt mit businessbike überein, keine exakten Werte.
