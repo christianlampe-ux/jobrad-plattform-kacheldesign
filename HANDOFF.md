@@ -18,8 +18,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   2. Nur im Leasing: Start + vier Bereiche mit kleinen Farbkarten als Icons – gebaut, dann ebenfalls entfernt.
   Code ist noch vorhanden, aber abgeschaltet (`tabBar = false`).
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
-- **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein schwarzer Kreis mit Pfeil nach rechts, 28 px hoch wie das Status-Badge
-  (mobil oben rechts neben dem Badge, Desktop unten rechts). Auf der dunklen Zusatzleistungen-Kachel mit feiner weißer Linie. Auf den
+- **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein Kreis mit Pfeil nach rechts (Hintergrund = 70 % der Kachelfarbe auf Weiß, keine Outline), 28 px hoch wie das Status-Badge
+  (mobil oben rechts neben dem Badge, Desktop unten rechts). Pfeil dunkel, auf der dunklen Zusatzleistungen-Kachel weiß. Auf den
   Detailseiten oben derselbe Kreis (40 px) mit Pfeil nach links vor „Zurück“.
 - **Übergänge** (07.12.2026): Kachel öffnen → Kachel hebt sich leicht an, die anderen treten zurück, dann fährt die Detailseite als Karte von
   unten herein. Zurück → Detailseite fährt nach unten weg, die besuchte Kachel „setzt sich“ an ihren Platz, die anderen blenden ein.
