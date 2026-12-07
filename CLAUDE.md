@@ -42,6 +42,8 @@ pnpm build                                                                      
 Gears (nur mit JobRad-Login): `pnpm build` lädt index.html, support.js, image-slot.js, .image-slots.state.json (Fotos), vendor/ und assets/ hoch
 (Konfiguration in `rsbuild.config.ts`). Gears lässt nur den persönlichen Namespace `christian.lampe` zu.
 Feste Adresse (immer neuester Upload): https://3594ea1d4986.gears.jobrad.dev/storage/christian.lampe/jobrad-plattform-kacheldesign/kacheldesign/main/index.html
+Ansicht in Chrome: immer die **lokale Version** (`http://127.0.0.1:8765/index.html`) öffnen bzw. nach jeder Änderung neu laden – nicht Gears.
+
 Demo-Ablauf im Prototyp: Startseite → „Leasing starten“ → Demo-Login „Lena Berger“ → Kachelseite.
 Oben rechts „State“ bzw. kleine Demo-Buttons („freigeben“, „ablehnen“) schalten Zustände.
 
