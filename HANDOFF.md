@@ -38,6 +38,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - Mobil: keine Thumb-Navigation, kein Berechnen-Balken auf Detailseiten.
 - Desktop: Berechnen-Balken **bleibt** auf den Detailseiten (entschieden 07.12.2026).
 - **Verworfen:** Farbfläche, die sich beim Scrollen zu einem schmalen Balken mit Badge zusammenschiebt (Kompakt-Balken).
+- **Seiten neben der Seitenleiste sind linksbündig** (Inhalt beginnt auf Desktop überall bei 278 px, 28 px neben der Leiste), nicht zentriert.
+  Gilt für Leasing, Fahrräder, Konditionen, Rechner, Bike-Beratung, Händlersuche, Schutz, Warenkorb u. a. (07.12.2026).
 - Primäre Buttons stehen **unter dem Text**, nicht in der Farbfläche.
 - **Klick auf die gesamte Farbfläche** (Desktop und Mobil) führt zurück zu „Dein Leasing“. Buttons in der Fläche (Zurück,
   freigeben/ablehnen, Aktion) behalten ihre eigene Funktion (entschieden 07.12.2026).
@@ -60,6 +62,12 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Abrechnungsnummer, Zuschuss (optional); Checkbox **Schloss-Nachweis** („im Schadensfall Kaufbeleg des Schlosses
   gegenüber der Versicherung nachweisen“). Im Prototyp werden leere Felder beim Absenden mit Demo-Werten gefüllt.
 - Offene Frage: Soll die Schloss-Checkbox Pflicht sein (Absenden blockieren)?
+
+- **Neuer Antrag mit gültiger Freigabe** (07.12.2026): Die Freigabe aus dem letzten Antrag (8 Wochen) wird übernommen. „Freigabe anfragen“ entfällt;
+  stattdessen „Du hast schon eine Freigabe“ mit Gültigkeit und **allen Angaben aus dem Formular** (Anrede, Name, E-Mail, Unternehmen, Personalnr.,
+  Adresse, Vorsteuer, Abrechnungsnr., Zuschuss, Schloss-Nachweis). Buttons „Weiter zum Warenkorb“ und „Angaben ändern“.
+  Ändert der User etwas, wird die Freigabe **neu angefragt** (Status „In Prüfung“, Hinweis im Sheet und auf der Seite, Toast). Ohne Änderung bleibt sie gültig.
+  Ist die Freigabe abgelaufen, erscheint wie gewohnt „Freigabe anfragen“.
 
 ## 6. Warenkorb
 - Satz: „Wähle dein Wunschangebot aus – das reicht schon.“ (Annehmen ist nicht nötig, Auswählen reicht.)
