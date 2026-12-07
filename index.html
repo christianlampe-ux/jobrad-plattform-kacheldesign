@@ -2710,7 +2710,7 @@ In der Übersicht findest du jederzeit alle Infos zu deinem Fahrrad und deinen g
     <sc-if value="{{ tabBar }}"><sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
       <button onClick="{{ tb.go }}" aria-label="{{ tb.label }}" aria-current="{{ tb.current }}" style="position:relative;min-height:56px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color: {{ tb.color }};font: {{ tb.weight }} 11px/1.15 Calmetta;text-align:center">
         <span style="position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:999px;background: {{ tb.pillBg }};transition:background .15s ease">
-          <sc-if value="{{ tb.isStart }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></sc-if>
+          <sc-if value="{{ tb.isArea }}"><span aria-hidden="true" style="display:block;width:20px;height:24px;background: {{ tb.cardBg }};box-shadow: {{ tb.cardRing }}"></span></sc-if><sc-if value="{{ tb.isStart }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></sc-if>
           <sc-if value="{{ tb.isShop }}"><svg width="26" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="4.5"></circle><circle cx="22" cy="16" r="4.5"></circle><path d="M6 16l4.5-7h8l3.5 7M10.5 9l4.5 7h3M18 9l-1.2-3h-2.5"></path></svg></sc-if>
           <sc-if value="{{ tb.isLeasing }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect></svg></sc-if><sc-if value="{{ tb.showUp }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="m6 15 6-6 6 6"></path></svg></sc-if>
           <sc-if value="{{ tb.isCart }}"><svg data-cart-icon="1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.2L21 7H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg></sc-if>
@@ -3716,7 +3716,7 @@ class Component extends DCLogic {
     const ovOpen = checkItems.filter(x => !x.done);
     const ovNextItem = ovOpen.find(x => x.label !== 'Vertrag zustimmen') || ovOpen[0] || null;
     const tabBarBase = isMobile && !!st.loggedIn && (st.role || 'mitarbeiter') === 'mitarbeiter' && area !== 'ag' && area !== 'haendlerportal' && area !== 'login' && !(area === 'leasing' && st.section === 'antrag' && ['freigabe', 'warenkorb', 'zusatz', 'vertrag'].includes(st.step));
-    const tabBar = false; // Thumb-Navigation entfernt – Navigation über Burger-Menü im Header
+    const tabBar = isMobile && !!st.loggedIn && (st.role || 'mitarbeiter') === 'mitarbeiter' && area === 'leasing' && st.section === 'antrag'; // Thumb-Navigation nur im Leasing: Start + vier Bereiche
 
     const kColors = { freigabe: '#B0E572', warenkorb: '#FFFA65', zusatz: '#2B373D', vertrag: '#FFBCDF' }; const kFg = { freigabe: '#2B373D', warenkorb: '#2B373D', zusatz: '#ffffff', vertrag: '#2B373D' };
     const kSel = (this.offers || []).find(o => o.id === st.selectedOfferId) || null;
@@ -3763,22 +3763,18 @@ class Component extends DCLogic {
     const tabSelOffer = (this.offers || []).find(o => o.id === st.selectedOfferId);
     const tabCartCount = (tabSelOffer ? 1 + (tabSelOffer.accessories || []).length : 0) + Object.values(st.directQty || {}).reduce((a2, q) => a2 + (q || 0), 0);
     const tabKey = st.mobileMenu ? 'mehr' : (area === 'info' && (st.infoPage || 'uebersicht') === 'uebersicht') ? 'start' : (area === 'leasing' && st.section === 'bikes') ? 'bikes' : (area === 'leasing' && st.section === 'antrag' && st.step === 'warenkorb' && st.cartViaTab) ? 'cart' : area === 'leasing' ? 'leasing' : area === 'cart' ? 'cart' : 'mehr';
+    const tabArea = (area === 'leasing' && st.section === 'antrag') ? st.step : '';
     const tabDefs = [
-      ['start', 'Start', () => this.setState({ area: 'info', infoPage: 'uebersicht', mobileMenu: false })],
-      ['leasing', 'Leasing', () => { this.setState({ mobileMenu: false, stepListOpen: false, calcOpen: false, chatOpen: false, helpMenuOpen: false }); this.goAntrag(); }],
-      ['bikes', 'Fahrräder', () => { this.setState({ mobileMenu: false, calcOpen: false }); this.goBikes(); }],
-      ['cart', 'Warenkorb', () => { this.setState({ mobileMenu: false }); this.goCart(); this.setState({ cartViaTab: true }); }],
-      ['mehr', 'Mehr', () => this.setState(x => ({ mobileMenu: !x.mobileMenu }))],
+      ['start', 'Start', null, () => this.setState({ area: 'info', infoPage: 'uebersicht', mobileMenu: false, calcOpen: false })],
+      ['freigabe', 'Freigabe', '#B0E572', () => this.goStep('freigabe')],
+      ['warenkorb', 'Warenkorb', '#FFFA65', () => this.goStep('warenkorb')],
+      ['zusatz', 'Zusatz­leistungen', '#2B373D', () => this.goStep('zusatz')],
+      ['vertrag', 'Leasing­vertrag', '#FFBCDF', () => this.goStep('vertrag')],
     ];
-    const tabs = tabDefs.map(([k, label, go]) => {
-      const on = tabKey === k;
-      let badge = '', badgeBg = '#FFBCDF';
-      
-      const cartDot = k === 'cart' && (tabCartCount > 0 || ((this.offers || []).length > 0 && !!st.loggedIn));
-      const newDot = k === 'leasing' && s.approval === 'approved' && st.approvedSeen === false;
-      
-      return { label, go, current: on ? 'page' : 'false', isStart: k === 'start', isShop: k === 'bikes', isLeasing: k === 'leasing', showUp: false, isCart: k === 'cart', isMore: k === 'mehr',
-        color: on ? '#2B373D' : '#8a9aa2', weight: on ? 700 : 400, pillBg: 'transparent', newDot, cartDot, badgeColor: k === 'cart' ? '#fff' : '#2B373D', badge, showBadge: !!badge, badgeBg };
+    const tabs = tabDefs.map(([k, label, col, go]) => {
+      const on = tabArea === k;
+      return { label, go, current: on ? 'page' : 'false', isStart: k === 'start', isArea: !!col, cardBg: col || 'transparent', cardRing: on ? '0 0 0 2px #fff, 0 0 0 4px #2B373D' : 'inset 0 0 0 1px rgba(43,55,61,0.18)', isShop: false, isLeasing: false, isCart: false, isMore: false, showUp: false,
+        color: on ? '#2B373D' : '#57737e', weight: on ? 700 : 500, pillBg: 'transparent', newDot: false, cartDot: false, badge: '', showBadge: false, badgeBg: '#FFBCDF', badgeColor: '#2B373D' };
     });
 
     // cart — leasingfähige Angebote (eins wählbar) + leasingfähiges Zubehör + nicht-leasingfähiger Direktkauf
@@ -4525,7 +4521,7 @@ class Component extends DCLogic {
 
       nv, pl, zsub: zsub2,
       bp, isMobile, isTablet, pageMax, padX, headerGap: isMobile ? 10 : 26, stepLine: isMobile ? 'none' : 'block', stepperOverflow: isMobile ? 'auto' : 'visible', stepBtnFlex: isMobile ? '0 0 auto' : '1', stepBtnMin: isMobile ? '160px' : '0',
-      toastShow: !!st.toast, toastT: st.toast || {}, toastHasBtn: !!(st.toast && st.toast.btn), toastBottom: rateBarShow ? 78 : 24,
+      toastShow: !!st.toast, toastT: st.toast || {}, toastHasBtn: !!(st.toast && st.toast.btn), toastBottom: tabBar ? 88 + (rateBarShow ? 48 : 0) : (rateBarShow ? 78 : 24),
       toastIconBg: !st.toast ? '#fff' : ({ ok: '#9dde4c', sent: '#9dde4c', err: '#db0a0a', info: '#29363c' })[st.toast.kind] || '#29363c',
       toastRole: st.toast && st.toast.kind === 'err' ? 'alert' : 'status', toastLive: st.toast && st.toast.kind === 'err' ? 'assertive' : 'polite',
       toastTouchStart: (e) => { const t = e.touches && e.touches[0]; this._tX = t ? t.clientX : null; this._tY = t ? t.clientY : null; },
@@ -4550,7 +4546,7 @@ class Component extends DCLogic {
       demoApprove: () => this.approve(), demoReject: () => this.reject(),
       rateBarShow, rateBarTopShow: false, stepNavShow, tabSpacerH: tabBar ? (stepNavShow ? 136 : 84) + (rateBarShow ? 48 : 0) : 60, dockShow: tabBar || rateBarShow, openCalc: () => this.setState({ calcOpen: true, stepListOpen: false, chatOpen: false }),
       rateBarLabel: 'Bruttorate', rateTickerShow, asideTop: '84px', colMaxW: isMobile ? '100%' : 'calc(100% - 352px)', rateTopStr: (st.calcTouched || calcView.fromCart) ? '≈ ' + calcView.grossRateStr + ' € / Monat' : '–– € / Monat', rateCardHasVals: !!(st.calcTouched || calcView.fromCart), rateCardVal: (st.calcTouched || calcView.fromCart) ? calcView.grossRateStr + ' €' : '–– €', rateCardLine: (st.calcTouched || calcView.fromCart) ? (calcView.fromCart ? 'Berechnet mit dem Preis aus deinem Warenkorb' : 'Beispielrechnung mit ' + (Number(String((st.calc || {}).radpreis).replace(/\./g, '')) || 2300).toLocaleString('de-DE') + ' € Radpreis') : 'Wähle ein Angebot oder probier den JobRad®-Rechner aus.', rateCardDot: (!calcView.fromCart || !st.servicePlan || !st.insurancePlan) ? '#FFBCDF' : '#9dde4c', rateBoxValStr: st.calcTouched ? '≈ ' + calcView.grossRateStr + ' € / Monat' : '–– € / Monat', asideMaxH: 'calc(100vh - 100px)', rateBoxBg: (!calcView.fromCart || !st.servicePlan || !st.insurancePlan) ? '#fffde0' : '#f2fbe7', rateBoxBorder: (!calcView.fromCart || !st.servicePlan || !st.insurancePlan) ? '#f0e86a' : '#c8ed9c', rateDot: (!calcView.fromCart || !st.servicePlan || !st.insurancePlan) ? '#ff8cc6' : '#267b00', rateStatus: (() => { const miss = []; if (!calcView.fromCart) miss.push('Rad'); if (!st.servicePlan) miss.push('Service'); if (!st.insurancePlan) miss.push('Versicherung'); if (s.approval === 'not_started' && !((st.extra || {}).zuschuss || '').toString().trim()) miss.push('Zuschuss'); if (!miss.length) return calcView.hasBrutto ? 'Mit deinen Angaben berechnet' : 'Bruttorate vollständig · für netto fehlt dein Gehalt'; return 'Grobe Schätzung · es fehlt noch: ' + miss.join(', '); })(), rateNotExact: !(calcView.fromCart && st.servicePlan && st.insurancePlan && calcView.hasBrutto && !(s.approval === 'not_started' && !((st.extra || {}).zuschuss || '').toString().trim())), rateStatusColor: (!calcView.fromCart || !st.servicePlan || !st.insurancePlan) ? '#FFBCDF' : '#B0E572',  rateBarHasNet: !!calcView.hasBrutto && !!(st.calcTouched || calcView.fromCart), rateBarNet: calcView.netMonthly, rateBarVal: calcView.grossRateStr,
-      fabShow: !!st.loggedIn && !st.toast && !st.chatOpen && !st.stepListOpen && !st.showState && area !== 'ag' && area !== 'haendlerportal', fabBottom: (rateBarShow ? 74 : (isMobile ? 18 : 24)), helpMenuBottom: ((rateBarShow ? 74 : (isMobile ? 18 : 24))) + 58,
+      fabShow: !!st.loggedIn && !st.toast && !st.chatOpen && !st.stepListOpen && !st.showState && area !== 'ag' && area !== 'haendlerportal', fabBottom: tabBar ? 84 + (rateBarShow ? 48 : 0) : (rateBarShow ? 74 : (isMobile ? 18 : 24)), helpMenuBottom: ((tabBar ? 84 + (rateBarShow ? 48 : 0) : (rateBarShow ? 74 : (isMobile ? 18 : 24)))) + 58,
       chatOpen: !!st.chatOpen, chatRef: this._chatRef || (this._chatRef = (el) => { if (el) el.scrollTop = el.scrollHeight; }),
       openChat: () => this.setState({ chatOpen: true }),
       helpMenuOpen: !!st.helpMenuOpen, toggleHelpMenu: () => this.setState({ helpMenuOpen: !this.state.helpMenuOpen }), closeHelpMenu: () => this.setState({ helpMenuOpen: false }),
@@ -4562,7 +4558,7 @@ class Component extends DCLogic {
       chatInput: st.chatInput || '', setChatInput: (e) => this.setState({ chatInput: e.target.value }),
       sendChat: () => this.chatAsk(st.chatInput, checkItems.filter(x => !x.done).map(x => x.label)),
       chatKey: (e) => { if (e.key === 'Enter') this.chatAsk(st.chatInput, checkItems.filter(x => !x.done).map(x => x.label)); },
-      mobBell: isMobile && !!st.loggedIn, tabBar, tabs, showBurger: isMobile && !tabBar, showHeaderCart: role === 'mitarbeiter' && !tabBar,
+      mobBell: isMobile && !!st.loggedIn, tabBar, tabs, showBurger: isMobile, showHeaderCart: role === 'mitarbeiter',
       mMenuMaxH: !tabBar ? 'none' : (pvOn ? 'calc(min(844px, 100vh - 48px) - 16px - 62px - 72px)' : 'calc(100vh - 62px - 72px)'), cartMr: isMobile ? 8 : 12, mNavNotif: () => { this.closeMobileMenu(); this.goNotifications(); },
       backInfo: this.navBackBtn('Zurück zur Übersicht', () => this.goInfo()),
       backContract: this.navBackBtn('Zurück zu deinen Fahrrädern', () => this.closeContract()),
