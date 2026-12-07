@@ -21,11 +21,12 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - **Desktop-Seitenleiste** (07.12.2026): bleibt beim Scrollen stehen (sticky) und endet an der Oberkante des Footers – kommt der Footer
   ins Bild, wird die Leiste mit nach oben geschoben. Footer volle Breite.
   **Kompakter** (228 px breit statt 250, Einträge 36 px statt 44 px, kleinere Gruppenabstände) und **einklappbar** über einen kleinen
-  runden Anfasser auf der rechten Kante → schmale Leiste (64 px) nur mit Icons; Zustand bleibt nach Neuladen erhalten. Mobil unverändert.
+  Knopf mit Doppelpfeil **unten in der Leiste** (bleibt sichtbar) → schmale Leiste (64 px) nur mit Icons; Zustand bleibt nach Neuladen
+  erhalten. Der Umschalter „Mobil-Ansicht“ sitzt rechts neben der Leiste und verdeckt den Knopf nicht. Mobil unverändert.
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
 - **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein kleiner Pfeil nach rechts (ohne sichtbaren Kreis), 28 px hoch wie das Status-Badge
   (mobil oben rechts neben dem Badge, Desktop unten rechts). Pfeil dunkel, auf der dunklen Zusatzleistungen-Kachel weiß. Auf den
-  Detailseiten oben ein Kreis (40 px, 70 % der Kachelfarbe, ohne Outline) mit Pfeil nach links vor „Zurück“.
+  Detailseiten oben ein Kreis (40 px, heller Ton: 40 % der Kachelfarbe auf Weiß, bei Anthrazit ein helleres Grau, ohne Outline) mit Pfeil nach links vor „Zurück“.
 - **Übergänge** (07.12.2026): Kachel öffnen → Kachel hebt sich leicht an, die anderen treten zurück, dann fährt die Detailseite als Karte von
   unten herein. Zurück → Detailseite fährt nach unten weg, die besuchte Kachel „setzt sich“ an ihren Platz, die anderen blenden ein.
 - **Desktop:** In der Farbfläche der Detailseiten steht ebenfalls „← Zurück“ statt der Brotkrumen „Dein Leasing / …“ (07.12.2026).
