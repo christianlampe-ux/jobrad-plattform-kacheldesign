@@ -51,7 +51,7 @@ class Component extends DCLogic {
     favIds: ['cityflow', 'crossover'],
     calc: { radtyp: 'ebike', radpreis: '2300', uvp: '2300', brutto: '3000', zuschuss: '', steuerklasse: 1, kirche: 'ja', rente: 'ja', bundesland: 'by', kinder: '0', kv: 'gesetzlich', zusatz: '2,9', arbeit: 'angestellt', service: 'kein', serviceZahler: 'an', versicherung: 'arbeitgeber' },
     helpCat: 'alle', helpQuery: '',
-    loginMode: 'login',
+    loginMode: 'login', loginOpen: false,
     haendlerQuery: '', haendlerFilter: 'alle',
     appActive: true, justCompleted: false, leasedOfferIds: [], previewMobile: false, chatOpen: false, chatInput: '', chatMsgs: [{ from: 'bot', text: 'Hi! Ich bin dein Leasing-Assistent. Frag mich alles zu deinem Antrag, deinem Rad oder deinem Vertrag.' }],
     applications: [
@@ -298,9 +298,9 @@ class Component extends DCLogic {
   login() {
     if (this.state.loginIntent === 'stay') {
       const r = this.state.loginReturn || { area: 'info', infoPage: 'uebersicht' };
-      this.applyScenario(this.state.scenario, { loggedIn: true, area: r.area, infoPage: r.infoPage, section: r.section, step: r.step, zusatzSub: r.zusatzSub, viewContractId: r.viewContractId, loginIntent: null, loginReturn: null });
+      this.applyScenario(this.state.scenario, { loggedIn: true, area: r.area, infoPage: r.infoPage, section: r.section, step: r.step, zusatzSub: r.zusatzSub, viewContractId: r.viewContractId, loginIntent: null, loginReturn: null, loginOpen: false });
     } else {
-      this.applyScenario(this.state.scenario, { loggedIn: true, area: 'leasing', section: 'antrag', step: 'uebersicht', zusatzSub: null, loginIntent: null });
+      this.applyScenario(this.state.scenario, { loggedIn: true, area: 'leasing', section: 'antrag', step: 'uebersicht', zusatzSub: null, loginIntent: null, loginOpen: false });
     }
   }
 
@@ -398,10 +398,10 @@ class Component extends DCLogic {
   setBlogCat(c) { this.setState({ blogCat: c }); }
   openBlogArticle(id) { this.setState({ area: 'blog', blogArticle: id, userMenu: false, notifOpen: false, mobileMenu: false }); try { window.scrollTo(0, 0); } catch(e) {} }
   closeBlogArticle() { this.setState({ blogArticle: null }); try { window.scrollTo(0, 0); } catch(e) {} }
-  goLogin(intent) { const st = this.state; const loginReturn = st.area === 'login' ? st.loginReturn : (st.area === 'leasing' && !st.loggedIn) ? { area: 'info', infoPage: 'uebersicht' } : { area: st.area, infoPage: st.infoPage, section: st.section, step: st.step, zusatzSub: st.zusatzSub, viewContractId: st.viewContractId }; this.setState({ area: 'login', userMenu: false, viewOfferId: null, loginIntent: intent === 'leasing' ? 'leasing' : 'stay', loginReturn }); }
+  goLogin(intent) { const st = this.state; const loginReturn = st.loginOpen ? st.loginReturn : (st.area === 'leasing' && !st.loggedIn) ? { area: 'info', infoPage: 'uebersicht' } : { area: st.area, infoPage: st.infoPage, section: st.section, step: st.step, zusatzSub: st.zusatzSub, viewContractId: st.viewContractId }; this.setState({ loginOpen: true, mobileMenu: false, userMenu: false, loginIntent: intent === 'leasing' ? 'leasing' : 'stay', loginReturn }); }
   setLoginMode(m) { this.setState({ loginMode: m }); }
   loginAs(role) {
-    const base = { loggedIn: true, role: role, userMenu: false, loginIntent: null, loginReturn: null };
+    const base = { loggedIn: true, role: role, userMenu: false, loginIntent: null, loginReturn: null, loginOpen: false, sheetDrag: null };
     if (role === 'arbeitgeber') { const pend = this.agGenehmigungen.filter(g => g.pending).length; this.setState(Object.assign({}, base, { area: 'ag', agSub: pend > 0 ? 'antraege' : 'uebersicht' })); }
     else if (role === 'haendler') this.setState(Object.assign({}, base, { area: 'haendlerportal' }));
     else if (this.state.loginIntent === 'stay' && this.state.loginReturn) { const r = this.state.loginReturn; this.applyScenario(this.state.scenario, Object.assign({}, base, { area: r.area === 'login' ? 'info' : r.area, infoPage: r.infoPage, section: r.section, step: r.step, zusatzSub: r.zusatzSub, viewContractId: r.viewContractId })); }
@@ -1396,7 +1396,7 @@ class Component extends DCLogic {
       tabAntrag: (a => ({ weight: a ? '600' : '500', color: a ? '#29363c' : '#485e68', bar: a ? '#4f9c0d' : 'transparent' }))(area === 'leasing' && sec === 'antrag'),
       needLogin: area === 'leasing' && !loggedIn,
       goAntrag: () => this.goAntrag(),
-      goInfo: () => this.goInfo(), goLeasing: () => this.goLeasing(), login: () => this.goLogin(), doLogin: () => this.loginAs(st.loginRole), isLogin: area === 'login',
+      goInfo: () => this.goInfo(), goLeasing: () => this.goLeasing(), login: () => this.goLogin(), doLogin: () => this.loginAs(st.loginRole), isLogin: false, loginSheetShow: !!st.loginOpen, closeLogin: () => this.setState({ loginOpen: false, loginIntent: null, loginReturn: null }), dragLogin: this.makeDrag('login', () => this.setState({ loginOpen: false, loginIntent: null, loginReturn: null })),
       loginIsLogin: st.loginMode !== 'register', loginIsRegister: st.loginMode === 'register',
       setLoginLogin: () => this.setLoginMode('login'), setLoginRegister: () => this.setLoginMode('register'),
       loginTabLoginBg: st.loginMode !== 'register' ? '#fff' : 'transparent', loginTabLoginColor: st.loginMode !== 'register' ? '#29363c' : '#57737e',
@@ -2881,27 +2881,27 @@ class Component extends DCLogic {
 
           </sc-if>
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div><div style="font-size:20px;font-weight:700">Verfügbare Aktionen</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><div style="font-size:20px;font-weight:700">Verfügbare Aktionen</div></div>
             <div style="display:flex;flex-direction:column">
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Schaden melden</button>
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Angebot zum Vertragsende</button>
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Vorzeitiges Vertragsende</button>
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Arbeitgeberwechsel</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Schaden melden</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Angebot zum Vertragsende</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Vorzeitiges Vertragsende</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Arbeitgeberwechsel</button>
             </div>
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg></div><div style="font-size:20px;font-weight:700">Dokumente</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Dokumente</div></div>
             <div style="font-size:15px;font-weight:600;color:#3a4b53;margin-bottom:6px">Leasing-Dokumente</div>
             <sc-for list="{{ contractDetail.docs }}" as="d" hint-placeholder-count="2">
-              <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">{{ d.label }}</span><span style="font:500 13px Calmetta;color:#57737e">{{ d.file }}</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="background:#fff;border-color: {{ cGreen }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Herunterladen</button></div>
+              <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">{{ d.label }}</span><span style="font:500 13px Calmetta;color:#57737e">{{ d.file }}</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="background:#fff;border-color: {{ cGreen }}">Herunterladen</button></div>
             </sc-for>
             <div style="font-size:15px;font-weight:600;color:#3a4b53;margin:22px 0 6px">Wichtige Dokumente</div>
-            <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">Merkblatt FullService</span><span style="font:500 13px Calmetta;color:#57737e">merkblatt-fullservice.pdf</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="border-color: {{ cGreen }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Herunterladen</button></div>
+            <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">Merkblatt FullService</span><span style="font:500 13px Calmetta;color:#57737e">merkblatt-fullservice.pdf</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="border-color: {{ cGreen }}">Herunterladen</button></div>
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg></div><div style="font-size:20px;font-weight:700">Fahrrad-Details</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Fahrrad-Details</div></div>
             <div style="display:grid;grid-template-columns: {{ col3 }};gap:22px 30px">
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Typ</div><div style="font-size:15px;font-weight:600">{{ contractDetail.model }}</div></div>
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Kategorie</div><div style="font-size:15px;font-weight:600">{{ contractDetail.category }}</div></div>
@@ -2912,7 +2912,7 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></div><div style="font-size:20px;font-weight:700">Leasing-Infos</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Leasing-Infos</div></div>
             <div style="display:grid;grid-template-columns: {{ col3 }};gap:22px 30px">
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Umwandlungsrate</div><div style="font-size:15px;font-weight:600">{{ contractDetail.umwandlung }} € / Monat</div><div style="font-size:12px;color:#7b94a0;margin-top:2px">Betrag wird vom Bruttolohn abgezogen</div></div>
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Geldwerter Vorteil</div><div style="font-size:15px;font-weight:600">{{ contractDetail.gwv }} € / Monat</div></div>
@@ -2930,11 +2930,11 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:12px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><div style="font-size:20px;font-weight:700">FullService</div></div><button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:8px;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:11px 20px;font:600 14px Calmetta;cursor:pointer;flex:none" style-hover="background:#29363c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M12 14v4M10 16h4"></path></svg>Weiteren Service buchen</button></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:20px;font-weight:700">FullService</div></div><button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:8px;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:11px 20px;font:600 14px Calmetta;cursor:pointer;flex:none" style-hover="background:#29363c">Weiteren Service buchen</button></div>
             <div style="display:grid;grid-template-columns:{{ svcCols }};gap:30px">
               <div>
                 <div style="font-size:14px;line-height:1.6;color:#3a4b53">Mit der <strong>Service-ID {{ contractDetail.serviceId }}</strong> kannst du jedes Vertragsjahr eine Inspektion und Verschleißreparaturen durchführen lassen. Dein Gesamtbudget über die Leasinglaufzeit (3 Jahre) beträgt {{ contractDetail.budgetGesamt }} €.</div>
-                <button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:none;border:none;padding:0;font:600 14px Calmetta;color: {{ cGreen }};cursor:pointer">Zur Werkstattsuche<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
+                <button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:none;border:none;padding:0;font:600 14px Calmetta;color: {{ cGreen }};cursor:pointer">Zur Werkstattsuche</button>
               </div>
               <div>
                 <div style="border-top:1px solid #d0dade;padding-top:12px;margin-bottom:16px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Inspektionsbudget verfügbar</div><div style="font-size:15px;font-weight:600">{{ contractDetail.budgetInspektion }} €</div></div>
@@ -2946,7 +2946,7 @@ class Component extends DCLogic {
               <div style="overflow-x:auto"><div style="min-width:560px">
               <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid #d0dade;font-size:12px;color:#7b94a0"><span>Datum</span><span>Fachhandel</span><span>Servicekosten</span><span>Inspektion</span><span>Beleg</span></div>
               <sc-for list="{{ contractDetail.services }}" as="sv" hint-placeholder-count="1">
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #d0dade;font-size:14px"><span>{{ sv.date }}</span><span>{{ sv.dealer }}</span><span>{{ sv.cost }} €</span><span>{{ sv.inspektion }}</span><button style="display:inline-flex;align-items:center;gap:6px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:7px 14px;font:600 12px Calmetta;color:#29363c;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Beleg</button></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #d0dade;font-size:14px"><span>{{ sv.date }}</span><span>{{ sv.dealer }}</span><span>{{ sv.cost }} €</span><span>{{ sv.inspektion }}</span><button style="display:inline-flex;align-items:center;gap:6px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:7px 14px;font:600 12px Calmetta;color:#29363c;cursor:pointer">Beleg</button></div>
               </sc-for>
               </div></div>
             </sc-if>
@@ -2954,7 +2954,7 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><div style="font-size:20px;font-weight:700">Angebotspreis</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Angebotspreis</div></div>
             <div style="display:grid;grid-template-columns: {{ col3 }};gap:22px 30px">
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Verkaufspreis zzgl. MwSt.</div><div style="font-size:15px;font-weight:600">{{ contractDetail.nettoStr }} €</div></div>
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Mehrwertsteuer 19 %</div><div style="font-size:15px;font-weight:600">{{ contractDetail.mwstStr }} €</div></div>
@@ -2966,14 +2966,14 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div><div style="font-size:20px;font-weight:700">Verlauf</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><div style="font-size:20px;font-weight:700">Verlauf</div></div>
             <sc-for list="{{ contractDetail.verlauf }}" as="v" hint-placeholder-count="3">
               <div style="display:flex;align-items:center;gap:16px;padding:8px 0"><span style="font:500 13px Calmetta;color:#57737e;min-width:150px">{{ v.t }}</span><span style="width:8px;height:8px;flex:none;border-radius:999px;background:#4f9c0d"></span><span style="font-size:14px"><strong>{{ v.bold }}</strong> {{ v.rest }}</span></div>
             </sc-for>
           </div>
 
           <sc-if value="{{ contractDetail.hasOldOffers }}">
-          <div style="{{ cBox }}"><div style="font:700 20px Calmetta;color:#1f2a2f;margin-bottom:4px">Deine Angebote</div><p style="font-size:14px;color:#485e68;margin:0 0 12px">Alle Angebote aus diesem Antrag. Tippe auf ein Angebot, um es anzusehen.</p><div style="display:flex;flex-direction:column"><sc-for list="{{ contractDetail.offersAll }}" as="oo" hint-placeholder-count="2"><button onClick="{{ oo.open }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #e6ebee;padding:14px 0;cursor:pointer;font-family:Calmetta;color:#1f2a2f"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font:600 15px Calmetta">{{ oo.title }}</span><span style="font:500 11px Calmetta;padding:2px 8px;border-radius:2px;background: {{ oo.badgeBg }};color:#1f2a2f">{{ oo.badge }}</span></div><div style="font:400 13px Calmetta;color:#485e68;margin-top:2px">{{ oo.sub }}</div></div><div style="text-align:right;flex:none"><div style="font:600 14px Calmetta">{{ oo.priceStr }}</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:.6"><path d="m9 18 6-6-6-6"></path></svg></button></sc-for></div></div>
+          <div style="{{ cBox }}"><div style="font:700 20px Calmetta;color:#1f2a2f;margin-bottom:4px">Deine Angebote</div><p style="font-size:14px;color:#485e68;margin:0 0 12px">Alle Angebote aus diesem Antrag. Tippe auf ein Angebot, um es anzusehen.</p><div style="display:flex;flex-direction:column"><sc-for list="{{ contractDetail.offersAll }}" as="oo" hint-placeholder-count="2"><button onClick="{{ oo.open }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #e6ebee;padding:14px 0;cursor:pointer;font-family:Calmetta;color:#1f2a2f"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font:600 15px Calmetta">{{ oo.title }}</span><span style="font:500 11px Calmetta;padding:2px 8px;border-radius:2px;background: {{ oo.badgeBg }};color:#1f2a2f">{{ oo.badge }}</span></div><div style="font:400 13px Calmetta;color:#485e68;margin-top:2px">{{ oo.sub }}</div></div><div style="text-align:right;flex:none"><div style="font:600 14px Calmetta">{{ oo.priceStr }}</div></div></button></sc-for></div></div>
           </sc-if>
         </div>
         </sc-if>
@@ -2985,27 +2985,27 @@ class Component extends DCLogic {
           <sc-if value="{{ hasContracts }}"><div style="display:flex;flex-direction:column;gap:16px">
             <sc-for list="{{ contractsView }}" as="c" hint-placeholder-count="1">
               <div style="background:#fff;border-radius:0;overflow:hidden;font-family:Calmetta;color:#1f2a2f;max-width:560px"><div style="padding:16px 16px 4px"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0;font:400 24px/1.2 Calmetta;letter-spacing:-0.005em">{{ c.name }}</div><span style="flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:2px;font:500 12px Calmetta;background:#B0E572;color:#1f2a2f"><span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#1f2a2f"></span>{{ c.status }}</span></div><div style="font:400 14px Calmetta;color:#485e68;margin-top:4px">{{ c.model }} · Vertrag {{ c.id }}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 14px;padding:14px 0;border-top:1px solid #e6ebee;border-bottom:1px solid #e6ebee"><div><div style="font:400 12px Calmetta;color:#485e68">Rate / Monat</div><div style="font:600 20px Calmetta;margin-top:2px">{{ c.rate }} €</div></div><div><div style="font:400 12px Calmetta;color:#485e68">Fahrradpreis</div><div style="font:600 20px Calmetta;margin-top:2px">{{ c.priceStr }} €</div></div><div><div style="font:400 12px Calmetta;color:#485e68">Beginn</div><div style="font:600 20px Calmetta;margin-top:2px;white-space:nowrap">{{ c.date }}</div></div></div></div><div style="padding:12px 16px 18px"><button onClick="{{ c.toggle }}" aria-expanded="{{ c.open }}" style="display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;min-height:44px;padding:0 18px 0 22px;font:600 15px Calmetta;cursor:pointer;background:#1f2a2f;color:#fff">{{ c.btnLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:transform .2s ease;transform: {{ c.chevRot }}"><path d="m6 9 6 6 6-6"></path></svg></button></div><sc-if value="{{ c.open }}"><div style="padding:0 16px 8px;animation:fadeIn .2s ease"><div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div><div style="font-size:20px;font-weight:700">Verfügbare Aktionen</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><div style="font-size:20px;font-weight:700">Verfügbare Aktionen</div></div>
             <div style="display:flex;flex-direction:column">
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Schaden melden</button>
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Angebot zum Vertragsende</button>
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Vorzeitiges Vertragsende</button>
-              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Arbeitgeberwechsel</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Schaden melden</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Angebot zum Vertragsende</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Vorzeitiges Vertragsende</button>
+              <button style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #d0dade;cursor:pointer;padding:16px 2px;font:500 15px Calmetta;color: {{ cGreen }}" style-hover="color:#1b5e00">Arbeitgeberwechsel</button>
             </div>
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg></div><div style="font-size:20px;font-weight:700">Dokumente</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Dokumente</div></div>
             <div style="font-size:15px;font-weight:600;color:#3a4b53;margin-bottom:6px">Leasing-Dokumente</div>
             <sc-for list="{{ contractDetail.docs }}" as="d" hint-placeholder-count="2">
-              <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">{{ d.label }}</span><span style="font:500 13px Calmetta;color:#57737e">{{ d.file }}</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="background:#fff;border-color: {{ cGreen }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Herunterladen</button></div>
+              <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">{{ d.label }}</span><span style="font:500 13px Calmetta;color:#57737e">{{ d.file }}</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="background:#fff;border-color: {{ cGreen }}">Herunterladen</button></div>
             </sc-for>
             <div style="font-size:15px;font-weight:600;color:#3a4b53;margin:22px 0 6px">Wichtige Dokumente</div>
-            <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">Merkblatt FullService</span><span style="font:500 13px Calmetta;color:#57737e">merkblatt-fullservice.pdf</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="border-color: {{ cGreen }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Herunterladen</button></div>
+            <div style="display:grid;grid-template-columns:{{ docCols }};gap:16px;align-items:center;padding:14px 0;border-top:1px solid #d0dade"><span style="font-size:14px;color:#3a4b53">Merkblatt FullService</span><span style="font:500 13px Calmetta;color:#57737e">merkblatt-fullservice.pdf</span><button style="display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:8px 16px;font:600 13px Calmetta;color:#29363c;cursor:pointer" style-hover="border-color: {{ cGreen }}">Herunterladen</button></div>
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg></div><div style="font-size:20px;font-weight:700">Fahrrad-Details</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Fahrrad-Details</div></div>
             <div style="display:grid;grid-template-columns: {{ col3 }};gap:22px 30px">
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Typ</div><div style="font-size:15px;font-weight:600">{{ contractDetail.model }}</div></div>
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Kategorie</div><div style="font-size:15px;font-weight:600">{{ contractDetail.category }}</div></div>
@@ -3016,7 +3016,7 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></div><div style="font-size:20px;font-weight:700">Leasing-Infos</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Leasing-Infos</div></div>
             <div style="display:grid;grid-template-columns: {{ col3 }};gap:22px 30px">
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Umwandlungsrate</div><div style="font-size:15px;font-weight:600">{{ contractDetail.umwandlung }} € / Monat</div><div style="font-size:12px;color:#7b94a0;margin-top:2px">Betrag wird vom Bruttolohn abgezogen</div></div>
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Geldwerter Vorteil</div><div style="font-size:15px;font-weight:600">{{ contractDetail.gwv }} € / Monat</div></div>
@@ -3034,11 +3034,11 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:12px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><div style="font-size:20px;font-weight:700">FullService</div></div><button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:8px;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:11px 20px;font:600 14px Calmetta;cursor:pointer;flex:none" style-hover="background:#29363c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M12 14v4M10 16h4"></path></svg>Weiteren Service buchen</button></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:20px;font-weight:700">FullService</div></div><button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:8px;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:11px 20px;font:600 14px Calmetta;cursor:pointer;flex:none" style-hover="background:#29363c">Weiteren Service buchen</button></div>
             <div style="display:grid;grid-template-columns:{{ svcCols }};gap:30px">
               <div>
                 <div style="font-size:14px;line-height:1.6;color:#3a4b53">Mit der <strong>Service-ID {{ contractDetail.serviceId }}</strong> kannst du jedes Vertragsjahr eine Inspektion und Verschleißreparaturen durchführen lassen. Dein Gesamtbudget über die Leasinglaufzeit (3 Jahre) beträgt {{ contractDetail.budgetGesamt }} €.</div>
-                <button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:none;border:none;padding:0;font:600 14px Calmetta;color: {{ cGreen }};cursor:pointer">Zur Werkstattsuche<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
+                <button onClick="{{ goHaendler }}" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:none;border:none;padding:0;font:600 14px Calmetta;color: {{ cGreen }};cursor:pointer">Zur Werkstattsuche</button>
               </div>
               <div>
                 <div style="border-top:1px solid #d0dade;padding-top:12px;margin-bottom:16px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Inspektionsbudget verfügbar</div><div style="font-size:15px;font-weight:600">{{ contractDetail.budgetInspektion }} €</div></div>
@@ -3050,7 +3050,7 @@ class Component extends DCLogic {
               <div style="overflow-x:auto"><div style="min-width:560px">
               <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid #d0dade;font-size:12px;color:#7b94a0"><span>Datum</span><span>Fachhandel</span><span>Servicekosten</span><span>Inspektion</span><span>Beleg</span></div>
               <sc-for list="{{ contractDetail.services }}" as="sv" hint-placeholder-count="1">
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #d0dade;font-size:14px"><span>{{ sv.date }}</span><span>{{ sv.dealer }}</span><span>{{ sv.cost }} €</span><span>{{ sv.inspektion }}</span><button style="display:inline-flex;align-items:center;gap:6px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:7px 14px;font:600 12px Calmetta;color:#29363c;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Beleg</button></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #d0dade;font-size:14px"><span>{{ sv.date }}</span><span>{{ sv.dealer }}</span><span>{{ sv.cost }} €</span><span>{{ sv.inspektion }}</span><button style="display:inline-flex;align-items:center;gap:6px;border:1px solid #b2c1c8;background:#fff;border-radius:999px;padding:7px 14px;font:600 12px Calmetta;color:#29363c;cursor:pointer">Beleg</button></div>
               </sc-for>
               </div></div>
             </sc-if>
@@ -3058,7 +3058,7 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><div style="font-size:20px;font-weight:700">Angebotspreis</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="font-size:20px;font-weight:700">Angebotspreis</div></div>
             <div style="display:grid;grid-template-columns: {{ col3 }};gap:22px 30px">
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Verkaufspreis zzgl. MwSt.</div><div style="font-size:15px;font-weight:600">{{ contractDetail.nettoStr }} €</div></div>
               <div style="border-top:1px solid #d0dade;padding-top:12px"><div style="font-size:12px;color:#7b94a0;margin-bottom:4px">Mehrwertsteuer 19 %</div><div style="font-size:15px;font-weight:600">{{ contractDetail.mwstStr }} €</div></div>
@@ -3070,25 +3070,22 @@ class Component extends DCLogic {
           </div>
 
           <div style="{{ cBox }}">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><div style="width:38px;height:38px;border-radius:0;background:#f2fbe7;color: {{ cGreen }};display: {{ cIco }};align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div><div style="font-size:20px;font-weight:700">Verlauf</div></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><div style="font-size:20px;font-weight:700">Verlauf</div></div>
             <sc-for list="{{ contractDetail.verlauf }}" as="v" hint-placeholder-count="3">
               <div style="display:flex;align-items:center;gap:16px;padding:8px 0"><span style="font:500 13px Calmetta;color:#57737e;min-width:150px">{{ v.t }}</span><span style="width:8px;height:8px;flex:none;border-radius:999px;background:#4f9c0d"></span><span style="font-size:14px"><strong>{{ v.bold }}</strong> {{ v.rest }}</span></div>
             </sc-for>
           </div>
 
           <sc-if value="{{ contractDetail.hasOldOffers }}">
-          <div style="{{ cBox }}"><div style="font:700 20px Calmetta;color:#1f2a2f;margin-bottom:4px">Deine Angebote</div><p style="font-size:14px;color:#485e68;margin:0 0 12px">Alle Angebote aus diesem Antrag. Tippe auf ein Angebot, um es anzusehen.</p><div style="display:flex;flex-direction:column"><sc-for list="{{ contractDetail.offersAll }}" as="oo" hint-placeholder-count="2"><button onClick="{{ oo.open }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #e6ebee;padding:14px 0;cursor:pointer;font-family:Calmetta;color:#1f2a2f"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font:600 15px Calmetta">{{ oo.title }}</span><span style="font:500 11px Calmetta;padding:2px 8px;border-radius:2px;background: {{ oo.badgeBg }};color:#1f2a2f">{{ oo.badge }}</span></div><div style="font:400 13px Calmetta;color:#485e68;margin-top:2px">{{ oo.sub }}</div></div><div style="text-align:right;flex:none"><div style="font:600 14px Calmetta">{{ oo.priceStr }}</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:.6"><path d="m9 18 6-6-6-6"></path></svg></button></sc-for></div></div>
+          <div style="{{ cBox }}"><div style="font:700 20px Calmetta;color:#1f2a2f;margin-bottom:4px">Deine Angebote</div><p style="font-size:14px;color:#485e68;margin:0 0 12px">Alle Angebote aus diesem Antrag. Tippe auf ein Angebot, um es anzusehen.</p><div style="display:flex;flex-direction:column"><sc-for list="{{ contractDetail.offersAll }}" as="oo" hint-placeholder-count="2"><button onClick="{{ oo.open }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid #e6ebee;padding:14px 0;cursor:pointer;font-family:Calmetta;color:#1f2a2f"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font:600 15px Calmetta">{{ oo.title }}</span><span style="font:500 11px Calmetta;padding:2px 8px;border-radius:2px;background: {{ oo.badgeBg }};color:#1f2a2f">{{ oo.badge }}</span></div><div style="font:400 13px Calmetta;color:#485e68;margin-top:2px">{{ oo.sub }}</div></div><div style="text-align:right;flex:none"><div style="font:600 14px Calmetta">{{ oo.priceStr }}</div></div></button></sc-for></div></div>
           </sc-if>
         </div></sc-if></div>
             </sc-for>
             <button onClick="{{ startNewApp }}" aria-label="Neuer Antrag – noch ein Rad leasen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:560px;box-sizing:border-box;min-height:180px;padding:24px 16px;background:#fff;border:1px dashed #b2c1c8;border-radius:0;cursor:pointer;font-family:Calmetta;color:#7b94a0;text-align:center" style-hover="border-color:#7b94a0;color:#2B373D"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span style="font:600 15px Calmetta">Neuer Antrag</span><span style="font:400 13px/1.4 Calmetta">Noch ein Rad gewünscht? Bis zu 2 Verträge möglich.</span></button>
-            <h2 style="font:700 17px Calmetta;color:#2B373D;margin:12px 0 0;max-width:560px">Historie</h2>
-            <div style="max-width:560px;width:100%;border-top:1px solid #e6ebee;margin-top:-8px">
+            <div style="max-width:560px;width:100%;margin-top:8px;font-family:Calmetta;color:#7b94a0">
+              <div style="font:500 12px Calmetta;color:#7b94a0;margin-bottom:2px">Historie</div>
               <sc-for list="{{ applicationsView }}" as="a" hint-placeholder-count="2">
-                <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #e6ebee;font-family:Calmetta">
-                  <div style="flex:1;min-width:0"><div style="font:500 15px Calmetta;color:#2B373D">{{ a.title }}</div><div style="font:400 13px Calmetta;color:#7b94a0;margin-top:2px">{{ a.date }} · Nr. {{ a.number }}</div></div>
-                  <span style="flex:none;font:500 13px Calmetta;color:#485e68;white-space:nowrap">{{ a.statusLabel }}</span>
-                </div>
+                <div style="display:flex;gap:10px;padding:3px 0;font:400 12px/1.4 Calmetta;color:#7b94a0"><span style="flex:none;min-width:72px">{{ a.date }}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ a.title }}</span><span style="flex:none;white-space:nowrap">{{ a.statusLabel }}</span></div>
               </sc-for>
             </div>
           </div></sc-if>
@@ -4489,15 +4486,13 @@ In der Übersicht findest du jederzeit alle Infos zu deinem Fahrrad und deinen g
   </div>
 </sc-if>
 
-<sc-if value="{{ isLogin }}">
-  <div style="min-height:calc(100vh - 62px);display:flex;align-items:flex-start;justify-content:center;padding:56px {{ padX }}px 72px;animation:fadeIn .25s ease">
-    <div style="width:100%;max-width:440px">
-      <div style="text-align:center;margin-bottom:28px">
-        <h1 style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px">Willkommen im Leasing-Portal</h1>
-        <p style="font-size:15px;color:#57737e;margin:0">Melde dich an oder erstelle dein Konto mit dem Zugang deiner Arbeitgeberin.</p>
-      </div>
+<sc-if value="{{ loginSheetShow }}">
+  <div role="dialog" aria-modal="true" aria-labelledby="loginSheetTitle" style="position:fixed;inset:0;z-index:97;background:rgba(17,23,26,0.45);display:flex;align-items: {{ sheetAlign }};justify-content:center;animation:fadeIn .18s ease">
+    <button onClick="{{ closeLogin }}" aria-label="Schließen" tabindex="-1" style="position:absolute;inset:0;border:none;background:transparent;cursor:default"></button>
+    <div style="position:relative;width:100%;max-width:480px;max-height:90%;overflow-y:auto;box-sizing:border-box;background:#fff;border-radius: {{ sheetRadius }};animation: {{ frSheetAnim }};padding: {{ frSheetPadTop }} 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px -12px rgba(43,55,61,.5);transform: {{ dragLogin.tf }};transition: {{ dragLogin.tr }}"><sc-if value="{{ frSheetGrab }}"><div onPointerDown="{{ dragLogin.down }}" onPointerMove="{{ dragLogin.move }}" onPointerUp="{{ dragLogin.up }}" onPointerCancel="{{ dragLogin.up }}" style="position:sticky;top:0;z-index:3;background:#fff;touch-action:none;cursor:grab;padding:10px 20px 12px;margin:0 -20px 0;flex:none"><div style="width:40px;height:4px;border-radius:2px;background:#d0dade;margin:0 auto"></div></div></sc-if>
+      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:20px"><div style="flex:1;min-width:0"><h2 id="loginSheetTitle" style="font:700 21px/1.25 Calmetta;color:#2B373D;margin:0">Willkommen im Leasing-Portal</h2><p style="font:400 15px/1.5 Calmetta;color:#485e68;margin:6px 0 0">Melde dich an oder erstelle dein Konto mit dem Zugang deiner Arbeitgeberin.</p></div><button onClick="{{ closeLogin }}" aria-label="Schließen" style="flex:none;width:44px;height:44px;margin:-10px -10px 0 0;border:none;background:none;cursor:pointer;color:#2B373D;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
 
-      <div style="background:#fff;border:1px solid #d0dade;border-radius:2px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,0.04)">
+      <div>
         <div style="margin-bottom:22px">
           <div style="font:600 13px Calmetta;color:#3a4b53;margin-bottom:10px">Zugang wählen</div>
           <div style="display:flex;flex-direction:column;gap:8px">
@@ -4532,7 +4527,7 @@ In der Übersicht findest du jederzeit alle Infos zu deinem Fahrrad und deinen g
         <button onClick="{{ doLogin }}" style="background:#2B373D;color:#fff;border:none;border-radius:999px;padding:14px;font:600 15px Calmetta;cursor:pointer;align-self:flex-start;width:auto;flex:none;min-width:min(240px,100%);max-width:100%;padding-left:28px;padding-right:28px" style-hover="background:#29363c"><sc-if value="{{ loginIsLogin }}">Anmelden</sc-if><sc-if value="{{ loginIsRegister }}">Konto erstellen</sc-if></button>
       </div>
 
-      <p style="text-align:center;font-size:13px;color:#7b94a0;margin:20px 0 0">Noch keinen Zugang? Deine Arbeitgeberin stellt dir den Aktivierungscode bereit.</p>
+      <p style="font-size:13px;color:#7b94a0;margin:20px 0 0">Noch keinen Zugang? Deine Arbeitgeberin stellt dir den Aktivierungscode bereit.</p>
     </div>
   </div>
 </sc-if>
@@ -4807,7 +4802,7 @@ class Component extends DCLogic {
     favIds: ['cityflow', 'crossover'],
     calc: { radtyp: 'ebike', radpreis: '2300', uvp: '2300', brutto: '3000', zuschuss: '', steuerklasse: 1, kirche: 'ja', rente: 'ja', bundesland: 'by', kinder: '0', kv: 'gesetzlich', zusatz: '2,9', arbeit: 'angestellt', service: 'kein', serviceZahler: 'an', versicherung: 'arbeitgeber' },
     helpCat: 'alle', helpQuery: '',
-    loginMode: 'login',
+    loginMode: 'login', loginOpen: false,
     haendlerQuery: '', haendlerFilter: 'alle',
     appActive: true, justCompleted: false, leasedOfferIds: [], previewMobile: false, chatOpen: false, chatInput: '', chatMsgs: [{ from: 'bot', text: 'Hi! Ich bin dein Leasing-Assistent. Frag mich alles zu deinem Antrag, deinem Rad oder deinem Vertrag.' }],
     applications: [
@@ -5054,9 +5049,9 @@ class Component extends DCLogic {
   login() {
     if (this.state.loginIntent === 'stay') {
       const r = this.state.loginReturn || { area: 'info', infoPage: 'uebersicht' };
-      this.applyScenario(this.state.scenario, { loggedIn: true, area: r.area, infoPage: r.infoPage, section: r.section, step: r.step, zusatzSub: r.zusatzSub, viewContractId: r.viewContractId, loginIntent: null, loginReturn: null });
+      this.applyScenario(this.state.scenario, { loggedIn: true, area: r.area, infoPage: r.infoPage, section: r.section, step: r.step, zusatzSub: r.zusatzSub, viewContractId: r.viewContractId, loginIntent: null, loginReturn: null, loginOpen: false });
     } else {
-      this.applyScenario(this.state.scenario, { loggedIn: true, area: 'leasing', section: 'antrag', step: 'uebersicht', zusatzSub: null, loginIntent: null });
+      this.applyScenario(this.state.scenario, { loggedIn: true, area: 'leasing', section: 'antrag', step: 'uebersicht', zusatzSub: null, loginIntent: null, loginOpen: false });
     }
   }
 
@@ -5154,10 +5149,10 @@ class Component extends DCLogic {
   setBlogCat(c) { this.setState({ blogCat: c }); }
   openBlogArticle(id) { this.setState({ area: 'blog', blogArticle: id, userMenu: false, notifOpen: false, mobileMenu: false }); try { window.scrollTo(0, 0); } catch(e) {} }
   closeBlogArticle() { this.setState({ blogArticle: null }); try { window.scrollTo(0, 0); } catch(e) {} }
-  goLogin(intent) { const st = this.state; const loginReturn = st.area === 'login' ? st.loginReturn : (st.area === 'leasing' && !st.loggedIn) ? { area: 'info', infoPage: 'uebersicht' } : { area: st.area, infoPage: st.infoPage, section: st.section, step: st.step, zusatzSub: st.zusatzSub, viewContractId: st.viewContractId }; this.setState({ area: 'login', userMenu: false, viewOfferId: null, loginIntent: intent === 'leasing' ? 'leasing' : 'stay', loginReturn }); }
+  goLogin(intent) { const st = this.state; const loginReturn = st.loginOpen ? st.loginReturn : (st.area === 'leasing' && !st.loggedIn) ? { area: 'info', infoPage: 'uebersicht' } : { area: st.area, infoPage: st.infoPage, section: st.section, step: st.step, zusatzSub: st.zusatzSub, viewContractId: st.viewContractId }; this.setState({ loginOpen: true, mobileMenu: false, userMenu: false, loginIntent: intent === 'leasing' ? 'leasing' : 'stay', loginReturn }); }
   setLoginMode(m) { this.setState({ loginMode: m }); }
   loginAs(role) {
-    const base = { loggedIn: true, role: role, userMenu: false, loginIntent: null, loginReturn: null };
+    const base = { loggedIn: true, role: role, userMenu: false, loginIntent: null, loginReturn: null, loginOpen: false, sheetDrag: null };
     if (role === 'arbeitgeber') { const pend = this.agGenehmigungen.filter(g => g.pending).length; this.setState(Object.assign({}, base, { area: 'ag', agSub: pend > 0 ? 'antraege' : 'uebersicht' })); }
     else if (role === 'haendler') this.setState(Object.assign({}, base, { area: 'haendlerportal' }));
     else if (this.state.loginIntent === 'stay' && this.state.loginReturn) { const r = this.state.loginReturn; this.applyScenario(this.state.scenario, Object.assign({}, base, { area: r.area === 'login' ? 'info' : r.area, infoPage: r.infoPage, section: r.section, step: r.step, zusatzSub: r.zusatzSub, viewContractId: r.viewContractId })); }
@@ -6152,7 +6147,7 @@ class Component extends DCLogic {
       tabAntrag: (a => ({ weight: a ? '600' : '500', color: a ? '#29363c' : '#485e68', bar: a ? '#4f9c0d' : 'transparent' }))(area === 'leasing' && sec === 'antrag'),
       needLogin: area === 'leasing' && !loggedIn,
       goAntrag: () => this.goAntrag(),
-      goInfo: () => this.goInfo(), goLeasing: () => this.goLeasing(), login: () => this.goLogin(), doLogin: () => this.loginAs(st.loginRole), isLogin: area === 'login',
+      goInfo: () => this.goInfo(), goLeasing: () => this.goLeasing(), login: () => this.goLogin(), doLogin: () => this.loginAs(st.loginRole), isLogin: false, loginSheetShow: !!st.loginOpen, closeLogin: () => this.setState({ loginOpen: false, loginIntent: null, loginReturn: null }), dragLogin: this.makeDrag('login', () => this.setState({ loginOpen: false, loginIntent: null, loginReturn: null })),
       loginIsLogin: st.loginMode !== 'register', loginIsRegister: st.loginMode === 'register',
       setLoginLogin: () => this.setLoginMode('login'), setLoginRegister: () => this.setLoginMode('register'),
       loginTabLoginBg: st.loginMode !== 'register' ? '#fff' : 'transparent', loginTabLoginColor: st.loginMode !== 'register' ? '#29363c' : '#57737e',

@@ -101,6 +101,14 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   gewünscht? Bis zu 2 Verträge möglich.“), **gleiche Breite** wie die Vertragskarte (max. 560 px), ganze Karte klickbar,
   beim Drüberfahren dunkler (07.12.2026). Verworfen: breiter Kasten mit Plus-Kreis links und Button „Neuer Antrag“.
 
+- **Historie** auf „Deine Fahrräder“ so klein und unauffällig wie möglich: graue 12-px-Zeilen (Datum · Titel · Status), ohne Trennlinien (07.12.2026).
+- **Details eines Vertrags ohne Icons** (07.12.2026): keine Abschnitts-Icons, keine Pfeile vor den Aktionen, keine Download-/Beleg-Icons.
+  Nur der Zurück-Pfeil und der Pfeil am Button „Details ansehen/schließen“ bleiben.
+
+## 8b. Anmelden
+- **Anmelden ist ein Bottom Sheet** (mobil von unten, Desktop als Fenster in der Mitte), keine eigene Seite mehr (07.12.2026).
+  Die Seite dahinter bleibt stehen; Schließen per X, Klick daneben oder Herunterziehen.
+
 ## 9. JobRad®-Rechner (nach Vorbild businessbike.de)
 - Rechner-Seite + mobiles Berechnungs-Sheet. **Berechnen-Balken und „Rate berechnen“-Links öffnen auf Desktop die Rechner-Seite, mobil das Sheet** (07.12.2026). Module: Arbeitsverhältnis (Angestellt/Beamtet), Fahrrad-Typ-Kacheln,
   Basis-Angaben (Kaufpreis, Brutto mit Slider), „Erweiterte Einstellungen“ (UVP, Zuschuss, Service + Zahler,
