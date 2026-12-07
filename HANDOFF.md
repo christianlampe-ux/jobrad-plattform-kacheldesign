@@ -36,6 +36,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - **Keine Kurzbeschreibung** in der Farbfläche. **Keine Notifications/Banner** auf Detailseiten – Status steckt im Seitentext.
 - Tab-Leisten (Warenkorb: Leasing/Shop; Zusatzleistungen: Service/Versicherung) kleben **unter** der Farbfläche.
 - Mobil: keine Thumb-Navigation, kein Berechnen-Balken auf Detailseiten.
+- Desktop: Berechnen-Balken **bleibt** auf den Detailseiten (entschieden 07.12.2026).
 - **Verworfen:** Farbfläche, die sich beim Scrollen zu einem schmalen Balken mit Badge zusammenschiebt (Kompakt-Balken).
 - Primäre Buttons stehen **unter dem Text**, nicht in der Farbfläche.
 
@@ -67,13 +68,18 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - Tabs: **Service** und **Versicherung** (Tab „Angaben“ entfernt; Vorsteuer ins Freigabe-Formular, Upload-Bereich gestrichen).
 - Pro Tab ein kurzer erklärender Text unter „Kurz erklärt im Video“.
 - „Optional dazubuchen“: je **nur ein Angebot** (Service: Rundum-sorglos; Versicherung: Vollkasko Plus).
-  Offene Frage: Vollkasko Plus wirkt evtl. doppelt zur inkludierten Vollkasko → evtl. Diebstahlschutz Basis+ zeigen.
+  **Entschieden (07.12.2026):** Versicherung zeigt **Diebstahlschutz Basis+** (4,90 €/Monat, Texte aus v3).
+  Verworfen: Vollkasko Plus – wirkte doppelt zur inkludierten Vollkasko.
 - Kachel zählt „x von 2“ (Service, Versicherung).
 
 ## 8. Leasingvertrag
 - Weiße Kästen statt Farbflächen. Vertragsvorschau erscheint erst, wenn alle drei Bereiche erledigt sind.
-- **Idee (offen):** Vertrag Schritt für Schritt füllen – Fahrrad sofort nach Auswahl, fehlende Teile als Platzhalter mit
-  „Jetzt erledigen“, Unterschrift gesperrt bis alles vollständig.
+- **Umgesetzt (07.12.2026):** Vertrag füllt sich Schritt für Schritt. Abschnitte Fahrrad, Leasing (Freigabe),
+  Für die Gehaltsabrechnung, Zusatzleistungen, Monatliche Kosten. Fehlende Teile als gestrichelter Kasten mit kurzem Text
+  und schwarzem Pill-Button „Jetzt erledigen“ (springt zur Detailseite; bei Freigabe „In Prüfung“ und bei Gehaltsdaten
+  kein Button). Bereich zum Zustimmen (Checkbox + „Vertrag zustimmen“) ist **ausgeblendet**, bis alles vollständig ist.
+  - Verworfen: Kasten „Noch offen, bevor der Vertrag erstellt werden kann“ mit Mini-Kacheln (ersetzt durch die Platzhalter).
+  - Verworfen: Unterschrift sichtbar, aber ausgegraut.
 
 ## 9. JobRad®-Rechner (nach Vorbild businessbike.de)
 - Rechner-Seite + mobiles Berechnungs-Sheet. Module: Arbeitsverhältnis (Angestellt/Beamtet), Fahrrad-Typ-Kacheln,
