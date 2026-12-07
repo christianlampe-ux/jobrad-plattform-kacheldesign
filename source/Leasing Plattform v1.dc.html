@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fafafa;font-family:Geist,system-ui,-apple-system,sans-serif;color:#09090b;-webkit-font-smoothing:antialiased}
+  input,button,textarea{font-family:inherit}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="min-height:100vh">
+
+<div style="border-bottom:1px solid #e4e4e7;background:rgba(255,255,255,0.8);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20">
+  <div style="max-width:1240px;margin:0 auto;padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:30px;height:30px;border-radius:9px;background:#16a34a;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px">v</div>
+      <span style="font-weight:700;font-size:17px;letter-spacing:-0.02em">velio</span>
+      <span style="font-size:12px;color:#a1a1aa;font-weight:500;margin-left:2px;border-left:1px solid #e4e4e7;padding-left:10px">Fahrrad-Leasing</span>
+    </div>
+    <sc-if value="{{ inApp }}">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:12px;color:#71717a">Szenario</span>
+        <span style="font-size:12px;font-weight:600;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;padding:4px 10px;border-radius:999px">{{ scenarioLabel }}</span>
+        <button onClick="{{ restart }}" style="font:500 13px Geist;color:#52525b;background:none;border:1px solid #e4e4e7;border-radius:8px;padding:7px 13px;cursor:pointer" style-hover="background:#f4f4f5">Neu starten</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+<sc-if value="{{ isEntry }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width:1080px;margin:0 auto;padding:64px 28px 80px;animation:fadeIn .3s ease">
+    <div style="max-width:640px">
+      <div style="display:inline-flex;align-items:center;gap:7px;background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:22px">
+        <span style="width:6px;height:6px;border-radius:999px;background:#16a34a"></span>Prototyp · flexibler Leasing-Prozess
+      </div>
+      <h1 style="font-size:42px;line-height:1.08;letter-spacing:-0.03em;font-weight:700;margin:0 0 16px">Dein Fahrrad.<br>Geleast in deinem Tempo.</h1>
+      <p style="font-size:17px;line-height:1.55;color:#52525b;margin:0 0 8px">Registrierung, Freigabe und Fahrradauswahl – in jeder Reihenfolge. Wir empfehlen: erst die Freigabe sichern, dann dein Rad wählen. Die Plattform erkennt automatisch, wo du stehst.</p>
+    </div>
+    <p style="font-size:13px;font-weight:600;color:#71717a;text-transform:uppercase;letter-spacing:0.05em;margin:52px 0 16px">Wähle deinen Einstieg</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <sc-for list="{{ scenarios }}" as="sc" hint-placeholder-count="3">
+        <div onClick="{{ sc.action }}" style="background:#fff;border:1px solid #e4e4e7;border-radius:16px;padding:24px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;display:flex;flex-direction:column" style-hover="border-color:#16a34a;box-shadow:0 8px 24px -8px rgba(22,163,74,0.25);transform:translateY(-2px)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div style="width:36px;height:36px;border-radius:10px;background:#09090b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">{{ sc.code }}</div>
+            <span style="color:#16a34a;font-size:20px">&rarr;</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:0 0 8px">{{ sc.title }}</h3>
+          <p style="font-size:14px;line-height:1.5;color:#52525b;margin:0 0 16px;flex:1">{{ sc.desc }}</p>
+          <div style="font:500 12px 'Geist Mono',monospace;color:#a1a1aa;border-top:1px solid #f4f4f5;padding-top:12px">{{ sc.meta }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ inApp }}">
+  <div style="max-width:1240px;margin:0 auto;padding:32px 28px 72px;display:grid;grid-template-columns:1fr 372px;gap:32px;align-items:start">
+
+    <div style="min-width:0">
+
+      <sc-if value="{{ isCockpit }}">
+        <div style="animation:fadeIn .25s ease">
+          <h1 style="font-size:28px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px">Hallo{{ greetName }} 👋</h1>
+          <p style="font-size:15px;color:#52525b;margin:0 0 24px">Dein Leasing-Fortschritt – erledige die Schritte in beliebiger Reihenfolge.</p>
+
+          <div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px 20px;margin-bottom:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span style="font-size:13px;font-weight:600;color:#3f3f46">Fortschritt</span>
+              <span style="font:500 13px 'Geist Mono',monospace;color:#71717a">{{ doneCount }} / 3 Schritte</span>
+            </div>
+            <div style="height:8px;background:#f4f4f5;border-radius:999px;overflow:hidden">
+              <div style="height:100%;background:#16a34a;border-radius:999px;transition:width .4s ease;width: {{ progressPct }}%"></div>
+            </div>
+          </div>
+
+          <div style="background:linear-gradient(180deg,#f0fdf4,#ffffff);border:1px solid #bbf7d0;border-radius:14px;padding:22px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+            <div style="min-width:0">
+              <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#16a34a;margin-bottom:6px">Empfohlener nächster Schritt</div>
+              <div style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin-bottom:4px">{{ next.label }}</div>
+              <div style="font-size:14px;color:#52525b">{{ next.desc }}</div>
+            </div>
+            <button onClick="{{ next.go }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;background:#16a34a;color:#fff;border:none;border-radius:9px;padding:12px 20px;font:600 14px Geist;cursor:pointer;transition:background .15s" style-hover="background:#15803d">{{ next.cta }} <span>&rarr;</span></button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="3">
+              <div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px">
+                <div style="flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background: {{ t.numBg }};color: {{ t.numColor }}">{{ t.numText }}</div>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+                    <span style="font-size:15px;font-weight:600">{{ t.title }}</span>
+                    <span style="font:600 11px 'Geist Mono',monospace;padding:2px 8px;border-radius:999px;background: {{ t.statusBg }};color: {{ t.statusColor }}">{{ t.statusLabel }}</span>
+                  </div>
+                  <div style="font-size:13px;color:#71717a">{{ t.desc }}</div>
+                </div>
+                <button onClick="{{ t.action }}" style="flex:none;font:600 13px Geist;padding:9px 15px;border-radius:8px;cursor:pointer;background:#fff;border:1px solid #e4e4e7;color:#18181b;transition:background .15s" style-hover="background:#f4f4f5">{{ t.ctaLabel }}</button>
+              </div>
+            </sc-for>
+
+            <div style="border:1px dashed {{ contractBorder }};border-radius:14px;padding:20px;display:flex;align-items:center;gap:16px;background: {{ contractBg }};opacity: {{ contractOpacity }}">
+              <div style="flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;background: {{ contractIconBg }};color: {{ contractIconColor }}">📄</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:15px;font-weight:600;margin-bottom:3px">Vertrag & Abschluss</div>
+                <div style="font-size:13px;color:#71717a">{{ contractHint }}</div>
+              </div>
+              <sc-if value="{{ contractUnlocked }}">
+                <button onClick="{{ goContract }}" style="flex:none;font:600 13px Geist;padding:9px 15px;border-radius:8px;cursor:pointer;background:#16a34a;border:none;color:#fff;transition:background .15s" style-hover="background:#15803d">Vertrag öffnen</button>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRegister }}">
+        <div style="animation:fadeIn .25s ease">
+          <button onClick="{{ goCockpit }}" style="font:500 13px Geist;color:#52525b;background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px">&larr; Zurück zum Cockpit</button>
+          <h1 style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px">Registrierung</h1>
+          <p style="font-size:15px;color:#52525b;margin:0 0 24px">Lege dein velio-Konto an. Das dauert weniger als zwei Minuten.</p>
+          <div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:26px;max-width:620px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+              <div>
+                <label style="font:500 13px Geist;color:#3f3f46;margin-bottom:6px;display:block">Vorname</label>
+                <input name="firstName" value="{{ form.firstName }}" onInput="{{ handleField }}" placeholder="Lena" style="width:100%;padding:10px 12px;border:1px solid #e4e4e7;border-radius:8px;font:400 14px Geist;background:#fff;outline:none" style-focus="border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,0.15)">
+              </div>
+              <div>
+                <label style="font:500 13px Geist;color:#3f3f46;margin-bottom:6px;display:block">Nachname</label>
+                <input name="lastName" value="{{ form.lastName }}" onInput="{{ handleField }}" placeholder="Berger" style="width:100%;padding:10px 12px;border:1px solid #e4e4e7;border-radius:8px;font:400 14px Geist;background:#fff;outline:none" style-focus="border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,0.15)">
+              </div>
+              <div style="grid-column:1 / -1">
+                <label style="font:500 13px Geist;color:#3f3f46;margin-bottom:6px;display:block">E-Mail</label>
+                <input name="email" value="{{ form.email }}" onInput="{{ handleField }}" placeholder="lena@example.com" style="width:100%;padding:10px 12px;border:1px solid #e4e4e7;border-radius:8px;font:400 14px Geist;background:#fff;outline:none" style-focus="border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,0.15)">
+              </div>
+              <div>
+                <label style="font:500 13px Geist;color:#3f3f46;margin-bottom:6px;display:block">Geburtsdatum</label>
+                <input name="birth" value="{{ form.birth }}" onInput="{{ handleField }}" placeholder="TT.MM.JJJJ" style="width:100%;padding:10px 12px;border:1px solid #e4e4e7;border-radius:8px;font:400 14px Geist;background:#fff;outline:none" style-focus="border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,0.15)">
+              </div>
+              <div>
+                <label style="font:500 13px Geist;color:#3f3f46;margin-bottom:6px;display:block">PLZ</label>
+                <input name="zip" value="{{ form.zip }}" onInput="{{ handleField }}" placeholder="80331" style="width:100%;padding:10px 12px;border:1px solid #e4e4e7;border-radius:8px;font:400 14px Geist;background:#fff;outline:none" style-focus="border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,0.15)">
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid #f4f4f5">
+              <span style="font:400 12px 'Geist Mono',monospace;color:#a1a1aa">Deine Daten werden verschlüsselt übertragen.</span>
+              <button onClick="{{ doRegister }}" style="display:inline-flex;align-items:center;gap:8px;border:none;border-radius:9px;padding:11px 20px;font:600 14px Geist;cursor:pointer;transition:background .15s;background: {{ regBtnBg }};color:#fff" style-hover="opacity:0.92">Konto anlegen</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSelect }}">
+        <div style="animation:fadeIn .25s ease">
+          <button onClick="{{ goCockpit }}" style="font:500 13px Geist;color:#52525b;background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px">&larr; Zurück zum Cockpit</button>
+          <h1 style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px">Fahrrad auswählen</h1>
+          <p style="font-size:15px;color:#52525b;margin:0 0 24px">Wähle dein Wunschrad. Die monatliche Rate gilt für 36 Monate Laufzeit.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px">
+            <sc-for list="{{ bikeCards }}" as="b" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid {{ b.cardBorder }};border-radius:14px;overflow:hidden;transition:border-color .15s" style-hover="border-color:#16a34a">
+                <div style="height:150px;background-image:repeating-linear-gradient(45deg,#f4f4f5,#f4f4f5 11px,#eeeef0 11px,#eeeef0 22px);display:flex;align-items:center;justify-content:center;color:#a1a1aa;font:500 11px 'Geist Mono',monospace;position:relative">
+                  Foto: {{ b.name }}
+                  <sc-if value="{{ b.tag }}"><span style="position:absolute;top:12px;left:12px;background:#09090b;color:#fff;font:600 11px Geist;padding:3px 9px;border-radius:999px">{{ b.tag }}</span></sc-if>
+                </div>
+                <div style="padding:16px 18px">
+                  <div style="font-size:16px;font-weight:600;letter-spacing:-0.01em">{{ b.name }}</div>
+                  <div style="font-size:13px;color:#71717a;margin-bottom:12px">{{ b.type }} · {{ b.priceStr }} €</div>
+                  <div style="display:flex;align-items:baseline;justify-content:space-between">
+                    <div><span style="font-size:22px;font-weight:700;color:#16a34a">{{ b.rateStr }} €</span><span style="font-size:13px;color:#71717a"> /Monat</span></div>
+                    <button onClick="{{ b.action }}" style="font:600 13px Geist;padding:9px 16px;border-radius:8px;cursor:pointer;border:none;transition:background .15s;background: {{ b.btnBg }};color: {{ b.btnColor }}" style-hover="opacity:0.9">{{ b.btnLabel }}</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isApproval }}">
+        <div style="animation:fadeIn .25s ease">
+          <button onClick="{{ goCockpit }}" style="font:500 13px Geist;color:#52525b;background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px">&larr; Zurück zum Cockpit</button>
+          <h1 style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px">Bonität & Freigabe</h1>
+          <p style="font-size:15px;color:#52525b;margin:0 0 24px">Für dein Leasing führen wir eine kurze Bonitätsprüfung durch.</p>
+
+          <sc-if value="{{ apNotStarted }}">
+            <div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:26px;max-width:620px">
+              <div style="display:flex;gap:14px;padding:14px 16px;background:#fafafa;border-radius:10px;margin-bottom:20px">
+                <span style="font-size:18px">🔒</span>
+                <div style="font-size:13px;line-height:1.5;color:#52525b">Wir gleichen deine Angaben mit einer Wirtschaftsauskunftei ab. Das hat keinen Einfluss auf deinen Schufa-Score (reine Konditionsanfrage).</div>
+              </div>
+              <button onClick="{{ requestApproval }}" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#16a34a;color:#fff;border:none;border-radius:9px;padding:13px;font:600 14px Geist;cursor:pointer;transition:background .15s" style-hover="background:#15803d">Freigabe anfordern</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ apPending }}">
+            <div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:40px 26px;max-width:620px;text-align:center">
+              <div style="width:44px;height:44px;border:3px solid #f4f4f5;border-top-color:#16a34a;border-radius:999px;margin:0 auto 20px;animation:spin .8s linear infinite"></div>
+              <div style="font-size:17px;font-weight:600;margin-bottom:6px">Deine Angaben werden geprüft…</div>
+              <div style="font-size:14px;color:#71717a;margin-bottom:24px">In der Regel dauert das nur wenige Sekunden.</div>
+              <div style="display:flex;gap:10px;justify-content:center;padding-top:20px;border-top:1px solid #f4f4f5">
+                <span style="font:400 12px 'Geist Mono',monospace;color:#d4d4d8;align-self:center">Demo:</span>
+                <button onClick="{{ approve }}" style="font:600 13px Geist;padding:8px 14px;border-radius:8px;cursor:pointer;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d">Freigabe erteilen</button>
+                <button onClick="{{ reject }}" style="font:600 13px Geist;padding:8px 14px;border-radius:8px;cursor:pointer;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c">Freigabe ablehnen</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ apApproved }}">
+            <div style="background:#fff;border:1px solid #bbf7d0;border-radius:14px;padding:32px 26px;max-width:620px;text-align:center">
+              <div style="width:52px;height:52px;border-radius:999px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px">✅</div>
+              <div style="font-size:18px;font-weight:600;margin-bottom:6px">Freigabe erteilt</div>
+              <div style="font-size:14px;color:#71717a;margin-bottom:22px">Deine Bonität wurde bestätigt. Du kannst mit dem Leasing fortfahren.</div>
+              <button onClick="{{ goCockpit }}" style="background:#16a34a;color:#fff;border:none;border-radius:9px;padding:11px 22px;font:600 14px Geist;cursor:pointer">Weiter zum Cockpit</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isContract }}">
+        <div style="animation:fadeIn .25s ease">
+          <button onClick="{{ goCockpit }}" style="font:500 13px Geist;color:#52525b;background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px">&larr; Zurück zum Cockpit</button>
+          <h1 style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px">Vertrag prüfen & unterschreiben</h1>
+          <p style="font-size:15px;color:#52525b;margin:0 0 24px">Alle Voraussetzungen sind erfüllt. Prüfe die Konditionen und schließe ab.</p>
+          <div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:26px;max-width:620px">
+            <div style="display:flex;gap:16px;padding-bottom:20px;border-bottom:1px solid #f4f4f5;margin-bottom:20px">
+              <div style="width:96px;height:72px;flex:none;border-radius:10px;background-image:repeating-linear-gradient(45deg,#f4f4f5,#f4f4f5 9px,#eeeef0 9px,#eeeef0 18px);display:flex;align-items:center;justify-content:center;color:#a1a1aa;font:500 9px 'Geist Mono',monospace">Foto</div>
+              <div>
+                <div style="font-size:17px;font-weight:600">{{ selBikeName }}</div>
+                <div style="font-size:13px;color:#71717a">{{ selBikeType }}</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+              <div style="display:flex;justify-content:space-between"><span style="color:#71717a">Laufzeit</span><span style="font-weight:500">36 Monate</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#71717a">Monatliche Rate</span><span style="font-weight:600">{{ selBikeRate }} €</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#71717a">Inklusive</span><span style="font-weight:500">Vollkasko-Versicherung, Wartung</span></div>
+              <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid #f4f4f5"><span style="color:#71717a">Gesamtbetrag</span><span style="font-weight:600">{{ selBikeTotal }} €</span></div>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:10px;margin:22px 0;cursor:pointer">
+              <input type="checkbox" checked="{{ accepted }}" onChange="{{ toggleAccept }}" style="width:17px;height:17px;margin-top:1px;accent-color:#16a34a;cursor:pointer">
+              <span style="font-size:13px;line-height:1.5;color:#52525b">Ich akzeptiere die <span style="color:#16a34a;font-weight:500">Vertragsbedingungen</span> und das Widerrufsrecht.</span>
+            </label>
+            <button onClick="{{ signContract }}" style="width:100%;border:none;border-radius:9px;padding:13px;font:600 14px Geist;cursor:pointer;transition:opacity .15s;color:#fff;background: {{ signBtnBg }}" style-hover="opacity:0.92">Vertrag rechtsgültig unterschreiben</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCompleted }}">
+        <div style="animation:fadeIn .3s ease;max-width:620px">
+          <div style="background:#fff;border:1px solid #bbf7d0;border-radius:16px;padding:40px 32px;text-align:center">
+            <div style="width:60px;height:60px;border-radius:999px;background:#16a34a;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px;color:#fff">✓</div>
+            <h1 style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0 0 8px">Leasing abgeschlossen! 🎉</h1>
+            <p style="font-size:15px;color:#52525b;margin:0 0 28px">Dein Vertrag ist aktiv. Du erhältst alle Unterlagen per E-Mail. Dein Händler meldet sich zur Übergabe.</p>
+            <div style="background:#fafafa;border-radius:12px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:10px;font-size:14px;margin-bottom:28px">
+              <div style="display:flex;justify-content:space-between"><span style="color:#71717a">Fahrrad</span><span style="font-weight:600">{{ selBikeName }}</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#71717a">Monatliche Rate</span><span style="font-weight:600">{{ selBikeRate }} €</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#71717a">Status</span><span style="font-weight:600;color:#16a34a">Aktiv</span></div>
+            </div>
+            <button onClick="{{ restart }}" style="background:#09090b;color:#fff;border:none;border-radius:9px;padding:12px 24px;font:600 14px Geist;cursor:pointer">Neues Leasing starten</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRejected }}">
+        <div style="animation:fadeIn .3s ease;max-width:620px">
+          <div style="background:#fff;border:1px solid #fecaca;border-radius:16px;padding:40px 32px;text-align:center">
+            <div style="width:60px;height:60px;border-radius:999px;background:#fef2f2;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px">⚠️</div>
+            <h1 style="font-size:24px;font-weight:700;letter-spacing:-0.02em;margin:0 0 8px">Freigabe nicht erteilt</h1>
+            <p style="font-size:15px;color:#52525b;margin:0 0 28px">Die Bonitätsprüfung war leider nicht erfolgreich. Du kannst es mit aktualisierten Angaben erneut versuchen oder unseren Support kontaktieren.</p>
+            <div style="display:flex;gap:12px;justify-content:center">
+              <button onClick="{{ tryAgain }}" style="background:#16a34a;color:#fff;border:none;border-radius:9px;padding:12px 22px;font:600 14px Geist;cursor:pointer">Erneut versuchen</button>
+              <button onClick="{{ restart }}" style="background:#fff;color:#18181b;border:1px solid #e4e4e7;border-radius:9px;padding:12px 22px;font:600 14px Geist;cursor:pointer">Neu starten</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="position:sticky;top:84px;background:#0a0a0b;border:1px solid #1f1f23;border-radius:16px;padding:22px;color:#e4e4e7">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <div style="font-size:14px;font-weight:600;color:#fff">System-Zustand</div>
+          <div style="font:400 11px 'Geist Mono',monospace;color:#52525b">State Engine · live</div>
+        </div>
+        <span style="display:flex;align-items:center;gap:6px;font:500 11px 'Geist Mono',monospace;color:#4ade80"><span style="width:6px;height:6px;border-radius:999px;background:#22c55e"></span>aktiv</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px">
+        <sc-for list="{{ sysVars }}" as="v" hint-placeholder-count="4">
+          <div>
+            <div style="font:500 11px 'Geist Mono',monospace;color:#71717a;margin-bottom:6px">{{ v.label }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <sc-for list="{{ v.chips }}" as="c" hint-placeholder-count="2">
+                <span style="font:500 11px 'Geist Mono',monospace;padding:3px 8px;border-radius:6px;border:1px solid {{ c.border }};background: {{ c.bg }};color: {{ c.color }}">{{ c.val }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="border-top:1px solid #1f1f23;padding-top:16px;margin-bottom:18px">
+        <div style="font:500 11px 'Geist Mono',monospace;color:#71717a;margin-bottom:8px">getNextStep()</div>
+        <div style="background:#111114;border:1px solid #1f1f23;border-radius:8px;padding:10px 12px">
+          <span style="font:600 12px 'Geist Mono',monospace;color:#4ade80">{{ next.code }}</span>
+          <div style="font-size:12px;color:#a1a1aa;margin-top:2px">{{ next.label }}</div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #1f1f23;padding-top:16px;margin-bottom:18px">
+        <div style="font:500 11px 'Geist Mono',monospace;color:#71717a;margin-bottom:10px">State Machine</div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="9">
+            <div style="display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:6px;background: {{ n.bg }}">
+              <span style="flex:none;width:8px;height:8px;border-radius:999px;background: {{ n.dot }}"></span>
+              <span style="font:500 12px 'Geist Mono',monospace;color: {{ n.color }}">{{ n.label }}</span>
+              <sc-if value="{{ n.check }}"><span style="margin-left:auto;color:#22c55e;font-size:11px">✓</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #1f1f23;padding-top:16px">
+        <div style="font:500 11px 'Geist Mono',monospace;color:#71717a;margin-bottom:10px">Event-Log</div>
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:180px;overflow:auto">
+          <sc-for list="{{ logView }}" as="l" hint-placeholder-count="1">
+            <div style="display:flex;gap:8px;font:400 11px 'Geist Mono',monospace;line-height:1.4">
+              <span style="color:#3f3f46;flex:none">{{ l.t }}</span>
+              <span style="color:#a1a1aa">{{ l.msg }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'entry',
+    scenario: null,
+    sys: { user: 'not_registered', offer: 'none', approval: 'not_started', contract: 'not_ready' },
+    selectedBike: null,
+    form: { firstName: '', lastName: '', email: '', birth: '', zip: '' },
+    accepted: false,
+    log: [],
+  };
+
+  bikes = [
+    { id: 'city',  name: 'Cityflow C3',  type: 'City E-Bike',      price: 2499, rate: 69,  tag: 'Beliebt' },
+    { id: 'trail', name: 'Trailhead X',  type: 'E-Mountainbike',   price: 3199, rate: 89,  tag: null },
+    { id: 'urban', name: 'Urban Glide',  type: 'Commuter',         price: 1899, rate: 52,  tag: 'Leicht' },
+    { id: 'cargo', name: 'Cargo One',    type: 'Lasten-E-Bike',    price: 4499, rate: 124, tag: 'Familie' },
+  ];
+
+  now() {
+    return new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  fmt(n) { return Number(n).toLocaleString('de-DE'); }
+
+  applyDerived(sys) {
+    const extra = [];
+    if (sys.user === 'registered' && sys.offer === 'present' && sys.approval === 'approved' && sys.contract === 'not_ready') {
+      sys = { ...sys, contract: 'ready' };
+      extra.push('Alle Voraussetzungen erfüllt · Vertrag bereit');
+    }
+    return { sys, extra };
+  }
+
+  transition(patch, msg, screen) {
+    this.setState(s => {
+      let sys = { ...s.sys, ...patch };
+      const d = this.applyDerived(sys);
+      sys = d.sys;
+      const log = [...s.log];
+      if (msg) log.push({ t: this.now(), msg });
+      d.extra.forEach(m => log.push({ t: this.now(), msg: m }));
+      let scr = screen || s.screen;
+      if (sys.approval === 'rejected') scr = 'rejected';
+      return { sys, log, screen: scr };
+    });
+  }
+
+  pickScenario(code) {
+    const base = { user: 'not_registered', offer: 'none', approval: 'not_started', contract: 'not_ready' };
+    let sys = { ...base }, bike = null, msg = '';
+    if (code === 'A') {
+      bike = { ...this.bikes[0] };
+      sys.offer = 'present';
+      msg = 'Start · Fahrrad im Warenkorb · Cityflow C3';
+    } else if (code === 'B') {
+      bike = { id: 'trailpro', name: 'Trailhead X Pro', type: 'E-Mountainbike', price: 3699, rate: 102 };
+      sys.offer = 'present';
+      msg = 'Start · Händler-Angebot #AG-4471';
+    } else {
+      msg = 'Start · Direktstart (Leasing ohne Fahrrad)';
+    }
+    this.setState({ scenario: code, sys, selectedBike: bike, screen: 'cockpit', accepted: false, log: [{ t: this.now(), msg }] });
+  }
+
+  goTo(screen) { this.setState({ screen }); }
+
+  handleField = (e) => {
+    const { name, value } = e.target;
+    this.setState(s => ({ form: { ...s.form, [name]: value } }));
+  };
+
+  formValid() {
+    const f = this.state.form;
+    return f.firstName.trim() && f.lastName.trim() && f.email.includes('@');
+  }
+
+  doRegister() {
+    if (!this.formValid()) return;
+    this.transition({ user: 'registered' }, 'Registrierung abgeschlossen', 'cockpit');
+  }
+
+  pickBike(b) {
+    this.setState({ selectedBike: { ...b } });
+    this.transition({ offer: 'present' }, 'Fahrrad gewählt · ' + b.name, 'cockpit');
+  }
+
+  requestApproval() {
+    this.transition({ approval: 'pending' }, 'Freigabe / Bonitätsprüfung angefordert', 'approval');
+    clearTimeout(this._t);
+    this._t = setTimeout(() => { if (this.state.sys.approval === 'pending') this.approve(); }, 2400);
+  }
+
+  approve() { clearTimeout(this._t); this.transition({ approval: 'approved' }, 'Freigabe erteilt', 'approval'); }
+  reject() { clearTimeout(this._t); this.transition({ approval: 'rejected' }, 'Freigabe abgelehnt'); }
+  tryAgain() { clearTimeout(this._t); this.transition({ approval: 'not_started' }, 'Neuer Freigabe-Versuch', 'cockpit'); }
+
+  toggleAccept = (e) => { this.setState({ accepted: e.target.checked }); };
+
+  signContract() {
+    if (!this.state.accepted) return;
+    this.transition({ contract: 'signed' }, 'Vertrag unterschrieben', 'completed');
+  }
+
+  restart() {
+    clearTimeout(this._t);
+    this.setState({
+      screen: 'entry', scenario: null,
+      sys: { user: 'not_registered', offer: 'none', approval: 'not_started', contract: 'not_ready' },
+      selectedBike: null, form: { firstName: '', lastName: '', email: '', birth: '', zip: '' },
+      accepted: false, log: [],
+    });
+  }
+
+  getNext() {
+    const s = this.state.sys;
+    if (s.approval === 'rejected') return { code: 'REJECTED', label: 'Freigabe abgelehnt', desc: 'Die Bonitätsprüfung war nicht erfolgreich.', cta: 'Details ansehen', go: () => this.goTo('rejected') };
+    if (s.contract === 'signed') return { code: 'COMPLETED', label: 'Abgeschlossen', desc: 'Dein Leasing ist aktiv.', cta: 'Übersicht', go: () => this.goTo('completed') };
+    if (s.user === 'not_registered') return { code: 'REGISTER', label: 'Registrierung', desc: 'Erstelle dein Konto, um fortzufahren.', cta: 'Jetzt registrieren', go: () => this.goTo('register') };
+    if (s.approval === 'not_started') return { code: 'REQUEST_APPROVAL', label: 'Freigabe anfordern', desc: 'Empfohlen: sichere dir zuerst die Freigabe – so weißt du dein Budget, bevor du dein Rad wählst.', cta: 'Freigabe anfordern', go: () => this.goTo('approval') };
+    if (s.approval === 'pending') return { code: 'AWAIT_APPROVAL', label: 'Freigabe in Prüfung', desc: 'Wir prüfen gerade deine Angaben.', cta: 'Status ansehen', go: () => this.goTo('approval') };
+    if (s.offer === 'none') return { code: 'SELECT_OFFER', label: 'Fahrrad auswählen', desc: 'Freigabe steht – jetzt dein Wunschrad aus dem Katalog wählen.', cta: 'Fahrrad wählen', go: () => this.goTo('selectBike') };
+    if (s.contract === 'ready') return { code: 'SIGN_CONTRACT', label: 'Vertrag unterschreiben', desc: 'Alles bereit – prüfe und unterschreibe deinen Vertrag.', cta: 'Vertrag öffnen', go: () => this.goTo('contract') };
+    return { code: 'IDLE', label: '—', desc: '', cta: 'Weiter', go: () => this.goTo('cockpit') };
+  }
+
+  statusStyle(state) {
+    return {
+      done:     { statusBg: '#dcfce7', statusColor: '#15803d', statusLabel: 'Erledigt' },
+      open:     { statusBg: '#f4f4f5', statusColor: '#71717a', statusLabel: 'Offen' },
+      pending:  { statusBg: '#fef9c3', statusColor: '#a16207', statusLabel: 'In Prüfung' },
+      rejected: { statusBg: '#fee2e2', statusColor: '#b91c1c', statusLabel: 'Abgelehnt' },
+    }[state];
+  }
+
+  buildTasks() {
+    const s = this.state.sys;
+    const numOn = { numBg: '#16a34a', numColor: '#ffffff', numText: '✓' };
+    const numOff = (n) => ({ numBg: '#f4f4f5', numColor: '#52525b', numText: n });
+    const t = [];
+
+    const rs = s.user === 'registered' ? 'done' : 'open';
+    t.push({ key: 'register', title: 'Registrierung', desc: rs === 'done' ? 'Konto angelegt' : 'Persönliche Daten & Konto anlegen',
+      ...(rs === 'done' ? numOn : numOff('1')), ...this.statusStyle(rs),
+      ctaLabel: rs === 'done' ? 'Ansehen' : 'Registrieren', action: () => this.goTo('register') });
+
+    const asKey = s.approval === 'approved' ? 'done' : s.approval === 'pending' ? 'pending' : s.approval === 'rejected' ? 'rejected' : 'open';
+    t.push({ key: 'approval', title: 'Bonität & Freigabe', desc: asKey === 'done' ? 'Freigabe erteilt' : 'Empfohlen zuerst – Freigabe für dein Leasing',
+      ...(asKey === 'done' ? numOn : numOff('2')), ...this.statusStyle(asKey),
+      ctaLabel: asKey === 'done' ? 'Bestätigt' : asKey === 'pending' ? 'Status' : asKey === 'rejected' ? 'Details' : 'Anfordern',
+      action: () => this.goTo('approval') });
+
+    const bs = s.offer === 'present' ? 'done' : 'open';
+    t.push({ key: 'bike', title: 'Fahrrad auswählen', desc: bs === 'done' && this.state.selectedBike ? this.state.selectedBike.name : 'Wunschrad aus dem Katalog wählen',
+      ...(bs === 'done' ? numOn : numOff('3')), ...this.statusStyle(bs),
+      ctaLabel: bs === 'done' ? 'Ändern' : 'Auswählen', action: () => this.goTo('selectBike') });
+
+    return t;
+  }
+
+  buildNodes() {
+    const s = this.state.sys, scr = this.state.screen;
+    const reg = s.user === 'registered', off = s.offer === 'present', ap = s.approval, ct = s.contract;
+    const mk = (label, st) => ({
+      label, check: st === 'done',
+      dot: st === 'active' ? '#22c55e' : st === 'done' ? '#16a34a' : '#3f3f46',
+      color: st === 'active' ? '#4ade80' : st === 'done' ? '#a1a1aa' : '#52525b',
+      bg: st === 'active' ? 'rgba(34,197,94,0.12)' : 'transparent',
+    });
+    const nodes = [];
+    nodes.push(mk('Entry', 'done'));
+    nodes.push(mk('NotRegistered', reg ? 'done' : 'active'));
+    nodes.push(mk('Registered', reg ? (off || ap !== 'not_started' ? 'done' : 'active') : 'todo'));
+    if (ap === 'rejected') {
+      nodes.push(mk('ApprovalPending', 'done'));
+      nodes.push(mk('ApprovalRejected', 'active'));
+    } else {
+      nodes.push(mk('ApprovalPending', ap === 'pending' ? 'active' : (ap === 'approved') ? 'done' : 'todo'));
+      nodes.push(mk('ApprovalApproved', ap === 'approved' ? (ct === 'not_ready' ? 'active' : 'done') : 'todo'));
+      nodes.push(mk('OfferPresent', off ? (reg && ap === 'approved' && ct === 'not_ready' ? 'active' : 'done') : 'todo'));
+      nodes.push(mk('ContractReady', ct === 'ready' ? 'active' : ct === 'signed' ? 'done' : 'todo'));
+      nodes.push(mk('ContractSigned', ct === 'signed' ? (scr === 'completed' ? 'done' : 'active') : 'todo'));
+      nodes.push(mk('Completed', ct === 'signed' && scr === 'completed' ? 'active' : 'todo'));
+    }
+    return nodes;
+  }
+
+  renderVals() {
+    const s = this.state.sys;
+    const scr = this.state.screen;
+    const sel = this.state.selectedBike;
+    const tasks = this.buildTasks();
+    const doneCount = tasks.filter(t => t.statusLabel === 'Erledigt').length;
+    const allDone = doneCount === 3;
+    const contractUnlocked = s.contract === 'ready' || s.contract === 'signed';
+    const valid = this.formValid();
+
+    const sysVars = [
+      { key: 'user', values: ['not_registered', 'registered'] },
+      { key: 'offer', values: ['none', 'present'] },
+      { key: 'approval', values: ['not_started', 'pending', 'approved', 'rejected'] },
+      { key: 'contract', values: ['not_ready', 'ready', 'signed'] },
+    ].map(v => ({
+      label: v.key,
+      chips: v.values.map(val => {
+        const active = s[v.key] === val;
+        return { val, bg: active ? '#16a34a' : '#141417', color: active ? '#ffffff' : '#71717a', border: active ? '#16a34a' : '#27272a' };
+      }),
+    }));
+
+    const bikeCards = this.bikes.map(b => {
+      const isSel = sel && sel.id === b.id;
+      return { ...b, priceStr: this.fmt(b.price), rateStr: this.fmt(b.rate),
+        cardBorder: isSel ? '#16a34a' : '#e4e4e7',
+        btnBg: isSel ? '#f0fdf4' : '#16a34a', btnColor: isSel ? '#15803d' : '#ffffff',
+        btnLabel: isSel ? '✓ Gewählt' : 'Auswählen',
+        action: () => this.pickBike(b) };
+    });
+
+    return {
+      isEntry: scr === 'entry',
+      inApp: scr !== 'entry',
+      isCockpit: scr === 'cockpit',
+      isRegister: scr === 'register',
+      isSelect: scr === 'selectBike',
+      isApproval: scr === 'approval',
+      isContract: scr === 'contract',
+      isCompleted: scr === 'completed',
+      isRejected: scr === 'rejected',
+
+      scenarioLabel: { A: 'E-Commerce', B: 'Händler', C: 'Direktstart' }[this.state.scenario] || '—',
+      greetName: this.state.form.firstName ? ', ' + this.state.form.firstName : '',
+
+      scenarios: [
+        { code: 'A', title: 'Fahrrad im Warenkorb', desc: 'Es liegt bereits ein Fahrrad im Warenkorb – egal ob selbst im Shop gewählt oder vom Fachhändler ins System geladen.', meta: 'Warenkorb gefüllt · nicht registriert', action: () => this.pickScenario('A') },
+        { code: 'B', title: 'Fachhändler-Angebot', desc: 'Dein Fachhändler hat ein konkretes Angebot (#AG-4471) für dich eingestellt – es erscheint direkt in deinem Warenkorb.', meta: 'Angebot #AG-4471 · nicht registriert', action: () => this.pickScenario('B') },
+        { code: 'C', title: 'Direktstart', desc: 'Du startest ohne Fahrrad – erst Konto & Freigabe, dann Rad wählen.', meta: 'kein Fahrrad · nicht registriert', action: () => this.pickScenario('C') },
+      ],
+
+      next: this.getNext(),
+      tasks,
+      doneCount,
+      progressPct: Math.round((doneCount / 3) * 100),
+
+      contractUnlocked,
+      contractBorder: contractUnlocked ? '#bbf7d0' : '#e4e4e7',
+      contractBg: contractUnlocked ? '#f0fdf4' : '#fafafa',
+      contractOpacity: allDone ? '1' : '0.65',
+      contractIconBg: contractUnlocked ? '#dcfce7' : '#f4f4f5',
+      contractIconColor: '#52525b',
+      contractHint: s.contract === 'signed' ? 'Vertrag unterschrieben' : contractUnlocked ? 'Alle Voraussetzungen erfüllt – jetzt abschließen' : 'Wird freigeschaltet, sobald die 3 Schritte erledigt sind',
+      goContract: () => this.goTo('contract'),
+
+      goCockpit: () => this.goTo('cockpit'),
+      restart: () => this.restart(),
+
+      form: this.state.form,
+      handleField: this.handleField,
+      doRegister: () => this.doRegister(),
+      regBtnBg: valid ? '#16a34a' : '#d4d4d8',
+
+      bikeCards,
+
+      apNotStarted: s.approval === 'not_started',
+      apPending: s.approval === 'pending',
+      apApproved: s.approval === 'approved',
+      requestApproval: () => this.requestApproval(),
+      approve: () => this.approve(),
+      reject: () => this.reject(),
+      tryAgain: () => this.tryAgain(),
+
+      accepted: this.state.accepted,
+      toggleAccept: this.toggleAccept,
+      signContract: () => this.signContract(),
+      signBtnBg: this.state.accepted ? '#16a34a' : '#d4d4d8',
+
+      selBikeName: sel ? sel.name : '—',
+      selBikeType: sel ? sel.type : '',
+      selBikeRate: sel ? this.fmt(sel.rate) : '—',
+      selBikeTotal: sel ? this.fmt(sel.rate * 36) : '—',
+
+      sysVars,
+      nodes: this.buildNodes(),
+      logView: [...this.state.log].reverse().slice(0, 10),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# JobRad Leasing-Plattform – Prototyp (Kacheldesign)
+
+Klickbarer UX/UI-Prototyp der JobRad-Leasingstrecke für Mitarbeitende, mobil und Desktop.
+Entstanden im Claude-Projekt „fast-lane_extended“. Verlauf und Entscheidungen: siehe `HANDOFF.md`.
+
+## Arbeitsweise (bitte einhalten)
+- **Antworten auf Deutsch, kurz.** Immer sagen, ob eine Änderung visuell geprüft wurde (Screenshot) oder nicht.
+- **Bei Unklarheiten fragen, nicht raten.** Lieber eine kurze Rückfrage mit Optionen als eine falsche Interpretation.
+- Kleine, gezielte Änderungen. Nach jeder Änderung: Logik-Check, Build, Screenshot, Commit, Push.
+- Das Repo ist der gültige Stand. Vor dem Arbeiten `git pull`.
+
+## Dateien
+- `source/Leasing Plattform 3 - responsive - Kacheldesign.dc.html` – **aktive Hauptdatei**. Hier wird gearbeitet.
+- `source/Leasing Plattform v3.dc.html` – Original v3. **Nicht verändern** (Referenz).
+- Weitere Varianten in `source/` (nur Referenz): v1, v2, v3 – responsive, v3 – Flow kompakt, standalone-Quellen,
+  Arbeitgeber-Übersicht, State-Matrix, Tracking & Feedback Konzept, Warenkorb Extras Vorschlag.
+  `*.html` ohne `.dc` sind gebündelte Exporte (nicht bearbeiten).
+- `index.html` im Root – **generiert** aus der Hauptdatei via `tools/build.py`. Nie direkt bearbeiten.
+- `support.js` (DC-Runtime), `image-slot.js`, `.image-slots.state.json`, `vendor/` (React, ReactDOM, Leaflet), `assets/`.
+- `source/assets/fonts/` fehlt absichtlich: **Calmetta ist lizenzpflichtig und darf nicht ins (öffentliche) Repo.**
+  Die öffentliche Seite nutzt Fira Sans (OFL), per `@font-face` als „Calmetta“ aliasiert.
+
+## DC-Format (.dc.html)
+- Markup oben mit Template-Löchern `{{ name }}`, `<sc-if value="{{ flag }}">`, `<sc-for list="{{ arr }}" as="x">`.
+- Logik in `<script type="text/x-dc">`: `class Component extends DCLogic` mit `state` und `renderVals()`.
+  Jedes Loch im Markup braucht einen Wert im Rückgabeobjekt von `renderVals()`.
+- Inline-Styles sind React-Style-Objekte: **keine CSS-Attributselektoren, keine Media-Queries auf Inline-Styles.**
+  Responsivität über Werte aus `renderVals()` (`isMobile`, `isTablet`, Fensterbreite `winW`).
+- Hover/Focus über `style-hover="..."` / `style-focus="..."`.
+- In `sc-if` bei `display:inline-flex` gehen Leerzeichen vor Löchern verloren → `&nbsp;` verwenden.
+- Bearbeiten am sichersten per Python-String-Replace mit `assert s.count(old) == 1`.
+
+## Bauen, prüfen, veröffentlichen
+```bash
+node tools/check_logic.js "source/Leasing Plattform 3 - responsive - Kacheldesign.dc.html"   # Logik + fehlende Werte
+python3 tools/build.py                                                                       # index.html erzeugen
+python3 -m http.server 8765 &                                                                # lokal ansehen
+python3 tools/screenshot.py                                                                  # Screenshots nach shots/
+git add -A && git commit -m "…" && git push                                                  # GitHub Pages aktualisiert sich
+```
+Demo-Ablauf im Prototyp: Startseite → „Leasing starten“ → Demo-Login „Lena Berger“ → Kachelseite.
+Oben rechts „State“ bzw. kleine Demo-Buttons („freigeben“, „ablehnen“) schalten Zustände.
+
+## Marke & Gestaltung
+- Farben: Anthrazit `#2B373D`, Pink `#FFBCDF`, Maigrün `#B0E572`, Gelb `#FFFA65`.
+  JobRad-Schwarz für Buttons/Icons `#1f2a2f`. Seitenhintergrund überall `#F2F1EE`. Fehler/Abgelehnt `#db0a0a`.
+- Kacheln: Freigabe = Maigrün, Warenkorb = Gelb, Zusatzleistungen = Anthrazit, Leasingvertrag = Pink.
+- **Buttons:** schwarze Pills (`#1f2a2f`, weiße Schrift, `border-radius:999px`). Gelb `#FFFA65` nur für CTAs auf dunklem Grund.
+  **Keine grünen Buttons. Buttons nie volle Breite.**
+- **Badges** eckig (`border-radius:2px`), damit sie sich klar von Buttons unterscheiden.
+  Status-Badges: Offen (leerer Kreis), Erledigt (gefüllt schwarz + Haken), Abgelehnt (gefüllt rot + Kreuz).
+- Kacheln und Karten mit eckigen Ecken. Flache, ruhige Gestaltung im Stil von jobrad.org (Farbflächen, leichte Headlines).
+- **Keine Versalien** (kein `text-transform:uppercase`), **kein Wizard, keine Schritt-Nummerierung.**
+- Detailseiten: **keine Notifications/Banner**; Statusinfos stehen im Seitentext (Headline + Text ändern sich je Status).
+- Keine Kurzbeschreibungen in den Farbflächen der Detailseiten.
+- Ansprache: du, freundlich, klar.
+
+## Breakpoints (Peloton DS)
+S 320–767 (Mobil-Set) · M 768–991 · L 992–1439 · XL ≥1440. Hauptumschaltung 767→768 (`isMobile`).
+Tablet wird nicht separat optimiert, darf aber nicht brechen. Kein horizontales Scrollen bei 320 px.
+Touch-Targets ≥ 44 × 44 px. Testen bei 320, 375, 767, 991, 1439.

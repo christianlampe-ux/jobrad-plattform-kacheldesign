@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#f7f9fa;font-family:Geist,system-ui,sans-serif;color:#11171a;-webkit-font-smoothing:antialiased}
+  a{color:#267b00}
+  a:hover{color:#4f9c0d}
+</style>
+</helmet>
+
+<div style="max-width:1080px;margin:0 auto;padding:56px 28px 90px">
+
+  <div style="margin-bottom:52px">
+    <div style="font:600 12px 'Geist Mono';letter-spacing:0.14em;text-transform:uppercase;color:#4f9c0d;margin-bottom:14px">Konzept · Analytics &amp; Voice of Customer</div>
+    <h1 style="font-size:44px;font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin:0 0 16px;max-width:760px;text-wrap:pretty">Tracking- und Feedback-Konzept für die Leasing-Plattform</h1>
+    <p style="font-size:17px;line-height:1.6;color:#485e68;margin:0;max-width:640px;text-wrap:pretty">Ein Messmodell entlang des echten Antragsflusses, CSAT- und CES-Umfragen an den Momenten, an denen sie etwas aussagen — und eine Diagnose-Logik, die sagt, <em>welchen</em> Hebel man zieht, wenn die Conversion kippt.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:56px">
+    <div style="background:#11171a;border-radius:16px;padding:22px 24px">
+      <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#9dde4c;margin-bottom:10px">Nordstern</div>
+      <div style="font-size:15px;font-weight:600;color:#fff;line-height:1.45">Abgeschlossene Überlassungs&shy;verträge je 100 freigeschaltete Mitarbeitende</div>
+    </div>
+    <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:22px 24px">
+      <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#7b94a0;margin-bottom:10px">Effizienz</div>
+      <div style="font-size:15px;font-weight:600;line-height:1.45">Time-to-Contract</div>
+      <div style="font-size:13px;color:#57737e;margin-top:4px">Median Login → Vertrag</div>
+    </div>
+    <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:22px 24px">
+      <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#7b94a0;margin-bottom:10px">Wert</div>
+      <div style="font-size:15px;font-weight:600;line-height:1.45">Attach-Rate Extras</div>
+      <div style="font-size:13px;color:#57737e;margin-top:4px">Ø Zusatzbeitrag / Vertrag</div>
+    </div>
+    <div style="background:#f2fbe7;border:1px solid #c8ed9c;border-radius:16px;padding:22px 24px">
+      <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#267b00;margin-bottom:10px">Qualität</div>
+      <div style="font-size:15px;font-weight:600;line-height:1.45">CES ≥ 5,8 von 7</div>
+      <div style="font-size:13px;color:#3a4b53;margin-top:4px">am Abschluss gemessen</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:56px">
+    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+      <span style="font:700 13px 'Geist Mono';color:#9dde4c;background:#11171a;border-radius:8px;padding:4px 10px">01</span>
+      <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin:0">Event-Taxonomie</h2>
+    </div>
+    <p style="font-size:15px;line-height:1.6;color:#57737e;margin:0 0 22px;max-width:640px">Eine Namenskonvention, die man in einem Jahr noch lesen kann: <code style="font:600 13.5px 'Geist Mono';background:#f2f4f5;border-radius:5px;padding:2px 7px">bereich_objekt_aktion</code>, snake_case, Vergangenheitsform. Keine UI-Namen im Event — die ändern sich, der Schritt bleibt.</p>
+
+    <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:24px 26px;margin-bottom:16px">
+      <div style="font-size:15px;font-weight:700;margin-bottom:14px">Globale Properties an jedem Event</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">role</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">user_hash</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">employer_id</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">session_id</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">breakpoint</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">device</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">funnel_step</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">variant</span>
+        <span style="font:500 13px 'Geist Mono';background:#f2f4f5;color:#29363c;border-radius:999px;padding:6px 13px">timestamp</span>
+      </div>
+      <p style="font-size:13.5px;line-height:1.55;color:#57737e;margin:16px 0 0"><strong style="color:#29363c">breakpoint</strong> (S/M/L/XL) ist hier kein Luxus: Mobile-Abbrüche sehen in aggregierten Zahlen aus wie Desinteresse und sind meistens Layout.</p>
+    </div>
+  </div>
+
+  <div style="margin-bottom:56px">
+    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+      <span style="font:700 13px 'Geist Mono';color:#9dde4c;background:#11171a;border-radius:8px;padding:4px 10px">02</span>
+      <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin:0">Funnel &amp; Kern-Events</h2>
+    </div>
+    <p style="font-size:15px;line-height:1.6;color:#57737e;margin:0 0 22px;max-width:640px">Elf Schritte vom Login bis zum Vertrag. Jeder Schritt hat ein Erfolgs-Event und mindestens ein Diagnose-Event für den Fall, dass es nicht klappt.</p>
+
+    <div style="border:1px solid #d0dade;border-radius:16px;overflow:hidden;background:#fff">
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:13px 22px;background:#f7f9fa;border-bottom:1px solid #eaeef0;font:600 12px Geist;color:#7b94a0">
+        <span>#</span><span>Schritt</span><span>Erfolgs-Event</span><span>Diagnose-Event</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">01</span><span style="font-weight:600">Portal-Einstieg</span><span style="font:500 13px 'Geist Mono';color:#267b00">portal_login_erfolgreich</span><span style="font:500 13px 'Geist Mono';color:#8d3118">login_fehlgeschlagen</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fafbfc;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">02</span><span style="font-weight:600">Leasingrechner</span><span style="font:500 13px 'Geist Mono';color:#267b00">rechner_ergebnis_gesehen</span><span style="font:500 13px 'Geist Mono';color:#8d3118">rechner_abgebrochen</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">03</span><span style="font-weight:600">Freigabe anfragen</span><span style="font:500 13px 'Geist Mono';color:#267b00">freigabe_angefragt</span><span style="font:500 13px 'Geist Mono';color:#8d3118">hilfe_geoeffnet</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fafbfc;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">04</span><span style="font-weight:600">AG-Entscheid</span><span style="font:500 13px 'Geist Mono';color:#267b00">ag_freigabe_erteilt</span><span style="font:500 13px 'Geist Mono';color:#8d3118">ag_freigabe_abgelehnt</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">05</span><span style="font-weight:600">Rad finden</span><span style="font:500 13px 'Geist Mono';color:#267b00">bike_detail_geoeffnet</span><span style="font:500 13px 'Geist Mono';color:#8d3118">suche_ohne_treffer</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fafbfc;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">06</span><span style="font-weight:600">Warenkorb</span><span style="font:500 13px 'Geist Mono';color:#267b00">warenkorb_rad_hinzugefuegt</span><span style="font:500 13px 'Geist Mono';color:#8d3118">warenkorb_verlassen</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">07</span><span style="font-weight:600">Standard-Zusatz&shy;leistungen</span><span style="font:500 13px 'Geist Mono';color:#267b00">zusatz_paket_gewaehlt</span><span style="font:500 13px 'Geist Mono';color:#8d3118">zusatz_uebersprungen</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fafbfc;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">08</span><span style="font-weight:600">Erweiterte Extras</span><span style="font:500 13px 'Geist Mono';color:#267b00">extras_paket_gewaehlt</span><span style="font:500 13px 'Geist Mono';color:#8d3118">extras_entfernt</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">09</span><span style="font-weight:600">Persönliche Daten</span><span style="font:500 13px 'Geist Mono';color:#267b00">daten_gespeichert</span><span style="font:500 13px 'Geist Mono';color:#8d3118">feld_validierung_fehler</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#fafbfc;border-bottom:1px solid #f2f4f5;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#b2c1c8">10</span><span style="font-weight:600">Überlassungs&shy;vertrag</span><span style="font:500 13px 'Geist Mono';color:#267b00">vertrag_zugestimmt</span><span style="font:500 13px 'Geist Mono';color:#8d3118">vertrag_gelesen_ohne_zustimmung</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px 1.15fr 1.25fr 1.1fr;gap:14px;padding:14px 22px;background:#f2fbe7;font-size:13.5px;align-items:center">
+        <span style="font:600 13px 'Geist Mono';color:#4f9c0d">11</span><span style="font-weight:700;color:#267b00">Abschluss</span><span style="font:600 13px 'Geist Mono';color:#267b00">antrag_abgeschlossen</span><span style="font-size:13px;color:#3a4b53">— Zielereignis —</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px">
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:14px;padding:18px 20px">
+        <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#7b94a0;margin-bottom:8px">Rolle Arbeitgeber</div>
+        <div style="font-size:13.5px;line-height:1.7;color:#29363c"><code style="font:500 12.5px 'Geist Mono';color:#485e68">ag_antragsliste_geoeffnet</code><br><code style="font:500 12.5px 'Geist Mono';color:#485e68">ag_antrag_geprueft</code><br><code style="font:500 12.5px 'Geist Mono';color:#485e68">ag_freigabe_widerrufen</code></div>
+        <div style="font-size:12.5px;color:#57737e;margin-top:10px">Kern-KPI: Median-Bearbeitungszeit in Stunden.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:14px;padding:18px 20px">
+        <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#7b94a0;margin-bottom:8px">Rolle Fachhändler</div>
+        <div style="font-size:13.5px;line-height:1.7;color:#29363c"><code style="font:500 12.5px 'Geist Mono';color:#485e68">fh_angebot_gestartet</code><br><code style="font:500 12.5px 'Geist Mono';color:#485e68">fh_angebot_abgeschickt</code><br><code style="font:500 12.5px 'Geist Mono';color:#485e68">fh_angebot_abgebrochen</code></div>
+        <div style="font-size:12.5px;color:#57737e;margin-top:10px">Kern-KPI: Abbruchquote im Angebotsformular.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:14px;padding:18px 20px">
+        <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#7b94a0;margin-bottom:8px">Extras-Kontext</div>
+        <div style="font-size:13.5px;line-height:1.7;color:#29363c">Property <code style="font:500 12.5px 'Geist Mono';color:#485e68">einstieg</code> mit den Werten <em>warenkorb</em>, <em>schutzseite</em>, <em>zusatzschritt</em>.</div>
+        <div style="font-size:12.5px;color:#57737e;margin-top:10px">Beantwortet, welche der drei Platzierungen wirklich verkauft.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:56px">
+    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+      <span style="font:700 13px 'Geist Mono';color:#9dde4c;background:#11171a;border-radius:8px;padding:4px 10px">03</span>
+      <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin:0">Wo CSAT und CES hingehören</h2>
+    </div>
+    <p style="font-size:15px;line-height:1.6;color:#57737e;margin:0 0 22px;max-width:660px"><strong style="color:#29363c">CES misst Aufwand</strong> und gehört direkt hinter eine abgeschlossene Aufgabe. <strong style="color:#29363c">CSAT misst Zufriedenheit</strong> mit einem Erlebnis oder Inhalt und gehört dorthin, wo etwas <em>bewertet</em> wird. Nie mitten im Flow, nie modal-blockierend, nie zwei Umfragen in einem Antrag.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
+
+      <div style="background:#11171a;border-radius:16px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+          <span style="font:700 11px 'Geist Mono';letter-spacing:0.08em;background:#9dde4c;color:#11171a;border-radius:999px;padding:4px 11px">CES · PRIMÄR</span>
+          <span style="font:600 11px 'Geist Mono';color:#7b94a0">Schritt 11</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:8px">Direkt nach Vertragsabschluss</div>
+        <p style="font-size:14px;line-height:1.6;color:#b2c1c8;margin:0 0 14px">„Wie einfach war es insgesamt, dein Dienstrad zu beantragen?“ — Skala 1–7, eine Folgefrage optional als Freitext.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font:600 12px Geist;color:#c8ed9c;background:rgba(157,222,76,0.14);border-radius:999px;padding:5px 12px">Inline-Karte, nicht modal</span>
+          <span style="font:600 12px Geist;color:#c8ed9c;background:rgba(157,222,76,0.14);border-radius:999px;padding:5px 12px">100 % Sample</span>
+          <span style="font:600 12px Geist;color:#c8ed9c;background:rgba(157,222,76,0.14);border-radius:999px;padding:5px 12px">Ziel ≥ 5,8</span>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+          <span style="font:700 11px 'Geist Mono';letter-spacing:0.08em;background:#f2f4f5;color:#29363c;border-radius:999px;padding:4px 11px">CES</span>
+          <span style="font:600 11px 'Geist Mono';color:#b2c1c8">Schritt 03</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px">Nach der Freigabe-Anfrage</div>
+        <p style="font-size:14px;line-height:1.6;color:#57737e;margin:0 0 14px">„Wie einfach war es, die Freigabe anzufragen?“ Der erste echte Commitment-Moment — hier verliert man Leute still.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font:600 12px Geist;color:#485e68;background:#f2f4f5;border-radius:999px;padding:5px 12px">{{ samplingRate }} % Sample</span>
+          <span style="font:600 12px Geist;color:#485e68;background:#f2f4f5;border-radius:999px;padding:5px 12px">3 s Verzögerung</span>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+          <span style="font:700 11px 'Geist Mono';letter-spacing:0.08em;background:#f2f4f5;color:#29363c;border-radius:999px;padding:4px 11px">CSAT</span>
+          <span style="font:600 11px 'Geist Mono';color:#b2c1c8">Schritt 07–08</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px">Nach Services &amp; Versicherung</div>
+        <p style="font-size:14px;line-height:1.6;color:#57737e;margin:0 0 14px">„Wie verständlich waren die Service- und Versicherungs-Optionen?“ 1–5. Misst Verständlichkeit, nicht Kaufabsicht — und trennt „zu teuer“ von „nicht kapiert“.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font:600 12px Geist;color:#485e68;background:#f2f4f5;border-radius:999px;padding:5px 12px">{{ samplingRate }} % Sample</span>
+          <span style="font:600 12px Geist;color:#485e68;background:#f2f4f5;border-radius:999px;padding:5px 12px">auch bei „kein Service“</span>
+        </div>
+      </div>
+
+      <div style="background:#fef5ee;border:1px solid #f5d6c2;border-radius:16px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+          <span style="font:700 11px 'Geist Mono';letter-spacing:0.08em;background:#8d3118;color:#fff;border-radius:999px;padding:4px 11px">ABBRUCH</span>
+          <span style="font:600 11px 'Geist Mono';color:#a9765c">Schritt 06 / 10</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;color:#8d3118;margin-bottom:8px">Micro-Survey bei Stillstand</div>
+        <p style="font-size:14px;line-height:1.6;color:#7a4a35;margin:0 0 14px">Eine einzige Multiple-Choice-Frage bei Rückkehr nach 7 Tagen ohne Fortschritt: „Was hält dich noch auf?“ — Preis, Rad-Auswahl, Vertrag unklar, Zeit, Sonstiges.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font:600 12px Geist;color:#8d3118;background:rgba(141,49,24,0.09);border-radius:999px;padding:5px 12px">Der wertvollste Datenpunkt</span>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+          <span style="font:700 11px 'Geist Mono';letter-spacing:0.08em;background:#f2f4f5;color:#29363c;border-radius:999px;padding:4px 11px">CES</span>
+          <span style="font:600 11px 'Geist Mono';color:#b2c1c8">Arbeitgeber</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px">Nach dem 5. bearbeiteten Antrag</div>
+        <p style="font-size:14px;line-height:1.6;color:#57737e;margin:0 0 14px">„Wie einfach war die Bearbeitung der Anträge?“ Gebündelt statt nach jedem Klick — Bevollmächtigte arbeiten in Stapeln.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font:600 12px Geist;color:#485e68;background:#f2f4f5;border-radius:999px;padding:5px 12px">max. 1× pro Quartal</span>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+          <span style="font:700 11px 'Geist Mono';letter-spacing:0.08em;background:#f2f4f5;color:#29363c;border-radius:999px;padding:4px 11px">CSAT</span>
+          <span style="font:600 11px 'Geist Mono';color:#b2c1c8">Post-Journey</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px">5 Tage nach Übergabe</div>
+        <p style="font-size:14px;line-height:1.6;color:#57737e;margin:0 0 14px">Per E-Mail, außerhalb der Plattform: Zufriedenheit mit Fachhändler und Übergabe. Getrennt messen — sonst verschmiert die Händler-Qualität den Plattform-Score.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font:600 12px Geist;color:#485e68;background:#f2f4f5;border-radius:999px;padding:5px 12px">Segment: Händler-ID</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:22px 26px;margin-top:16px">
+      <div style="font-size:15px;font-weight:700;margin-bottom:12px">Spielregeln, damit die Daten brauchbar bleiben</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px;font-size:13.5px;line-height:1.6;color:#485e68">
+        <div><strong style="color:#29363c">Ein Kontakt pro 60 Tage.</strong> Umfrage-Müdigkeit senkt die Rücklaufquote schneller als jede schlechte Frage.</div>
+        <div><strong style="color:#29363c">Antwort in ≤ 2 Klicks.</strong> Skala direkt sichtbar, Freitext optional und nachgelagert.</div>
+        <div><strong style="color:#29363c">Nie den Flow blockieren.</strong> Inline-Karte oder dezenter Slide-in, jederzeit schließbar — Schließen wird als Event geloggt.</div>
+        <div><strong style="color:#29363c">Score ohne Kommentar ist Rauschen.</strong> Ziel: ≥ 30 % der Antworten mit Freitext, sonst weiß man das „Warum“ nicht.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:56px">
+    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+      <span style="font:700 13px 'Geist Mono';color:#9dde4c;background:#11171a;border-radius:8px;padding:4px 10px">04</span>
+      <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin:0">Steuern: die Diagnose-Matrix</h2>
+    </div>
+    <p style="font-size:15px;line-height:1.6;color:#57737e;margin:0 0 22px;max-width:660px">Das ist der eigentliche Hebel. Conversion allein sagt <em>dass</em> etwas klemmt, CES sagt <em>ob es an der Bedienung liegt</em>. Erst die Kombination sagt, was zu tun ist — pro Funnel-Schritt gegenübergestellt.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+      <div style="background:#fff;border:2px solid #8d3118;border-radius:16px;padding:22px 24px">
+        <div style="font:700 12px 'Geist Mono';letter-spacing:0.06em;color:#8d3118;margin-bottom:10px">CONVERSION ↓ &nbsp;·&nbsp; CES ↓</div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px">UX-Hürde</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#485e68;margin:0">Der Schritt ist zu mühsam. Höchste Priorität, klare Zuständigkeit Design. Sofort Freitexte lesen, Session-Segment nach Breakpoint prüfen.</p>
+      </div>
+      <div style="background:#fff;border:2px solid #d0dade;border-radius:16px;padding:22px 24px">
+        <div style="font:700 12px 'Geist Mono';letter-spacing:0.06em;color:#57737e;margin-bottom:10px">CONVERSION ↓ &nbsp;·&nbsp; CES →</div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px">Angebots-Problem</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#485e68;margin:0">Bedienung passt, das Angebot überzeugt nicht. Kein UI-Redesign — Preis, Konditionen, Verfügbarkeit, Zuschuss oder Sortiment prüfen.</p>
+      </div>
+      <div style="background:#fff;border:2px solid #d0dade;border-radius:16px;padding:22px 24px">
+        <div style="font:700 12px 'Geist Mono';letter-spacing:0.06em;color:#57737e;margin-bottom:10px">CONVERSION → &nbsp;·&nbsp; CES ↓</div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px">Verdeckte Reibung</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#485e68;margin:0">Leute kommen durch, aber es nervt. Zeigt sich später als Support-Aufkommen und schlechter Weiterempfehlung. Aufräumen einplanen.</p>
+      </div>
+      <div style="background:#fef5ee;border:2px solid #e8a888;border-radius:16px;padding:22px 24px">
+        <div style="font:700 12px 'Geist Mono';letter-spacing:0.06em;color:#8d3118;margin-bottom:10px">CONVERSION ↑ &nbsp;·&nbsp; CES ↓</div>
+        <div style="font-size:17px;font-weight:700;color:#8d3118;margin-bottom:8px">Warnsignal</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#7a4a35;margin:0">Besonders bei den Extras relevant: Wenn die Attach-Rate steigt und der Aufwand-Score fällt, wirkt die Auswahl gedrängt. Kurzfristig gut, langfristig Stornos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:56px">
+    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+      <span style="font:700 13px 'Geist Mono';color:#9dde4c;background:#11171a;border-radius:8px;padding:4px 10px">05</span>
+      <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin:0">Wenn etwas auffällig wird</h2>
+    </div>
+    <p style="font-size:15px;line-height:1.6;color:#57737e;margin:0 0 22px;max-width:660px">Alarm bei −15 % gegenüber dem 28-Tage-Median an zwei aufeinanderfolgenden Tagen; bei einzelnen Arbeitgebern erst ab −25 %, sonst rauscht es. Für jeden Alarm ist vorab definiert, wo man nachsieht.</p>
+
+    <div style="border:1px solid #d0dade;border-radius:16px;overflow:hidden;background:#fff">
+      <div style="display:grid;grid-template-columns:0.95fr 1.1fr 1.15fr;gap:16px;padding:13px 22px;background:#f7f9fa;border-bottom:1px solid #eaeef0;font:600 12px Geist;color:#7b94a0">
+        <span>Signal</span><span>Erst prüfen</span><span>Wahrscheinlicher Hebel</span>
+      </div>
+      <div style="display:grid;grid-template-columns:0.95fr 1.1fr 1.15fr;gap:16px;padding:16px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;line-height:1.55">
+        <span style="font-weight:600">Freigabe-Rate fällt</span><span style="color:#57737e">Rechner gesehen, aber nicht angefragt · <code style="font:500 12.5px 'Geist Mono'">hilfe_geoeffnet</code></span><span style="color:#485e68">Ergebnis und CTA prominenter, Nutzen vor Formular erklären</span>
+      </div>
+      <div style="display:grid;grid-template-columns:0.95fr 1.1fr 1.15fr;gap:16px;padding:16px 22px;background:#fafbfc;border-bottom:1px solid #f2f4f5;font-size:13.5px;line-height:1.55">
+        <span style="font-weight:600">Anträge bleiben liegen</span><span style="color:#57737e">Median-Bearbeitungszeit AG · Öffnungsfrequenz der Liste</span><span style="color:#485e68">Nav-Badge plus E-Mail-Reminder, Sammelfreigabe anbieten</span>
+      </div>
+      <div style="display:grid;grid-template-columns:0.95fr 1.1fr 1.15fr;gap:16px;padding:16px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;line-height:1.55">
+        <span style="font-weight:600">Warenkorb → Zusatz bricht ein</span><span style="color:#57737e"><code style="font:500 12.5px 'Geist Mono'">zusatz_uebersprungen</code> · CSAT Verständlichkeit</span><span style="color:#485e68">Standardpaket vorbelegen, „bereits abgesichert“ deutlicher zeigen</span>
+      </div>
+      <div style="display:grid;grid-template-columns:0.95fr 1.1fr 1.15fr;gap:16px;padding:16px 22px;background:#fafbfc;border-bottom:1px solid #f2f4f5;font-size:13.5px;line-height:1.55">
+        <span style="font-weight:600">Extras-Attach fällt</span><span style="color:#57737e"><code style="font:500 12.5px 'Geist Mono'">einstieg</code>-Vergleich · <code style="font:500 12.5px 'Geist Mono'">extras_entfernt</code></span><span style="color:#485e68">Platzierung testen: Warenkorb vs. Schutzseite vs. Zusatzschritt</span>
+      </div>
+      <div style="display:grid;grid-template-columns:0.95fr 1.1fr 1.15fr;gap:16px;padding:16px 22px;background:#fff;border-bottom:1px solid #f2f4f5;font-size:13.5px;line-height:1.55">
+        <span style="font-weight:600">Vertrag wird nicht bestätigt</span><span style="color:#57737e">Scrolltiefe im Vertrag · Zeit auf dem Schritt</span><span style="color:#485e68">Kernpunkte als Zusammenfassung vor den Volltext stellen</span>
+      </div>
+      <div style="display:grid;grid-template-columns:0.95fr 1.1fr 1.15fr;gap:16px;padding:16px 22px;background:#fafbfc;font-size:13.5px;line-height:1.55">
+        <span style="font-weight:600">Nur Mobile schwach</span><span style="color:#57737e">Segment <code style="font:500 12.5px 'Geist Mono'">breakpoint = S</code> · Validierungsfehler</span><span style="color:#485e68">320-px-Test, Touch-Targets, Formularlänge auf Mobile kürzen</span>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ showRollout }}" hint-placeholder-val="{{ true }}">
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+      <span style="font:700 13px 'Geist Mono';color:#9dde4c;background:#11171a;border-radius:8px;padding:4px 10px">06</span>
+      <h2 style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin:0">Einführung in drei Wellen</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px">
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:22px 24px">
+        <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#4f9c0d;margin-bottom:10px">Welle 1</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px">Funnel steht</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#57737e;margin:0">Elf Kern-Events, globale Properties, CES am Abschluss. Ohne sauberen Funnel ist jede weitere Messung Deko.</p>
+      </div>
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:22px 24px">
+        <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#4f9c0d;margin-bottom:10px">Welle 2</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px">Diagnose &amp; Attach</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#57737e;margin:0">Diagnose-Events, Extras-Kontext, Abbruch-Micro-Survey, CSAT Zusatzleistungen. Ab hier lässt sich steuern statt nur berichten.</p>
+      </div>
+      <div style="background:#fff;border:1px solid #d0dade;border-radius:16px;padding:22px 24px">
+        <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#4f9c0d;margin-bottom:10px">Welle 3</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px">Rollen &amp; Loyalität</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#57737e;margin:0">Arbeitgeber- und Händler-Events, Post-Übergabe-CSAT, optional NPS nach 90 Tagen als getrennte Messung.</p>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="background:#11171a;border-radius:18px;padding:28px 30px">
+    <div style="font:600 11px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#9dde4c;margin-bottom:12px">Datenschutz — nicht verhandelbar</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 28px;font-size:13.5px;line-height:1.6;color:#b2c1c8">
+      <div><strong style="color:#fff">Keine Klartext-Identität.</strong> user_hash statt Name oder Personalnummer, employer_id als Pseudonym.</div>
+      <div><strong style="color:#fff">Keine Gehaltsdaten.</strong> Eingaben im Rechner nur als Spanne, nie als Rohwert.</div>
+      <div><strong style="color:#fff">Server-Side-Tagging</strong> und Consent vor jedem nicht-funktionalen Event.</div>
+      <div><strong style="color:#fff">14 Monate Aufbewahrung</strong>, danach nur noch Aggregate.</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;samplingRate&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:25,&quot;min&quot;:5,&quot;max&quot;:100,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Umfrage-Steuerung&quot;},&quot;showRollout&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Umfang&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      samplingRate: this.props.samplingRate ?? 25,
+      showRollout: this.props.showRollout ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

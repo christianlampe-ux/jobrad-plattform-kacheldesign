@@ -1,0 +1,231 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "fast-lane_extended",
+  "entry": "Leasing Plattform v3.dc.html",
+  "pages": [
+    {
+      "path": "Leasing Plattform v3 (offline).html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    },
+    {
+      "path": "Leasing Plattform v3 - standalone.src.dc.html",
+      "title": "Leasing Plattform v3 - standalone.src",
+      "kind": "page"
+    },
+    {
+      "path": "Tracking & Feedback Konzept.dc.html",
+      "title": "Tracking & Feedback Konzept",
+      "kind": "page"
+    },
+    {
+      "path": "Leasing Plattform v3.dc.html",
+      "title": "Leasing Plattform v3",
+      "kind": "page"
+    },
+    {
+      "path": "Leasing Plattform v3 - responsive.dc.html",
+      "title": "Leasing Plattform v3 - responsive",
+      "kind": "page"
+    },
+    {
+      "path": "Arbeitgeber Uebersicht - Export.dc.html",
+      "title": "Arbeitgeber Uebersicht - Export",
+      "kind": "page"
+    },
+    {
+      "path": "Warenkorb Extras Vorschlag.dc.html",
+      "title": "Warenkorb Extras Vorschlag",
+      "kind": "page"
+    },
+    {
+      "path": "Leasing Plattform.html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    },
+    {
+      "path": "Leasing Plattform standalone.src.dc.html",
+      "title": "Leasing Plattform standalone.src",
+      "kind": "page"
+    },
+    {
+      "path": "Kinderglücksstunden - Projektplanung.dc.html",
+      "title": "Kinderglücksstunden - Projektplanung",
+      "kind": "page"
+    },
+    {
+      "path": "State-Matrix.dc.html",
+      "title": "State-Matrix",
+      "kind": "page"
+    },
+    {
+      "path": "Canvas.dc.html",
+      "title": "Canvas",
+      "kind": "page"
+    },
+    {
+      "path": "Leasing Plattform v2.html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    },
+    {
+      "path": "Leasing Plattform v1.dc.html",
+      "title": "Leasing Plattform v1",
+      "kind": "page"
+    },
+    {
+      "path": "exports/kinderglueckstunden-projektplanung.dc.html",
+      "title": "kinderglueckstunden-projektplanung",
+      "kind": "page"
+    },
+    {
+      "path": "guidelines/color-brand.html",
+      "title": "color-brand",
+      "kind": "plain"
+    },
+    {
+      "path": "guidelines/color-greige.html",
+      "title": "color-greige",
+      "kind": "plain"
+    },
+    {
+      "path": "guidelines/color-semantic.html",
+      "title": "color-semantic",
+      "kind": "plain"
+    },
+    {
+      "path": "guidelines/effects.html",
+      "title": "effects",
+      "kind": "plain"
+    },
+    {
+      "path": "guidelines/spacing.html",
+      "title": "spacing",
+      "kind": "plain"
+    },
+    {
+      "path": "guidelines/type-families.html",
+      "title": "type-families",
+      "kind": "plain"
+    },
+    {
+      "path": "guidelines/type-scale.html",
+      "title": "type-scale",
+      "kind": "plain"
+    },
+    {
+      "path": "components/content/content.card.html",
+      "title": "content.card",
+      "kind": "plain"
+    },
+    {
+      "path": "components/core/buttons.card.html",
+      "title": "buttons.card",
+      "kind": "plain"
+    },
+    {
+      "path": "components/forms/forms.card.html",
+      "title": "forms.card",
+      "kind": "plain"
+    },
+    {
+      "path": "exports/website-projekt/index.html",
+      "title": "Home | Lichtmomente",
+      "kind": "plain"
+    },
+    {
+      "path": "exports/website-projekt/Kinderglucksstunden - Projektplanung.dc.html",
+      "title": "Kinderglucksstunden - Projektplanung",
+      "kind": "page"
+    },
+    {
+      "path": "ui_kits/website/about.html",
+      "title": "Über mich | Lichtmomente",
+      "kind": "plain"
+    },
+    {
+      "path": "ui_kits/website/index.html",
+      "title": "Home | Lichtmomente",
+      "kind": "plain"
+    },
+    {
+      "path": "ui_kits/website/money-monday.html",
+      "title": "Termin buchen | Lichtmomente",
+      "kind": "plain"
+    },
+    {
+      "path": "ui_kits/website/rootandrise.html",
+      "title": "ROOT & RISE | Money Mind & Soul",
+      "kind": "plain"
+    },
+    {
+      "path": "ui_kits/website/shop.html",
+      "title": "Blog | Lichtmomente",
+      "kind": "plain"
+    },
+    {
+      "path": "ui_kits/website/work-with-me.html",
+      "title": "Angebot | Lichtmomente",
+      "kind": "plain"
+    },
+    {
+      "path": "uploads/fast-lane_mulis-source-cart/index.html",
+      "title": "Multi-Source Cart Prototype",
+      "kind": "plain"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend ed667f7ac9c1)",
+  "createdAt": "2026-11-04T09:38:15.313Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/b0858735-c4d2-4417-95c5-9b5320ad09a5",
+    "projectId": "b0858735-c4d2-4417-95c5-9b5320ad09a5",
+    "exportedAt": "2026-11-04T09:38:15.313Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 33,
+      "ok": 27,
+      "partial": 6,
+      "notMigrated": 0
+    },
+    "items": [
+      {
+        "kind": "external_blocked",
+        "path": "Leasing Plattform standalone.src.dc.html",
+        "text": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=560&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=560&q=70\nhttps://images.unsplash.com/photo-1571333250630-f0230c320b6d?auto=format&fit=crop&w=760&q=70\nhttps://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=640&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=640&q=70\nand 16 more addresses"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Leasing Plattform v3 - standalone.src.dc.html",
+        "text": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=560&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=560&q=70\nhttps://images.unsplash.com/photo-1571333250630-f0230c320b6d?auto=format&fit=crop&w=760&q=70\nhttps://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=640&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=640&q=70\nand 17 more addresses"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Leasing Plattform v3 (offline).html",
+        "text": "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=720&q=70\nhttps://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=720&q=70\nhttps://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=720&q=70\nhttps://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=640&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=640&q=70\nand 14 more addresses"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Leasing Plattform v3.dc.html",
+        "text": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=560&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=560&q=70\nhttps://images.unsplash.com/photo-1571333250630-f0230c320b6d?auto=format&fit=crop&w=760&q=70\nhttps://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=640&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=640&q=70\nand 17 more addresses"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Leasing Plattform.html",
+        "text": "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=720&q=70\nhttps://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=720&q=70\nhttps://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=720&q=70\nhttps://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=640&q=70\nhttps://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=640&q=70\nand 13 more addresses"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "ui_kits/website/rootandrise.html",
+        "text": "https://static.wixstatic.com/media/085ce0_e7bb4ac24ce34e38a95eb8901c86afca~mv2.png/v1/fill/w_288,h_115,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo_rot.png\nhttps://static.wixstatic.com/media/085ce0_94d43c04a5ea48b2b28df294626ebc98~mv2.png/v1/crop/x_48,y_0,w_903,h_667/fill/w_600,h_443,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/RootundRise_Mockup_Ipad_LP_Header_greige_edited.png"
+      }
+    ],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

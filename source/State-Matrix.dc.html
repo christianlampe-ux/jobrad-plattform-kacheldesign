@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#e9ebef; font-family:'Geist',sans-serif; -webkit-font-smoothing:antialiased; }
+</style>
+</helmet>
+
+<div style="width:1680px;background:#ffffff;padding:56px 60px 64px;box-sizing:border-box;color:#18181b">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid #18181b;padding-bottom:22px;margin-bottom:34px">
+    <div>
+      <div style="font:600 12px 'Geist Mono';letter-spacing:0.14em;text-transform:uppercase;color:#16a34a;margin-bottom:10px">Dienstrad-Leasing · State Engine</div>
+      <h1 style="font-size:38px;font-weight:700;letter-spacing:-0.03em;margin:0">State-Matrix &amp; Prozess-Flow</h1>
+    </div>
+    <div style="text-align:right;font:500 13px Geist;color:#71717a;line-height:1.5">Referenz für den Antragsprozess<br>Mitarbeiter:in (Leasing-Nehmer)</div>
+  </div>
+
+  <!-- FLOW -->
+  <div style="font:600 12px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa;margin-bottom:18px">Prozess-Flow · 5 Schritte</div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-bottom:14px">
+
+    <div style="position:relative;padding:20px 20px 22px;border:1.5px solid #e4e4e7;border-radius:14px;margin-right:26px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:30px;height:30px;border-radius:999px;background:#16a34a;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><strong style="font-size:16px">Freigabe</strong></div>
+      <div style="font:600 10px 'Geist Mono';color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Treiber: approval</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font:500 12px Geist;color:#52525b">not_started</span>
+        <span style="font:500 12px Geist;color:#52525b">pending</span>
+        <span style="font:500 12px Geist;color:#52525b">approved</span>
+        <span style="font:500 12px Geist;color:#52525b">rejected</span>
+        <span style="font:500 12px Geist;color:#52525b">expired</span>
+      </div>
+      <div style="margin-top:12px;font:500 11px Geist;color:#a16207;background:#fef9c3;border-radius:8px;padding:8px 10px;line-height:1.45">Gültig für begrenzte Zeit — in dieser Frist nutzen, sonst <strong>expired</strong> und neu beantragen.</div>
+      <span style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:#c4c4cc;font-size:20px">→</span>
+    </div>
+
+    <div style="position:relative;padding:20px 20px 22px;border:1.5px solid #e4e4e7;border-radius:14px;margin-right:26px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:30px;height:30px;border-radius:999px;background:#16a34a;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></span><strong style="font-size:16px">Warenkorb</strong></div>
+      <div style="font:600 10px 'Geist Mono';color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Treiber: cart</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font:500 12px Geist;color:#52525b">empty</span>
+        <span style="font:500 12px Geist;color:#52525b">filled</span>
+      </div>
+      <span style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:#c4c4cc;font-size:20px">→</span>
+    </div>
+
+    <div style="position:relative;padding:20px 20px 22px;border:1.5px solid #e4e4e7;border-radius:14px;margin-right:26px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:30px;height:30px;border-radius:999px;background:#16a34a;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><strong style="font-size:15px">Persönliche Daten</strong></div>
+      <div style="font:600 10px 'Geist Mono';color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Treiber: personal</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font:500 12px Geist;color:#52525b">incomplete</span>
+        <span style="font:500 12px Geist;color:#52525b">complete</span>
+      </div>
+      <span style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:#c4c4cc;font-size:20px">→</span>
+    </div>
+
+    <div style="position:relative;padding:20px 20px 22px;border:1.5px solid #e4e4e7;border-radius:14px;margin-right:26px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:30px;height:30px;border-radius:999px;background:#16a34a;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"></path></svg></span><strong style="font-size:15px">Zusatzleistungen</strong></div>
+      <div style="font:600 10px 'Geist Mono';color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Treiber: addons</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font:500 12px Geist;color:#52525b">open</span>
+        <span style="font:500 12px Geist;color:#52525b">complete</span>
+      </div>
+      <span style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:#c4c4cc;font-size:20px">→</span>
+    </div>
+
+    <div style="padding:20px 20px 22px;border:1.5px solid #16a34a;border-radius:14px;background:#f7fef9">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:30px;height:30px;border-radius:999px;background:#16a34a;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></span><strong style="font-size:15px">Leasingvertrag</strong></div>
+      <div style="font:600 10px 'Geist Mono';color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Treiber: contract</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font:500 12px Geist;color:#52525b">blocked</span>
+        <span style="font:500 12px Geist;color:#52525b">ready</span>
+        <span style="font:500 12px Geist;color:#52525b">signed</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px 18px;margin-bottom:40px">
+    <span style="font:600 11px 'Geist Mono';text-transform:uppercase;letter-spacing:0.06em;color:#15803d;flex:none">Ableitung contract</span>
+    <span style="font:500 13.5px Geist;color:#166534"><strong>ready</strong>, wenn approval = approved <span style="color:#16a34a">UND</span> cart = filled <span style="color:#16a34a">UND</span> personal = complete <span style="color:#16a34a">UND</span> addons = complete. <strong>signed</strong> ist ein Endzustand (bleibt bestehen). Sonst <strong>blocked</strong>.</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:start">
+
+    <!-- MATRIX -->
+    <div>
+      <div style="font:600 12px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa;margin-bottom:16px">Status-Matrix · Schritt → Anzeige-Status</div>
+      <div style="border:1px solid #e4e4e7;border-radius:14px;overflow:hidden">
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;background:#fafafa;border-bottom:1px solid #e4e4e7;padding:12px 18px;font:600 11px 'Geist Mono';text-transform:uppercase;letter-spacing:0.05em;color:#71717a"><span>Schritt</span><span>Bedingung</span><span>Status</span></div>
+
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span style="font:600 13px Geist">Freigabe</span><span style="font:500 12.5px Geist;color:#52525b">not_started</span><span><span style="font:600 11.5px Geist;background:#f4f4f5;color:#a1a1aa;padding:4px 11px;border-radius:999px">Leer</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span></span><span style="font:500 12.5px Geist;color:#52525b">pending</span><span><span style="font:600 11.5px Geist;background:#fef9c3;color:#a16207;padding:4px 11px;border-radius:999px">In Prüfung</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span></span><span style="font:500 12.5px Geist;color:#52525b">approved</span><span><span style="font:600 11.5px Geist;background:#dcfce7;color:#15803d;padding:4px 11px;border-radius:999px">Erledigt</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span></span><span style="font:500 12.5px Geist;color:#52525b">rejected</span><span><span style="font:600 11.5px Geist;background:#fee2e2;color:#b91c1c;padding:4px 11px;border-radius:999px">Abgelehnt</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #e4e4e7"><span></span><span style="font:500 12.5px Geist;color:#52525b">expired <span style="color:#a1a1aa">· Gültigkeit abgelaufen</span></span><span><span style="font:600 11.5px Geist;background:#f4f4f5;color:#71717a;padding:4px 11px;border-radius:999px">Abgelaufen</span></span></div>
+
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span style="font:600 13px Geist">Warenkorb</span><span style="font:500 12.5px Geist;color:#52525b">cart = filled</span><span><span style="font:600 11.5px Geist;background:#dcfce7;color:#15803d;padding:4px 11px;border-radius:999px">Erledigt</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #e4e4e7"><span></span><span style="font:500 12.5px Geist;color:#52525b">sonst</span><span><span style="font:600 11.5px Geist;background:#dbeafe;color:#1d4ed8;padding:4px 11px;border-radius:999px">Wähle aus</span></span></div>
+
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span style="font:600 13px Geist">Persönliche Daten</span><span style="font:500 12.5px Geist;color:#52525b">complete</span><span><span style="font:600 11.5px Geist;background:#dcfce7;color:#15803d;padding:4px 11px;border-radius:999px">Erledigt</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #e4e4e7"><span></span><span style="font:500 12.5px Geist;color:#52525b">sonst</span><span><span style="font:600 11.5px Geist;background:#f4f4f5;color:#71717a;padding:4px 11px;border-radius:999px">Unerledigt</span></span></div>
+
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span style="font:600 13px Geist">Zusatzleistungen</span><span style="font:500 12.5px Geist;color:#52525b">complete</span><span><span style="font:600 11.5px Geist;background:#dcfce7;color:#15803d;padding:4px 11px;border-radius:999px">Erledigt</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #e4e4e7"><span></span><span style="font:500 12.5px Geist;color:#52525b">sonst</span><span><span style="font:600 11.5px Geist;background:#f4f4f5;color:#71717a;padding:4px 11px;border-radius:999px">Unerledigt</span></span></div>
+
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span style="font:600 13px Geist">Leasingvertrag</span><span style="font:500 12.5px Geist;color:#52525b">blocked</span><span><span style="font:600 11.5px Geist;background:#fafafa;color:#a1a1aa;padding:4px 11px;border-radius:999px">Blockiert</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px;border-bottom:1px solid #f4f4f5"><span></span><span style="font:500 12.5px Geist;color:#52525b">ready</span><span><span style="font:600 11.5px Geist;background:#fef9c3;color:#a16207;padding:4px 11px;border-radius:999px">Offen</span></span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;align-items:center;padding:13px 18px"><span></span><span style="font:500 12.5px Geist;color:#52525b">signed</span><span><span style="font:600 11.5px Geist;background:#dcfce7;color:#15803d;padding:4px 11px;border-radius:999px">Erledigt</span></span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div style="display:flex;flex-direction:column;gap:34px">
+
+      <div>
+        <div style="font:600 12px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa;margin-bottom:16px">Einstiegs-Szenarien · Ankunft im Warenkorb</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="border:1px solid #e4e4e7;border-radius:12px;padding:15px 18px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:5px"><span style="width:26px;height:26px;border-radius:8px;background:#18181b;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px Geist">A</span><strong style="font-size:14px">Shop</strong></div><div style="font:500 13px Geist;color:#52525b">Warenkorb aus dem Shop übernommen (Cityflow C3) · cart = filled</div></div>
+          <div style="border:1px solid #e4e4e7;border-radius:12px;padding:15px 18px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:5px"><span style="width:26px;height:26px;border-radius:8px;background:#18181b;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px Geist">B</span><strong style="font-size:14px">Händler</strong></div><div style="font:500 13px Geist;color:#52525b">Fachhändler-Angebot #AG-4471 im Warenkorb · cart = filled</div></div>
+          <div style="border:1px solid #16a34a;border-radius:12px;padding:15px 18px;background:#f7fef9"><div style="display:flex;align-items:center;gap:10px;margin-bottom:5px"><span style="width:26px;height:26px;border-radius:8px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px Geist">C</span><strong style="font-size:14px">Direkt</strong><span style="font:600 10px 'Geist Mono';color:#15803d;background:#dcfce7;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.05em">Default</span></div><div style="font:500 13px Geist;color:#52525b">Direktstart, leerer Warenkorb · cart = empty</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font:600 12px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa;margin-bottom:16px">Antrags-Historie · Status früherer Anträge</div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #e4e4e7;border-radius:10px;padding:12px 16px"><span style="font:500 13px Geist;color:#52525b">completed</span><span style="font:600 11.5px Geist;background:#dcfce7;color:#15803d;padding:4px 11px;border-radius:999px">Zum Leasingvertrag geführt</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #e4e4e7;border-radius:10px;padding:12px 16px"><span style="font:500 13px Geist;color:#52525b">expired</span><span style="font:600 11.5px Geist;background:#f4f4f5;color:#71717a;padding:4px 11px;border-radius:999px">Freigabe abgelaufen</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #e4e4e7;border-radius:10px;padding:12px 16px"><span style="font:500 13px Geist;color:#52525b">revoked</span><span style="font:600 11.5px Geist;background:#fee2e2;color:#b91c1c;padding:4px 11px;border-radius:999px">Vom Arbeitgeber widerrufen</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font:600 12px 'Geist Mono';letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa;margin-bottom:16px">Sitzungs-Zustand</div>
+        <div style="border:1px solid #e4e4e7;border-radius:12px;padding:15px 18px;font:500 13px Geist;color:#52525b;line-height:1.6"><strong style="color:#18181b">eingeloggt / ausgeloggt</strong> — separater Zustand. Steuert Sichtbarkeit der leasingfähigen Angebote und den Checkout-Zugang; der Direktkauf funktioniert auch ausgeloggt.</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#16a34a"/><g stroke="#fff" stroke-width="3" fill="none"><rect x="24" y="30" width="20" height="14" rx="3"/><rect x="56" y="30" width="20" height="14" rx="3"/><rect x="40" y="56" width="20" height="14" rx="3"/><path d="M44 37h12M50 44v12"/></g></svg>
+</template>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1120}}"></script>
+</body>
+</html>

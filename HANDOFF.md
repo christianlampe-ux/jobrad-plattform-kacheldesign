@@ -1,0 +1,98 @@
+# Übergabe: Verlauf, Entscheidungen, Varianten
+
+Stand: 07.12.2026. Hauptdatei: `source/Leasing Plattform 3 - responsive - Kacheldesign.dc.html`.
+Live: https://christianlampe-ux.github.io/jobrad-plattform-kacheldesign/
+
+Dieses Dokument hält fest, **was entschieden wurde und warum**, und **welche Varianten ausprobiert und verworfen** wurden,
+damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
+
+---
+
+## 1. Informationsarchitektur & Navigation
+- **Entschieden:** Navigationsvariante A. Desktop: linke Seitenleiste mit Gruppen (Allgemein, Leasing, Shoppen …);
+  unter „Dein Leasing“ die vier Bereiche als Unterpunkte (Freigabe, Warenkorb, Zusatzleistungen, Leasingvertrag).
+- **Mobil:** Header mit Logo, Warenkorb-Icon, Glocke und **Burger-Menü** (öffnet rechtes Side-Sheet mit denselben Unterpunkten).
+- **Konditionen** sind Referenzinfo, keine Aufgabe → nicht als Kachel, sondern im Menü („Deine Konditionen“).
+- **Verworfen – Thumb-Navigation (Tab-Leiste unten):**
+  1. Start · Leasing · Fahrräder · Warenkorb · Mehr – entfernt.
+  2. Nur im Leasing: Start + vier Bereiche mit kleinen Farbkarten als Icons – gebaut, dann ebenfalls entfernt.
+  Code ist noch vorhanden, aber abgeschaltet (`tabBar = false`).
+- Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
+
+## 2. Startseite (Home)
+- Gestaltung im Stil von jobrad.org: vollflächige Farbbänder, leichte große Headlines; Inhalt unverändert, nur für Mitarbeitende.
+- Logos von Partnern entfernt. Hintergrund überall `#F2F1EE`.
+
+## 3. Kachelseite „Dein Leasing“
+- Vier Kacheln (eckig): Freigabe (Maigrün), Warenkorb (Gelb), Zusatzleistungen (Anthrazit), Leasingvertrag (Pink).
+- Status-Badges: Offen / In Prüfung / Erledigt / Abgelehnt (Abgelehnt = gefüllter roter Kreis mit Kreuz).
+- Header mit Glocke und Logo auch auf der mobilen Kachelseite; Abstand „Guten Tag, Lena“ zum Header halbiert.
+- Banner (Freigabe erhalten / abgelehnt) verschwinden nach „Mehr Infos“. Kachel-Flip-Animation erst nach Schließen des Modals.
+- Schwarzer **Berechnen-Balken** (Bruttorate + „Berechnen“) bleibt unten auf der Kachelseite und im Warenkorb-Bereich.
+  Netto-Wert erscheint erst, wenn der Rechner benutzt wurde oder ein Rad im Warenkorb liegt.
+
+## 4. Detailseiten (allgemein)
+- Oben eine **Farbfläche** in der Kachelfarbe mit „← Zurück“, Titel und Status-Badge. **Sticky** (bleibt als Header oben).
+- **Keine Kurzbeschreibung** in der Farbfläche. **Keine Notifications/Banner** auf Detailseiten – Status steckt im Seitentext.
+- Tab-Leisten (Warenkorb: Leasing/Shop; Zusatzleistungen: Service/Versicherung) kleben **unter** der Farbfläche.
+- Mobil: keine Thumb-Navigation, kein Berechnen-Balken auf Detailseiten.
+- **Verworfen:** Farbfläche, die sich beim Scrollen zu einem schmalen Balken mit Badge zusammenschiebt (Kompakt-Balken).
+- Primäre Buttons stehen **unter dem Text**, nicht in der Farbfläche.
+
+## 5. Freigabe
+- Text und Headline je Status:
+  - Nicht angefragt: „Freigabe anfragen“ + Button.
+  - In Prüfung: „Deine Anfrage wird geprüft“ (Datum, meist 2–3 Werktage, du musst nichts tun).
+  - Abgelehnt: schwarzer Kreis mit weißem Kreuz über der Headline „Deine Freigabe wurde abgelehnt“, Bitte um Klärung,
+    Button „Freigabe erneut anfragen“. (Verworfen: roter Hinweisblock – zu laut.)
+  - Erteilt: „Deine Freigabe ist aktiv 🎉“, Hinweis: bis zum Datum, bis zu 2 Räder gleichzeitig, keine neue Freigabe nötig.
+- Unter dem Text: dezente aufklappbare Fragen (ohne Überschrift):
+  „Kann ich mir mein Rad schon aussuchen?“ (nach Freigabe: „Kann ich ein zweites Rad leasen?“),
+  „Was übernimmt mein Arbeitgeber?“, „Was kostet mich das im Monat?“ – jeweils mit Link. Bei Ablehnung ausgeblendet.
+  - Verworfen: Variante 1 „Gut zu wissen“-Karten mit farbigen Icons; Überschrift „Gut zu wissen“.
+  - Verworfen: Block „Deine Konditionen“ mit Button.
+- **Anfrage-Formular (Sheet):** kompakter weißer Kasten „Aus deinem Konto“ (Anrede, Name, E-Mail, Unternehmen) mit Stift-Icon
+  zum Korrigieren; Felder Personalnummer, Wohnadresse; „Für die Gehaltsabrechnung“: **Vorsteuerabzug** (hierher verschoben),
+  Abrechnungsnummer, Zuschuss (optional); Checkbox **Schloss-Nachweis** („im Schadensfall Kaufbeleg des Schlosses
+  gegenüber der Versicherung nachweisen“). Im Prototyp werden leere Felder beim Absenden mit Demo-Werten gefüllt.
+- Offene Frage: Soll die Schloss-Checkbox Pflicht sein (Absenden blockieren)?
+
+## 6. Warenkorb
+- Satz: „Wähle dein Wunschangebot aus – das reicht schon.“ (Annehmen ist nicht nötig, Auswählen reicht.)
+- Drei Angebote: Cube Kathmandu (lokaler Fachhändler), Cityflow C3 (JobRad Shop, online), Riverline Trail 7 (fiktiv, online).
+- Badges in den Karten: **Lokaler Fachhändler** (Maigrün, Laden-Icon) / **Onlinehändler** (Pink, Globus-Icon).
+- **Angebotsnummer nur in der Angebotsansicht** („Angebot ansehen“), nicht in den Karten.
+
+## 7. Zusatzleistungen
+- Tabs: **Service** und **Versicherung** (Tab „Angaben“ entfernt; Vorsteuer ins Freigabe-Formular, Upload-Bereich gestrichen).
+- Pro Tab ein kurzer erklärender Text unter „Kurz erklärt im Video“.
+- „Optional dazubuchen“: je **nur ein Angebot** (Service: Rundum-sorglos; Versicherung: Vollkasko Plus).
+  Offene Frage: Vollkasko Plus wirkt evtl. doppelt zur inkludierten Vollkasko → evtl. Diebstahlschutz Basis+ zeigen.
+- Kachel zählt „x von 2“ (Service, Versicherung).
+
+## 8. Leasingvertrag
+- Weiße Kästen statt Farbflächen. Vertragsvorschau erscheint erst, wenn alle drei Bereiche erledigt sind.
+- **Idee (offen):** Vertrag Schritt für Schritt füllen – Fahrrad sofort nach Auswahl, fehlende Teile als Platzhalter mit
+  „Jetzt erledigen“, Unterschrift gesperrt bis alles vollständig.
+
+## 9. JobRad®-Rechner (nach Vorbild businessbike.de)
+- Rechner-Seite + mobiles Berechnungs-Sheet. Module: Arbeitsverhältnis (Angestellt/Beamtet), Fahrrad-Typ-Kacheln,
+  Basis-Angaben (Kaufpreis, Brutto mit Slider), „Erweiterte Einstellungen“ (UVP, Zuschuss, Service + Zahler,
+  Versicherung + Zahler, KV gesetzlich/privat, Zusatzbeitrag, Steuerklasse, Bundesland, Kinderfreibeträge,
+  Kirchensteuer, Rentenversicherung), „Ersparnisrechnung anzeigen“ (Tabelle Privatkauf vs. JobRad + 36-Monats-Vergleich).
+- Ergebniskarte Anthrazit: Ersparnis in Maigrün, pinkes Prozent-Badge, Nettobelastung, gelber CTA „Leasing starten“.
+- **Vereinfachtes Modell** (Rate ≈ Preis × 0,0286, §32a-Tarif vereinfacht, SV-Sätze mit BBG, Übernahme 17,5 %).
+  Größenordnung stimmt mit businessbike überein, keine exakten Werte.
+
+## 10. Konditionen
+- Einheitlich: bis zu 2 Räder, Preisrahmen 749–4.500 €, 36 Monate, Kategorien Fahrrad/Pedelec/S-Pedelec.
+
+## 11. Ideen für „Angaben“ (nicht umgesetzt)
+Was der Arbeitgeber bei der Freigabe nicht braucht, aber Vertrag/Übergabe: Lieferadresse (online), Telefon für Händler,
+Wunschtermin, Stellplatz (Versicherung), bei S-Pedelec Führerschein + Kennzeichen, Zustimmungen zur Datenweitergabe.
+Bankverbindung nicht nötig (Gehaltsumwandlung).
+
+## 12. Technik & Veröffentlichung
+- GitHub Pages aus diesem Repo (öffentlich). PWA-Meta-Tags für Standalone-Modus.
+- Calmetta nicht öffentlich → Fira Sans. React/Leaflet lokal in `vendor/`.
+- Ursprünglich zusätzlich als Claude-Artifact „fast-lane_extended“ veröffentlicht (privat).
