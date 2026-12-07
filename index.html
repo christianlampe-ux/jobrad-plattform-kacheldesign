@@ -3053,11 +3053,7 @@ class Component extends DCLogic {
           </sc-if>
         </div></sc-if></div>
             </sc-for>
-            <div style="display:flex;align-items:center;gap:18px;background:#fff;border:1px dashed #b2c1c8;border-radius:2px;padding:22px 24px">
-              <div style="width:44px;height:44px;flex:none;border-radius:999px;background:#f2fbe7;color:#267b00;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></div>
-              <div style="flex:1"><div style="font-size:16px;font-weight:600">Noch ein Rad gewünscht?</div><div style="font-size:13px;color:#57737e">Starte einen weiteren Leasingantrag – bis zu 2 Verträge möglich.</div></div>
-              <button onClick="{{ goFreigabe }}" style="flex:none;background:#2B373D;color:#fff;border:none;border-radius:999px;padding:11px 22px;font:600 14px Calmetta;cursor:pointer" style-hover="background:#29363c">Neuer Antrag</button>
-            </div>
+            <button onClick="{{ goFreigabe }}" aria-label="Neuer Antrag – noch ein Rad leasen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:560px;box-sizing:border-box;min-height:180px;padding:24px 16px;background:#fff;border:1px dashed #b2c1c8;border-radius:16px;cursor:pointer;font-family:Calmetta;color:#7b94a0;text-align:center" style-hover="border-color:#7b94a0;color:#2B373D"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span style="font:600 15px Calmetta">Neuer Antrag</span><span style="font:400 13px/1.4 Calmetta">Noch ein Rad gewünscht? Bis zu 2 Verträge möglich.</span></button>
           </div></sc-if>
           <sc-if value="{{ noContracts }}"><div style="background:#fff;border:1px dashed #b2c1c8;border-radius:2px;padding:{{ padD }};text-align:center"><div style="font-size:16px;font-weight:600;margin-bottom:6px">Noch keine Fahrräder</div><div style="font-size:14px;color:#57737e;margin-bottom:20px">Sobald du deinen Leasingvertrag abschließt, erscheint dein Rad hier.</div><button onClick="{{ goAntrag }}" style="background:#2B373D;color:#fff;border:none;border-radius:999px;padding:11px 22px;font:600 14px Calmetta;cursor:pointer">Dein Leasing</button></div></sc-if>
         </div>

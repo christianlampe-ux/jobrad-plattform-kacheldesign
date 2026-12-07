@@ -85,6 +85,11 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   - Verworfen: Kasten „Noch offen, bevor der Vertrag erstellt werden kann“ mit Mini-Kacheln (ersetzt durch die Platzhalter).
   - Verworfen: Unterschrift sichtbar, aber ausgegraut.
 
+## 8a. Deine Fahrräder
+- Unter dem Vertrag: Karte „Neuer Antrag“ (gestrichelter Rahmen, großes ausgegrautes Plus in der Mitte, Text „Noch ein Rad
+  gewünscht? Bis zu 2 Verträge möglich.“), **gleiche Breite** wie die Vertragskarte (max. 560 px), ganze Karte klickbar,
+  beim Drüberfahren dunkler (07.12.2026). Verworfen: breiter Kasten mit Plus-Kreis links und Button „Neuer Antrag“.
+
 ## 9. JobRad®-Rechner (nach Vorbild businessbike.de)
 - Rechner-Seite + mobiles Berechnungs-Sheet. Module: Arbeitsverhältnis (Angestellt/Beamtet), Fahrrad-Typ-Kacheln,
   Basis-Angaben (Kaufpreis, Brutto mit Slider), „Erweiterte Einstellungen“ (UVP, Zuschuss, Service + Zahler,
