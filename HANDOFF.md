@@ -20,8 +20,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Code ist noch vorhanden, aber abgeschaltet (`tabBar = false`).
 - **Desktop-Seitenleiste** (07.12.2026): bleibt beim Scrollen stehen (sticky) und endet an der Oberkante des Footers – kommt der Footer
   ins Bild, wird die Leiste mit nach oben geschoben. Footer volle Breite.
-  **Kompakter** (Einträge 36 px statt 44 px, kleinere Gruppenabstände) und **einklappbar**: Button „Menü einklappen“ oben in der Leiste →
-  schmale Leiste (64 px) nur mit Icons; Zustand bleibt nach Neuladen erhalten. Mobil unverändert.
+  **Kompakter** (228 px breit statt 250, Einträge 36 px statt 44 px, kleinere Gruppenabstände) und **einklappbar** über einen kleinen
+  runden Anfasser auf der rechten Kante → schmale Leiste (64 px) nur mit Icons; Zustand bleibt nach Neuladen erhalten. Mobil unverändert.
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
 - **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein kleiner Pfeil nach rechts (ohne sichtbaren Kreis), 28 px hoch wie das Status-Badge
   (mobil oben rechts neben dem Badge, Desktop unten rechts). Pfeil dunkel, auf der dunklen Zusatzleistungen-Kachel weiß. Auf den
