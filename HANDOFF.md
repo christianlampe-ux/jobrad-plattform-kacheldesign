@@ -22,7 +22,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   ins Bild, wird die Leiste mit nach oben geschoben. Footer volle Breite.
   **Kompakter** (228 px breit statt 250, Einträge 36 px statt 44 px, kleinere Gruppenabstände) und **einklappbar** über einen kleinen
   Knopf mit Doppelpfeil **unten in der Leiste** (bleibt sichtbar) → schmale Leiste (64 px) nur mit Icons; Zustand bleibt nach Neuladen
-  erhalten. Der Umschalter „Mobil-Ansicht“ sitzt rechts neben der Leiste und verdeckt den Knopf nicht. Mobil unverändert.
+  erhalten. Der Umschalter Mobil/Desktop ist ein **kleiner runder Icon-Button (28 px, Tooltip „Mobil-Ansicht“/„Desktop-Ansicht“)** rechts neben der
+  Leiste und verdeckt den Knopf nicht. Mobil unverändert.
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
 - **Navigation:** erledigte Unterpunkte unter „Dein Leasing“ mit JobRad-grünem Kreis und schwarzem Haken (07.12.2026).
 - **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein kleiner Pfeil nach rechts (ohne sichtbaren Kreis), 28 px hoch wie das Status-Badge

@@ -1834,7 +1834,7 @@ class Component extends DCLogic {
       pvOuter: pvOn ? 'min-height:100vh;background:#d0dade;display:flex;justify-content:center;align-items:flex-start;padding:24px 12px 80px' : '',
       pvInner: pvOn ? 'width:390px;max-width:100%;height:min(844px, calc(100vh - 48px));overflow:hidden;transform:translateZ(0);border:8px solid #2B373D;border-radius:36px;background:#fff;box-shadow:0 24px 60px rgba(17,23,26,0.30)' : '',
       pvScroll: pvOn ? 'height:100%;overflow-y:auto;overflow-x:hidden' : 'min-height:100vh',
-      pvShowToggle: st.winW >= 768, pvLeft: (!pvOn && st.winW >= 768) ? ((st.sidebarCollapsed ? 64 : 228) + 16) + 'px' : '16px', pvLabel: pvOn ? 'Desktop-Ansicht' : 'Mobil-Ansicht',
+      pvShowToggle: st.winW >= 768, pvLeft: (!pvOn && st.winW >= 768) ? ((st.sidebarCollapsed ? 64 : 228) + 10) + 'px' : '12px', pvLabel: pvOn ? 'Desktop-Ansicht' : 'Mobil-Ansicht',
       togglePreview: () => this.setState({ previewMobile: !this.state.previewMobile }),
       halfBtnW: isMobile ? '100%' : '50%', haendlerCols: isMobile ? '1fr' : '1.35fr 1fr', docCols: isMobile ? '1fr' : '220px 1fr auto',
       svcCols: isMobile ? '1fr' : '1fr 260px', helpCols: isMobile ? '1fr' : '1.5fr 1fr', footCols1: isMobile ? '1fr' : '1fr 1fr 1fr', footCols2: isMobile ? '1fr' : '1.2fr 1fr 1fr',
@@ -4798,7 +4798,7 @@ In der Übersicht findest du jederzeit alle Infos zu deinem Fahrrad und deinen g
 </sc-if>
 </div>
 <sc-if value="{{ pvShowToggle }}">
-  <button onClick="{{ togglePreview }}" aria-label="Zwischen Mobil- und Desktop-Ansicht wechseln" style="position:fixed;left: {{ pvLeft }};bottom:16px;z-index:200;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:none;border-radius:999px;background:#2B373D;color:#fff;font:600 13px Calmetta;cursor:pointer;box-shadow:0 8px 24px rgba(17,23,26,0.28);transition:left .2s ease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9dde4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg>{{ pvLabel }}</button>
+  <button onClick="{{ togglePreview }}" aria-label="Zwischen Mobil- und Desktop-Ansicht wechseln" title="{{ pvLabel }}" style="position:fixed;left: {{ pvLeft }};bottom:18px;z-index:200;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;box-sizing:border-box;border:none;border-radius:999px;background:#2B373D;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(17,23,26,0.25);transition:left .2s ease" style-hover="background:#1f2a2f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9dde4c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg></button>
 </sc-if>
 </div>
 
@@ -6630,7 +6630,7 @@ class Component extends DCLogic {
       pvOuter: pvOn ? 'min-height:100vh;background:#d0dade;display:flex;justify-content:center;align-items:flex-start;padding:24px 12px 80px' : '',
       pvInner: pvOn ? 'width:390px;max-width:100%;height:min(844px, calc(100vh - 48px));overflow:hidden;transform:translateZ(0);border:8px solid #2B373D;border-radius:36px;background:#fff;box-shadow:0 24px 60px rgba(17,23,26,0.30)' : '',
       pvScroll: pvOn ? 'height:100%;overflow-y:auto;overflow-x:hidden' : 'min-height:100vh',
-      pvShowToggle: st.winW >= 768, pvLeft: (!pvOn && st.winW >= 768) ? ((st.sidebarCollapsed ? 64 : 228) + 16) + 'px' : '16px', pvLabel: pvOn ? 'Desktop-Ansicht' : 'Mobil-Ansicht',
+      pvShowToggle: st.winW >= 768, pvLeft: (!pvOn && st.winW >= 768) ? ((st.sidebarCollapsed ? 64 : 228) + 10) + 'px' : '12px', pvLabel: pvOn ? 'Desktop-Ansicht' : 'Mobil-Ansicht',
       togglePreview: () => this.setState({ previewMobile: !this.state.previewMobile }),
       halfBtnW: isMobile ? '100%' : '50%', haendlerCols: isMobile ? '1fr' : '1.35fr 1fr', docCols: isMobile ? '1fr' : '220px 1fr auto',
       svcCols: isMobile ? '1fr' : '1fr 260px', helpCols: isMobile ? '1fr' : '1.5fr 1fr', footCols1: isMobile ? '1fr' : '1fr 1fr 1fr', footCols2: isMobile ? '1fr' : '1.2fr 1fr 1fr',
