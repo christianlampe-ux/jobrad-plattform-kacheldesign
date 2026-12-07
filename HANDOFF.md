@@ -49,7 +49,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - Text und Headline je Status:
   - Nicht angefragt: „Freigabe anfragen“ + Button.
   - In Prüfung: „Deine Anfrage wird geprüft“ (Datum, meist 2–3 Werktage, du musst nichts tun).
-  - Abgelehnt: schwarzer Kreis mit weißem Kreuz über der Headline „Deine Freigabe wurde abgelehnt“, Bitte um Klärung,
+  - Abgelehnt: Headline „Deine Freigabe wurde abgelehnt“ (ohne Icon darüber; schwarzer Kreis mit Kreuz am 07.12.2026 entfernt), Bitte um Klärung,
     Button „Freigabe erneut anfragen“. (Verworfen: roter Hinweisblock – zu laut.)
   - Erteilt: „Deine Freigabe ist aktiv 🎉“, Hinweis: bis zum Datum, bis zu 2 Räder gleichzeitig, keine neue Freigabe nötig.
 - Unter dem Text: dezente aufklappbare Fragen (ohne Überschrift):
