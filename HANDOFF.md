@@ -70,9 +70,12 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   - Abgelehnt: Headline „Deine Freigabe wurde abgelehnt“ (ohne Icon darüber; schwarzer Kreis mit Kreuz am 07.12.2026 entfernt), Bitte um Klärung,
     Button „Freigabe erneut anfragen“. (Verworfen: roter Hinweisblock – zu laut.)
   - Erteilt: „Deine Freigabe ist aktiv 🎉“, Hinweis: bis zum Datum, bis zu 2 Räder gleichzeitig, keine neue Freigabe nötig.
-- Unter dem Text: dezente aufklappbare Fragen (ohne Überschrift):
-  „Kann ich mir mein Rad schon aussuchen?“ (nach Freigabe: „Kann ich ein zweites Rad leasen?“),
-  „Was übernimmt mein Arbeitgeber?“ – jeweils mit Link. („Was kostet mich das im Monat?“ am 08.12.2026 entfernt.) Bei Ablehnung ausgeblendet.
+- **Häufige Fragen als Karte rechts** (08.12.2026): Auf Freigabe, Warenkorb und Zusatzleistungen steht rechts neben dem Inhalt (Desktop ab 1100 px) eine
+  weiße Karte „Häufige Fragen“ mit je zwei aufklappbaren Fragen; sie klebt beim Scrollen. Mobil/schmaler: am Ende der Seite. Nicht auf dem Vertrag.
+  - Freigabe: „Kann ich mir mein Rad schon aussuchen?“ (nach Freigabe „Kann ich ein zweites Rad leasen?“), „Was übernimmt mein Arbeitgeber?“.
+    Bei Ablehnung ausgeblendet. („Was kostet mich das im Monat?“ entfernt.)
+  - Warenkorb: „Bin ich an mein Wunschangebot gebunden?“, „Was bedeutet ‚inkl. leasingfähiges Zubehör‘?“.
+  - Zusatzleistungen: „Was ist der Unterschied zwischen den Service-Paketen?“, „Ist mein Rad nicht schon versichert?“.
   - Verworfen: Variante 1 „Gut zu wissen“-Karten mit farbigen Icons; Überschrift „Gut zu wissen“.
   - Verworfen: Block „Deine Konditionen“ mit Button.
 - **Anfrage-Formular (Sheet):** kompakter weißer Kasten „Aus deinem Konto“ (Anrede, Name, E-Mail, Unternehmen) mit Stift-Icon
