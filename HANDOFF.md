@@ -44,6 +44,12 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - Logos von Partnern entfernt. Hintergrund überall `#F2F1EE`.
 
 ## 3. Kachelseite „Dein Leasing“
+- **Hero auf der Kachelseite (Vorschlag C, 08.12.2026):** Statt Begrüßung und Headline in Schwarz auf Grau steht oben eine **anthrazite Fläche** (eckig, volle
+  Breite mobil, max. 620 px auf dem Desktop) mit rosa Label-Pille „Guten Tag, Lena“, weißer fetter Headline („Noch 4 Dinge bis zu deinem Rad“, mit
+  Umbruchausgleich) und **grünem Button** (`#B0E572`) zum nächsten offenen Schritt: „Weiter zur Freigabe“ / „… zum Warenkorb“ / „… zu Zusatzleistungen“ /
+  „… zum Leasingvertrag“; sind alle Schritte erledigt: „Zu deinen Fahrrädern“. Darunter unverändert die vier Kacheln. Stil nach dem Shop-Hero
+  (anthrazit, rosa Label, grüner Button). Demo-Buttons „freigeben/ablehnen“ sitzen jetzt weiß oben rechts im Hero. **Nicht gebaut:** Karussell-Punkte
+  (bräuchten Inhalte für mehrere Slides), Bild rechts, Neugestaltung der öffentlichen Startseite (Home) – Vorschläge A, B, D, E, F wurden gezeigt, nicht gewählt.
 - Vier Kacheln (eckig): Freigabe (Maigrün), Warenkorb (Gelb), Zusatzleistungen (Anthrazit), Leasingvertrag (Pink).
   **Desktop kompakter** (07.12.2026): immer 2×2, max. 620 px breit, 176 px hoch, Titel 20 px. Verworfen: vier Kacheln in einer Reihe.
 - Status-Badges nach **Vorschlag A „Kräftige Status-Farben“** (07.12.2026): Offen weiß mit Rahmen, In Prüfung anthrazit mit Uhr, Erledigt helles
