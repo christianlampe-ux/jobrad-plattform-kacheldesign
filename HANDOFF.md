@@ -24,6 +24,10 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   Knopf mit Doppelpfeil **unten in der Leiste** (bleibt sichtbar) → schmale Leiste (64 px) nur mit Icons; Zustand bleibt nach Neuladen
   erhalten. Der Umschalter Mobil/Desktop ist ein **kleiner runder Icon-Button (28 px, Tooltip „Mobil-Ansicht“/„Desktop-Ansicht“)** rechts neben der
   Leiste und verdeckt den Knopf nicht. Mobil unverändert.
+- **Menüpunkte vorerst ohne Link (08.12.2026):** Bike-Beratung, Händlersuche, Deals, Bike Schutz & Service sind sichtbar, aber nicht klickbar
+  (kein Seitenwechsel, kein Hover, normaler Mauszeiger, `aria-disabled`); gilt in Seitenleiste und mobilem Menü. **JobRad-Shop** öffnet
+  statt des bisherigen Prototyp-Shops das andere Projekt **https://608412b03a8d.gears.jobrad.dev/ in einem neuen Tab** (nur mit JobRad-Login).
+  Der alte Shop-/Deals-Bereich liegt noch im Code, ist aber über das Menü nicht mehr erreichbar.
 - Login-Icon im Header entfernt. „Zurück“ steht als Text neben dem Pfeil auf Detailseiten.
 - **Navigation:** erledigte Unterpunkte unter „Dein Leasing“ mit JobRad-grünem Kreis und schwarzem Haken (07.12.2026).
 - **Runder Pfeil-Button** (07.12.2026): Auf jeder Kachel ein kleiner Pfeil nach rechts (ohne sichtbaren Kreis), 28 px hoch wie das Status-Badge
@@ -44,6 +48,11 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   **Desktop kompakter** (07.12.2026): immer 2×2, max. 620 px breit, 176 px hoch, Titel 20 px. Verworfen: vier Kacheln in einer Reihe.
 - Status-Badges nach **Vorschlag A „Kräftige Status-Farben“** (07.12.2026): Offen weiß mit Rahmen, In Prüfung anthrazit mit Uhr, Erledigt helles
   Maigrün `#C8ED9C` (70 % von `#B0E572`) mit Haken, Abgelehnt rot mit Kreuz. Gilt für Kacheln, Farbfläche der Detailseiten und Mini-Kacheln. Verworfen: B Statusband, C Status-Kreis, D Stempel.
+  **Feinschliff (08.12.2026):** Rahmen **1 px**, Schrift **Regular (400)**; „Offen“ ist weiß **ohne Rahmen**; Kreis-Symbol im Badge mit 1,5 px Linie.
+  Mehrere Alternativen wurden gezeigt und nicht gewählt (Vorschläge A–R: ohne Kasten, Fortschrittsring, Tag-Ecke, Punkt-Reihe, Statuszeile …).
+  Vorschlag M (runde Pille mit Symbol-Kreis, gleiche Breite 122 px, größere Uhr) wurde gebaut und **auf Wunsch wieder zurückgenommen**.
+  Das Badge **„Aktiv“** (Vertragskarte, Vertragsdetails, Angebotsliste) sieht aus wie „Erledigt“ (`#C8ED9C`, Haken, Regular) und erscheint
+  **erst, wenn der B-Bot geprüft hat und der Übernahmecode da ist**; davor fehlt es, beim gewählten Angebot steht „Gewählt“ (grau).
 - Header mit Glocke und Logo auch auf der mobilen Kachelseite; Abstand „Guten Tag, Lena“ zum Header halbiert.
 - **Keine Banner** „Freigabe erhalten“ / „Freigabe abgelehnt“ auf der Kachelseite mehr – das **Modal reicht** (07.12.2026).
   Kachel-Flip-Animation erst nach Schließen des Modals.
@@ -64,6 +73,8 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   freigeben/ablehnen, Aktion) behalten ihre eigene Funktion (entschieden 07.12.2026).
 
 ## 5. Freigabe
+- **Freigabe-Formular (08.12.2026):** Die Überschriften **„Noch 5 Angaben“** (über den offenen Feldern) und **„Für die Gehaltsabrechnung“** wurden entfernt.
+  Fortschrittsbalken und „4 von 9 Angaben haben wir schon“ bleiben. (In Vertrags-Zusammenfassung und Angabenliste steht „Für die Gehaltsabrechnung“ weiter.)
 - Text und Headline je Status:
   - Nicht angefragt: „Freigabe anfragen“ + Button.
   - In Prüfung: „Deine Anfrage wird geprüft“ (Datum, meist 2–3 Werktage, du musst nichts tun).
@@ -132,11 +143,19 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   statt des grauen gestrichelten Platzhalters (07.12.2026).
 
 ## 8a. Deine Fahrräder
-- **Erfolgskarte als Abholschein (Variante D2, 07.12.2026):** grüner Ticket-Kopf (Rad, Rate, Abholdatum/Händler), Abrisskante, darunter der
-  **Abholcode**. Direkt nach dem Abschluss: Badge „Rad wird bestellt“, Code verschwommen, Text „Noch eine kurze Prüfung, dann bekommst du
-  deinen Abholcode.“ Sobald freigeschaltet: Badge „Abholbereit“, Code sichtbar, „Zeig den Code bei … vor.“ Im Prototyp schaltet der kleine
-  Demo-Schalter **„B-Bot“** oben rechts in der Karte den Code frei (und wieder zurück). Verworfen: A Radfoto, B Countdown, C Konfetti-Feier,
-  D1 QR-Code, D3 Foto-Ticket, D4 Checkliste.
+- **Erfolgskarte als Abholschein (Variante D2, 07.12.2026), überarbeitet nach Vorschlag D (08.12.2026):** grüner Kopf mit Badge, kurzer
+  Zeile, **Radname als Überschrift** und Rate; darunter Zeilen mit Symbol (Kalender, Pin) für Datum und Ort, dann Abrisskante und
+  **Abholcode**. Kein Rad-Emoji mehr. **Vor dem B-Bot-Check:** Badge „Wird geprüft“ (anthrazit, Uhr), Zeile „Wir prüfen noch kurz, ob alles
+  passt“, Code verschwommen, Hinweis „Nach der Prüfung bestellen wir dein Rad. Danach bekommst du deinen Übernahmecode.“ **Nach dem
+  Check (Schalter „B-Bot“ oben rechts):** Badge „Rad bestellt“ (grün, Haken), Zeile „Alles passt – wir haben dein Rad bestellt“, Code
+  sichtbar. Das Rad wird immer nach dem Check bestellt. **Je nach Händlertyp:** Fachhändler = „Abholbereit voraussichtlich ab“ /
+  „Abholung bei“ <Händler> / „Zeig den Code bei <Händler> bei der Übergabe vor.“; Online-/Versandhändler = „Lieferung voraussichtlich ab“ /
+  „Lieferung an“ deine Wunschadresse / „Hebe den Code gut auf. Nach Erhalt deines Rades bestätigst du damit online die Übernahme.“
+  Verworfen: A Radfoto, B Countdown, C Konfetti-Feier, D1 QR-Code, D3 Foto-Ticket, D4 Checkliste; Karten-Vorschläge A, B, C, E, F.
+- **Schalter „Eingelöst“** (08.12.2026) unter dem Übernahmecode (auf „Dein Leasing“ und „Deine Fahrräder“, gemeinsamer Zustand, erst nach dem
+  B-Bot-Check sichtbar). An: Code grau und durchgestrichen. Danach verschwindet auf **„Dein Leasing“ die ganze Card samt Button „Zu deinen
+  Fahrrädern“** (Begrüßung bleibt), auf **„Deine Fahrräder“ nur der Code-Kasten** (Vertragskarte, „Aktiv“ bleiben). Der B-Bot-Schalter setzt
+  „Eingelöst“ zurück; nach dem Einlösen gibt es im Prototyp keinen Rück-Schalter außer Neuladen (Demo-Schalter offen).
 - **Kein Konfetti-Regen** mehr unter „Alles erledigt – gute Fahrt!“ (07.12.2026); die kurze Farb-Animation der Karte bleibt.
 - **Nach dem Unterschreiben** landet man auf **„Dein Leasing“ mit der Erfolgsmeldung** („Alles erledigt – gute Fahrt!“), nicht auf „Deine Fahrräder“
   (geändert 07.12.2026). „Deine Fahrräder“ zeigt Vertrag, Karte „Neuer Antrag“ und die **Historie** der Anträge. „Dein Leasing“ zeigt weiterhin die Abschluss-Karte; „Neuen Antrag stellen“ dort ist dieselbe Plus-Karte wie in „Deine Fahrräder“
@@ -148,11 +167,14 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - **Übernahmecode auf „Deine Fahrräder“** (07.12.2026): In der neuesten Vertragskarte steht nach Abschluss ein grauer Kasten „Wird kurz geprüft –
   Dein Übernahmecode kommt gleich“. Sobald freigeschaltet (Demo: B-Bot-Schalter auf „Dein Leasing“), erscheint dort groß der Code mit
   „Bereit zur Übernahme“. Auf beiden Seiten heißt es jetzt einheitlich **Übernahmecode** (statt Abholcode).
-- **Verfügbare Aktionen** in den Vertrags-Details als **Umschalter (Segmented Control)**: Schaden · Vertragsende · Vorzeitig beenden · Jobwechsel.
-  Desktop: 4 nebeneinander; mobil 2×2 im selben Umschalter-Stil. Darunter ein kurzer erklärender Text und ein kleiner **primärer** Button
-  (Größe wie „Herunterladen“) für den Absprung (im Prototyp ins Hilfe-Center). Verworfen: grüne Textlinks, Secondary-Buttons 2×2.
+- **Verfügbare Aktionen** in den Vertrags-Details als **Akkordeon (Vorschlag E, 08.12.2026)**: vier Zeilen (Schaden · Vertragsende · Vorzeitig beenden ·
+  Jobwechsel, je 52 px hoch) mit Pfeil; immer nur eine aufgeklappt (anfangs „Schaden“, nochmal tippen schließt). Aufgeklappt: erklärender Text und kleiner
+  **primärer** Button (Absprung ins Hilfe-Center). Mobil und Desktop gleich, kein seitliches Scrollen. Vorher: Umschalter (Segmented Control).
+  Verworfen: Symbol-Kacheln, Liste mit Pfeil, vier Karten, unterstrichene Reiter, Chips, Auswahlfeld; früher grüne Textlinks, Secondary-Buttons 2×2.
 - Angebots-Badge in „Deine Angebote“: **„Aktiv“** statt „Gewählt“ (wie in „Deine Fahrräder“).
 - **Historie** auf „Deine Fahrräder“ so klein und unauffällig wie möglich: graue 12-px-Zeilen (Datum · Titel · Status), ohne Trennlinien (07.12.2026).
+  Seit 08.12.2026 hat **„Dein Leasing“ dieselbe kompakte Historie** (gleiches Markup, ohne große Überschrift und ohne Nummer). Sechs Vorschläge für eine
+  andere Lösung wurden gezeigt (zweizeilig, Etikett, zugeklappt, Zeitleiste, nur letzter Eintrag); keiner wurde gewählt, die Frage betraf eigentlich die „Verfügbaren Aktionen“.
 - **Details eines Vertrags ohne Icons** (07.12.2026): keine Abschnitts-Icons, keine Pfeile vor den Aktionen, keine Download-/Beleg-Icons.
   Nur der Zurück-Pfeil und der Pfeil am Button „Details ansehen/schließen“ bleiben.
 
