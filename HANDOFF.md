@@ -71,7 +71,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
     Button „Freigabe erneut anfragen“. (Verworfen: roter Hinweisblock – zu laut.)
   - Erteilt: „Deine Freigabe ist aktiv 🎉“, Hinweis: bis zum Datum, bis zu 2 Räder gleichzeitig, keine neue Freigabe nötig.
 - **Fragen nur auf der Freigabe-Seite, unten unter dem Text** (08.12.2026; Stand wie zuvor): dezente aufklappbare Fragen ohne Überschrift:
-  „Kann ich mir mein Rad schon aussuchen?“ (nach Freigabe „Kann ich ein zweites Rad leasen?“), „Was übernimmt mein Arbeitgeber?“ – jeweils mit Link.
+  „Kann ich mir mein Rad schon aussuchen?“ (nach Freigabe „Kann ich ein zweites Rad leasen?“), „Was darf ich mir holen und was übernimmt mein Arbeitgeber?“ – jeweils mit Link.
   Bei Ablehnung ausgeblendet. „Was kostet mich das im Monat?“ entfernt.
   - **Verworfen (08.12.2026):** Fragen auf Warenkorb und Zusatzleistungen sowie die Karte „Häufige Fragen“ rechts neben dem Inhalt; weitere gezeigte
     Platzierungen (in der Farbfläche, neben dem Umschalter, schwebendes Panel, im Inhalt, in der Seitenleiste).
