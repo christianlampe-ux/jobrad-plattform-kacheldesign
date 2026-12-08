@@ -72,7 +72,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   - Erteilt: „Deine Freigabe ist aktiv 🎉“, Hinweis: bis zum Datum, bis zu 2 Räder gleichzeitig, keine neue Freigabe nötig.
 - Unter dem Text: dezente aufklappbare Fragen (ohne Überschrift):
   „Kann ich mir mein Rad schon aussuchen?“ (nach Freigabe: „Kann ich ein zweites Rad leasen?“),
-  „Was übernimmt mein Arbeitgeber?“, „Was kostet mich das im Monat?“ – jeweils mit Link. Bei Ablehnung ausgeblendet.
+  „Was übernimmt mein Arbeitgeber?“ – jeweils mit Link. („Was kostet mich das im Monat?“ am 08.12.2026 entfernt.) Bei Ablehnung ausgeblendet.
   - Verworfen: Variante 1 „Gut zu wissen“-Karten mit farbigen Icons; Überschrift „Gut zu wissen“.
   - Verworfen: Block „Deine Konditionen“ mit Button.
 - **Anfrage-Formular (Sheet):** kompakter weißer Kasten „Aus deinem Konto“ (Anrede, Name, E-Mail, Unternehmen) mit Stift-Icon
