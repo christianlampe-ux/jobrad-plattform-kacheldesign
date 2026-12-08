@@ -170,9 +170,12 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
   gewünscht? Bis zu 2 Verträge möglich.“), **gleiche Breite** wie die Vertragskarte (max. 560 px), ganze Karte klickbar,
   beim Drüberfahren dunkler (07.12.2026). Verworfen: breiter Kasten mit Plus-Kreis links und Button „Neuer Antrag“.
 
-- **Übernahmecode auf „Deine Fahrräder“** (07.12.2026): In der neuesten Vertragskarte steht nach Abschluss ein grauer Kasten „Wird kurz geprüft –
-  Dein Übernahmecode kommt gleich“. Sobald freigeschaltet (Demo: B-Bot-Schalter auf „Dein Leasing“), erscheint dort groß der Code mit
-  „Bereit zur Übernahme“. Auf beiden Seiten heißt es jetzt einheitlich **Übernahmecode** (statt Abholcode).
+- **Abholschein-Card auch auf „Deine Fahrräder“ (08.12.2026):** Über der weißen Vertragskarte (neuester Vertrag) steht **dieselbe grüne Abholschein-Card**
+  wie auf „Dein Leasing“ (Badge „Wird geprüft“/„Rad bestellt“, Radname, Rate, Datum, Ort, Übernahmecode, Schalter „Eingelöst“, B-Bot-Demo-Schalter,
+  Texte je nach Fachhändler/Online-Händler). Beide Seiten nutzen dieselbe Logik (`kCardOf`) und denselben Zustand. Der **graue Code-Kasten in der
+  Vertragskarte entfällt**. Nach „Eingelöst“ verschwindet die Card hier komplett (Vertragskarte mit „Aktiv“ bleibt). Ein Demo-Schalter zum Zurücksetzen von
+  „Eingelöst“ ist **nicht nötig** (entschieden). Früher: grauer Kasten „Wird kurz geprüft – Dein Übernahmecode kommt gleich“ (07.12.2026, ersetzt).
+  Auf beiden Seiten heißt es einheitlich **Übernahmecode** (statt Abholcode).
 - **Verfügbare Aktionen** in den Vertrags-Details als **Akkordeon (Vorschlag E, 08.12.2026)**: vier Zeilen (Schaden · Vertragsende · Vorzeitig beenden ·
   Jobwechsel, je 52 px hoch) mit Pfeil; immer nur eine aufgeklappt (anfangs „Schaden“, nochmal tippen schließt). Aufgeklappt: erklärender Text und kleiner
   **primärer** Button (Absprung ins Hilfe-Center). Mobil und Desktop gleich, kein seitliches Scrollen. Vorher: Umschalter (Segmented Control).
