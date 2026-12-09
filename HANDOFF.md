@@ -45,11 +45,17 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 
 ## 3. Kachelseite „Dein Leasing“
 - **Hero auf der Kachelseite (Vorschlag C, 08.12.2026):** Statt Begrüßung und Headline in Schwarz auf Grau steht oben eine **anthrazite Fläche** (eckig, volle
-  Breite mobil, max. 620 px auf dem Desktop) mit rosa Label-Pille „Guten Tag, Lena“, weißer fetter Headline („Noch 4 Dinge bis zu deinem Rad“, mit
-  Umbruchausgleich) und **grünem Button** (`#B0E572`) zum nächsten offenen Schritt: „Weiter zur Freigabe“ / „… zum Warenkorb“ / „… zu Zusatzleistungen“ /
-  „… zum Leasingvertrag“; sind alle Schritte erledigt: „Zu deinen Fahrrädern“. Darunter unverändert die vier Kacheln. Stil nach dem Shop-Hero
-  (anthrazit, rosa Label, grüner Button). Demo-Buttons „freigeben/ablehnen“ sitzen jetzt weiß oben rechts im Hero. **Nicht gebaut:** Karussell-Punkte
-  (bräuchten Inhalte für mehrere Slides), Bild rechts, Neugestaltung der öffentlichen Startseite (Home) – Vorschläge A, B, D, E, F wurden gezeigt, nicht gewählt.
+  Breite mobil, max. 620 px auf dem Desktop) mit rosa Label-Pille „Guten Tag, Lena“ und weißer fetter Headline („Noch 4 Dinge bis zu deinem Rad“, mit
+  Umbruchausgleich). **Der grüne Button im Hero wurde am 09.12.2026 wieder entfernt** (kein Button unter der Headline). Demo-Buttons „freigeben/ablehnen“ sitzen
+  weiß oben rechts im Hero. **Nicht gebaut:** Karussell-Punkte, Bild rechts, Neugestaltung der öffentlichen Startseite (Home) – Vorschläge A, B, D, E, F wurden gezeigt, nicht gewählt.
+- **Kacheln werden zur Aufgabenliste (Vorschlag A, 09.12.2026):** Statt der vier bunten Kacheln (Grün/Gelb/Anthrazit/Pink) stehen **vier Zeilen untereinander** (eckig,
+  max. 620 px): links ein Kreis, fette **Verb-Headline** (offen: „Freigabe anfragen“, „Wunschrad auswählen“, „Service und Versicherung wählen“, „Vertrag abschließen“;
+  erledigt: „Freigabe erhalten“, „Wunschrad ausgewählt“, „Service und Versicherung gewählt“, „Vertrag abgeschlossen“), Untertext, **Pfeil rechts bei jeder Zeile**
+  (auch erledigte bleiben anwählbar). **Offen = gedämpftes Rosa `#F7DBE8`** (42 % JobRad-Pink), Kreis leer mit anthrazitem Rand; **erledigt = gedämpftes Maigrün `#D9ECBF`**,
+  Kreis in vollem Maigrün mit schwarzem Haken, Untertext „Erledigt · …“; In Prüfung: rosa mit Uhr im Kreis; abgelehnt: roter Kreis mit Kreuz. Die Status-Badges entfallen auf der Übersicht.
+  **Die Detailseiten übernehmen die Farbe des Stands** (Farbfläche, Kompaktbalken und Browserleiste): offen Rosa, erledigt Grün (vorher feste Bereichsfarben).
+  Die Mini-Einträge im Menü blieben unverändert. Gezeigt und nicht gewählt: Einfarbige Kacheln (5–20 % dunkler als Hintergrund), gedämpftes Grün/Rosa/Anthrazit, weiß mit Farbstreifen,
+  Farbe nach Stand, nächster Schritt in Anthrazit; Aufgaben-Kacheln mit Button, Zeitangabe, „Als Nächstes“; Listen-Varianten B (durchgestrichen), C (grüner Balken), D (gruppiert), E (Zeitleiste), F (kräftig Grün).
 - Vier Kacheln (eckig): Freigabe (Maigrün), Warenkorb (Gelb), Zusatzleistungen (Anthrazit), Leasingvertrag (Pink).
   **Desktop kompakter** (07.12.2026): immer 2×2, max. 620 px breit, 176 px hoch, Titel 20 px. Verworfen: vier Kacheln in einer Reihe.
 - Status-Badges nach **Vorschlag A „Kräftige Status-Farben“** (07.12.2026): Offen weiß mit Rahmen, In Prüfung anthrazit mit Uhr, Erledigt helles
