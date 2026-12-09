@@ -51,7 +51,7 @@ damit nichts davon verloren geht. Neue Entscheidungen bitte unten ergänzen.
 - **Kacheln werden zur Aufgabenliste (Vorschlag A, 09.12.2026):** Statt der vier bunten Kacheln (Grün/Gelb/Anthrazit/Pink) stehen **vier Zeilen untereinander** (eckig,
   max. 620 px): links ein Kreis, fette **Verb-Headline** (offen: „Freigabe anfragen“, „Wunschrad auswählen“, „Service und Versicherung wählen“, „Vertrag abschließen“;
   erledigt: „Freigabe erhalten“, „Wunschrad ausgewählt“, „Service und Versicherung gewählt“, „Vertrag abgeschlossen“), Untertext, **Pfeil rechts bei jeder Zeile**
-  (auch erledigte bleiben anwählbar). **Offen = gedämpftes Rosa `#F7DBE8`** (42 % JobRad-Pink), Kreis leer mit anthrazitem Rand; **erledigt = gedämpftes Maigrün `#D9ECBF`**,
+  (auch erledigte bleiben anwählbar). **Offen = volles JobRad-Pink `#FFBCDF`** (100 %, nicht abgeschwächt – 09.12.2026), Kreis leer mit anthrazitem Rand; **erledigt = gedämpftes Maigrün `#D9ECBF`**,
   Kreis in vollem Maigrün mit schwarzem Haken, Untertext „Erledigt · …“; In Prüfung: rosa mit Uhr im Kreis (Zeiger füllen den Kreis fast aus, damit man sie erkennt – 09.12.2026); abgelehnt: roter Kreis mit Kreuz. Die Status-Badges entfallen auf der Übersicht.
   **Die Detailseiten übernehmen die Farbe des Stands** (Farbfläche, Kompaktbalken und Browserleiste): offen Rosa, erledigt Grün (vorher feste Bereichsfarben).
   Die Mini-Einträge im Menü blieben unverändert. Gezeigt und nicht gewählt: Einfarbige Kacheln (5–20 % dunkler als Hintergrund), gedämpftes Grün/Rosa/Anthrazit, weiß mit Farbstreifen,
