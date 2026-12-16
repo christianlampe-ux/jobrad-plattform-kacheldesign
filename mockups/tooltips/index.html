@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:C;src:url(fira-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:C;src:url(fira-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:C;src:url(fira-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:C;src:url(fira-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:C;color:#2B373D;background:#fff}
+.ph{width:390px;height:560px;position:relative;overflow:hidden;background:#fff;padding:22px 20px}
+.tag{display:inline-block;background:#FFBCDF;color:#2B373D;font:600 13px C;padding:3px 8px;border-radius:2px;margin-bottom:14px}
+.sec{font:600 17px C;margin:0 0 14px}
+label{display:flex;align-items:center;gap:6px;font:600 15px C;margin-bottom:6px}
+.sel{position:relative;border:1px solid #93a8b2;border-radius:2px;padding:13px 14px;font:400 16px C;color:#7b94a0}
+.sel svg{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.i{width:22px;height:22px;border-radius:999px;border:1.5px solid #2B373D;display:inline-flex;align-items:center;justify-content:center;font:700 12px C;color:#2B373D}
+.i.on{background:#1f2a2f;color:#fff;border-color:#1f2a2f}
+.fld2{margin-top:22px}.ghost{border:1px solid #d0dade;border-radius:2px;height:48px}
+.cap{font:400 13px/1.45 C;color:#485e68}
+.bub{position:absolute;z-index:3;background:#1f2a2f;color:#fff;font:400 14px/1.5 C;padding:12px 14px;width:290px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.bub b{font-weight:600}
+.bub:before{content:"";position:absolute;top:-7px;left:var(--ax);width:14px;height:14px;background:#1f2a2f;transform:rotate(45deg)}
+.lnk{font:600 14px C;text-decoration:underline;text-underline-offset:3px;color:#2B373D;display:inline-flex;align-items:center;gap:4px}
+.help{background:#F2F1EE;padding:12px 14px;margin-top:8px;font:400 14px/1.5 C}
+.help ul{margin:6px 0 0;padding-left:18px}
+.dim{position:absolute;inset:0;background:rgba(31,42,47,.45);z-index:2}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;padding:10px 20px 22px}
+.grab{width:40px;height:4px;border-radius:9px;background:#d0dade;margin:0 auto 14px}
+.btn{display:inline-block;background:#1f2a2f;color:#fff;border-radius:999px;padding:11px 22px;font:600 15px C;margin-top:14px}
+.opt{border:1px solid #d0dade;padding:12px 14px;display:flex;gap:12px;margin-bottom:8px}
+.opt.on{border:2px solid #2B373D;padding:11px 13px}
+.rad{flex:none;width:20px;height:20px;border-radius:999px;border:2px solid #2B373D;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.opt.on .rad:after{content:"";width:10px;height:10px;border-radius:999px;background:#2B373D}
+.ot{font:600 15px C}.od{font:400 13px/1.45 C;color:#485e68;margin-top:2px}
+.wrap{display:flex;flex-direction:column;gap:10px}.ttl{font:700 17px C}</style><title>Tooltip-Varianten Vorsteuerabzug</title></head><body style="background:#F2F1EE;display:flex;flex-wrap:wrap;gap:28px;padding:28px">
+<!-- A Tooltip -->
+<div class="wrap"><div class="ttl">A · Tooltip am Info-Icon</div><div class="ph" id="A" style="border:1px solid #d0dade"><span class="tag">Für die Gehaltsabrechnung</span>
+<label>Vorsteuerabzug <span class="i on">i</span></label>
+<div class="bub" style="top:112px;left:20px;--ax:118px"><b>Was heißt das?</b><br>Ob dein Arbeitgeber sich die Mehrwertsteuer vom Finanzamt zurückholen kann. Bei den meisten Unternehmen: <b>voll</b>. Im Zweifel fragt deine Personalabteilung.</div>
+<div class="sel" style="margin-top:0">Bitte wählen …<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+<div class="fld2"><label>Abrechnungsnummer</label><div class="ghost"></div></div>
+<div class="fld2"><label>Zuschuss deines Arbeitgebers</label><div class="ghost"></div></div>
+</div></div>
+<!-- B Inline aufklappbar -->
+<div class="wrap"><div class="ttl">B · Aufklappbarer Hilfetext</div><div class="ph" id="B" style="border:1px solid #d0dade"><span class="tag">Für die Gehaltsabrechnung</span>
+<label>Vorsteuerabzug</label>
+<div class="sel">Bitte wählen …<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+<div style="margin-top:8px"><span class="lnk">Was bedeutet das? <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></span></div>
+<div class="help">Gemeint ist, ob dein Arbeitgeber die Mehrwertsteuer vom Finanzamt zurückbekommt.
+<ul><li><b>Voll:</b> die meisten Unternehmen</li><li><b>Teilweise:</b> z. B. Firmen mit steuerfreien und steuerpflichtigen Umsätzen</li><li><b>Nicht:</b> z. B. Arztpraxen, Banken, Versicherungen, viele Vereine</li></ul>
+<div style="margin-top:6px">Unsicher? Deine Personalabteilung weiß es.</div></div>
+<div class="fld2"><label>Abrechnungsnummer</label><div class="ghost"></div></div>
+</div></div>
+<!-- C Bottom-Sheet -->
+<div class="wrap"><div class="ttl">C · Info-Sheet (mobil)</div><div class="ph" id="Cs" style="border:1px solid #d0dade"><span class="tag">Für die Gehaltsabrechnung</span>
+<label>Vorsteuerabzug <span class="i on">i</span></label>
+<div class="sel">Bitte wählen …<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+<div class="fld2"><label>Abrechnungsnummer</label><div class="ghost"></div></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div>
+<div style="font:700 20px/1.25 C;margin-bottom:8px">Vorsteuerabzug</div>
+<div style="font:400 15px/1.55 C">Damit ist gemeint, ob dein Arbeitgeber die Mehrwertsteuer auf dein Leasingrad vom Finanzamt zurückbekommt. Das beeinflusst, wie die Rate abgerechnet wird.</div>
+<div style="font:400 15px/1.55 C;margin-top:10px">Bei den meisten Unternehmen ist das <b>voll</b> der Fall. Ausnahmen sind z. B. Arztpraxen, Banken, Versicherungen und viele Vereine.</div>
+<span class="btn">Verstanden</span></div>
+</div></div>
+<!-- D Optionen mit Beschreibung -->
+<div class="wrap"><div class="ttl">D · Erklärung in den Antworten</div><div class="ph" id="D" style="border:1px solid #d0dade"><span class="tag">Für die Gehaltsabrechnung</span>
+<label>Kann dein Arbeitgeber die Vorsteuer abziehen?</label>
+<div class="cap" style="margin:0 0 10px">Also die Mehrwertsteuer vom Finanzamt zurückholen.</div>
+<div class="opt on"><span class="rad"></span><div><div class="ot">Ja, voll</div><div class="od">Trifft auf die meisten Unternehmen zu</div></div></div>
+<div class="opt"><span class="rad"></span><div><div class="ot">Teilweise</div><div class="od">Z. B. bei teils steuerfreien Umsätzen</div></div></div>
+<div class="opt"><span class="rad"></span><div><div class="ot">Nein</div><div class="od">Z. B. Arztpraxen, Banken, Versicherungen, Vereine</div></div></div>
+<div class="cap" style="margin-top:6px">Unsicher? Deine Personalabteilung weiß es.</div>
+</div></div>
+</body></html>
