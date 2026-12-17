@@ -247,3 +247,10 @@ Bankverbindung nicht nötig (Gehaltsumwandlung).
 - Antworten sind kuratiert (`botKB()`), je Seite und Freigabe-Status (offen, in Prüfung, erteilt, abgelehnt).
   Freie Fragen laufen über die alte Stichwort-Logik, sonst Verweis aufs Service-Team.
 - Verworfen/zur Wahl gestanden: festes Eingabefeld unten (mobil, kostet ~110 px), beschrifteter Button mit Hinweis-Blase.
+- Freigabe-Formular („Fast geschafft, Lena!“): Desktop lässt das Formular das Assistenten-Panel frei, der Assistent
+  wechselt in den Kontext „Freigabe-Anfrage“ (Personalnummer, Abrechnungsnummer, Vorsteuerabzug, Zuschuss,
+  Schloss-Nachweis, Daten; nach Ablehnung zusätzlich „Was muss ich bei der erneuten Anfrage beachten?“).
+  Mobil: Bot-Symbol im Kopf des Formulars öffnet den Assistenten darüber, Eingaben bleiben erhalten.
+  Tooltips haben „Mehr dazu fragen“ → öffnet den Assistenten mit der passenden Frage.
+- Status „In Prüfung“: gelbes Badge in Seitenleiste und Übersicht (Variante D). Badge-Farbsystem 2
+  (weiß + farbiges Symbol) wurde gebaut, aber auf Wunsch nicht übernommen.
