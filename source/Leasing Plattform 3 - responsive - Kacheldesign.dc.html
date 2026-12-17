@@ -3115,15 +3115,15 @@ class Component extends DCLogic {
   chatAsk(q, openLabels) {
     const text = (q || '').trim(); if (!text) return;
     const kb = (this._botKB || []).find(x => x.q.toLowerCase() === text.toLowerCase());
-    if (kb) { this.setState({ chatMsgs: [...this.state.chatMsgs, { from: 'me', text }, { from: 'bot', text: kb.a, linkLabel: kb.link || '', go: kb.go || null }], chatInput: '' }); return; }
+    if (kb) { this.setState({ chatMsgs: [...this.state.chatMsgs, { from: 'me', text, page: this._botPage }, { from: 'bot', text: kb.a, linkLabel: kb.link || '', go: kb.go || null, page: this._botPage }], chatInput: '' }); return; }
     const t = text.toLowerCase(); let a;
-    if (t.includes('mensch') || t.includes('service-team')) { const h = (this._botKB || []).find(x => x.q === 'Mit Mensch sprechen'); if (h) { this.setState({ chatMsgs: [...this.state.chatMsgs, { from: 'me', text }, { from: 'bot', text: h.a, linkLabel: h.link, go: h.go }], chatInput: '' }); return; } }
+    if (t.includes('mensch') || t.includes('service-team')) { const h = (this._botKB || []).find(x => x.q === 'Mit Mensch sprechen'); if (h) { this.setState({ chatMsgs: [...this.state.chatMsgs, { from: 'me', text, page: this._botPage }, { from: 'bot', text: h.a, linkLabel: h.link, go: h.go, page: this._botPage }], chatInput: '' }); return; } }
     if (t.includes('fehlt') || t.includes('offen')) a = openLabels.length ? 'Offen sind noch:\n' + openLabels.map(l => '• ' + l).join('\n') + '\n\nDie Reihenfolge kannst du frei wählen – tippe im Antrag auf „offen“, um direkt hinzuspringen.' : 'Alles erledigt – dein Antrag ist komplett.';
     else if (t.includes('vertrag')) a = 'Deinen Vertrag findest du unter „Dein Leasing“ → „Deine Fahrräder“ → „Details ansehen“. Dort liegen alle Raten, die Laufzeit und die Dokumente als PDF.';
     else if (t.includes('rate') || t.includes('kost')) a = 'Deine Beispielrate siehst du im Warenkorb. Die exakte Nettorate berechnet der JobRad®-Rechner aus Gehalt, Steuerklasse und Zuschuss.';
     else if (t.includes('schaden')) a = 'Öffne „Deine Fahrräder“ und wähle bei deinem Rad „Schaden melden“. Halte Fotos und ggf. die Polizeimeldung bereit.';
     else a = 'Dazu verbinde ich dich gern mit unserem Service-Team.';
-    this.setState({ chatMsgs: [...this.state.chatMsgs, { from: 'me', text }, { from: 'bot', text: a }], chatInput: '' });
+    this.setState({ chatMsgs: [...this.state.chatMsgs, { from: 'me', text, page: this._botPage }, { from: 'bot', text: a, page: this._botPage }], chatInput: '' });
   }
   botKB(page, appr, until) {
     const L = (q, a, link, go) => ({ q, a, link, go });
@@ -4619,14 +4619,16 @@ class Component extends DCLogic {
       helpMenuChat: () => this.setState({ helpMenuOpen: false, chatOpen: true }), helpMenuCenter: () => { this.setState({ helpMenuOpen: false }); this.goHelp(); }, closeChat: () => this.setState({ chatOpen: false }),
       chatBackdrop: isMobile ? 'rgba(17,23,26,0.45)' : 'transparent', chatAlign: isMobile ? 'stretch' : 'flex-end', chatOuterPad: isMobile ? '0' : '0 24px 24px 0',
       chatW: isMobile ? '100%' : '380px', chatH: isMobile ? '78%' : '560px', chatRadius: isMobile ? '22px 22px 0 0' : '20px',
-      chatMsgs: (st.chatMsgs || []).map(m => m.from === 'me' ? { text: m.text, align: 'flex-end', bg: '#2B373D', color: '#fff', radius: '18px 18px 4px 18px', hasLink: false, linkLabel: '', linkGo: null } : { text: m.text, align: 'flex-start', bg: '#fff', color: '#2B373D', radius: '18px 18px 18px 4px', hasLink: !!m.linkLabel, linkLabel: m.linkLabel || '', linkGo: () => { this.setState({ chatOpen: false }); if (m.go) m.go(); } }),
+      chatMsgs: (st.chatMsgs || []).filter((m, i) => i === 0 || (i >= (this._botEnterIdx || 1) && (m.page || null) === ((area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') ? step : null))).map(m => m.from === 'me' ? { text: m.text, align: 'flex-end', bg: '#2B373D', color: '#fff', radius: '18px 18px 4px 18px', hasLink: false, linkLabel: '', linkGo: null } : { text: m.text, align: 'flex-start', bg: '#fff', color: '#2B373D', radius: '18px 18px 18px 4px', hasLink: !!m.linkLabel, linkLabel: m.linkLabel || '', linkGo: () => { this.setState({ chatOpen: false }); if (m.go) m.go(); } }),
       ...(() => {
         const openL = checkItems.filter(x => !x.done).map(x => x.label);
         const page = (area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') ? step : null;
         const labels = { freigabe: ['Freigabe', 'zur Freigabe'], warenkorb: ['Angebote', 'zu den Angeboten'], zusatz: ['Zusatzleistungen', 'zu den Zusatzleistungen'], vertrag: ['Leasingvertrag', 'zum Vertrag'] };
         const until = this.plusWeeksStr(st.approvedDate, 8);
-        const kb = this.botKB(page, s.approval, until);
-        const asked = new Set((st.chatMsgs || []).filter(m => m.from === 'me').map(m => m.text));
+        const kb = this.botKB(page, s.approval, until); this._botPage = page;
+        if (this._botLastPage !== page) { this._botLastPage = page; this._botEnterIdx = Math.max(1, (st.chatMsgs || []).length); }
+        const pageMsgs = (st.chatMsgs || []).slice(this._botEnterIdx || 1).filter(m => (m.page || null) === page);
+        const asked = new Set(pageMsgs.filter(m => m.from === 'me').map(m => m.text));
         const ask = (q) => () => this.chatAsk(q, openL);
         const askOpen = (q) => () => { this.chatAsk(q, openL); this.setState({ chatOpen: true }); };
         const botPanelShow = !isMobile && !isTablet && !!st.loggedIn && !!page && (st.role || 'mitarbeiter') === 'mitarbeiter';
@@ -4641,7 +4643,7 @@ class Component extends DCLogic {
           botCardQs: kb.list.slice(0, 2).map(x => ({ q: x.q, askOpen: askOpen(x.q) })),
           botSend: send, botKey: (e) => { if (e.key === 'Enter') send(); },
           botPanelRef: (() => { const n = (st.chatMsgs || []).length; if (this._botRefN !== n) { this._botRefN = n; this._botRef = (el) => { if (el) setTimeout(() => { el.scrollTop = el.scrollHeight; }, 0); }; } return this._botRef; })(),
-          botPanelMsgs: (st.chatMsgs || []).slice(1).map(m => m.from === 'me' ? { text: m.text, align: 'flex-end', bg: '#2B373D', color: '#fff', radius: '18px 18px 4px 18px', hasLink: false, linkLabel: '', linkGo: null } : { text: m.text, align: 'flex-start', bg: '#fff', color: '#2B373D', radius: '18px 18px 18px 4px', hasLink: !!m.linkLabel, linkLabel: m.linkLabel || '', linkGo: () => { if (m.go) m.go(); } }),
+          botPanelMsgs: pageMsgs.map(m => m.from === 'me' ? { text: m.text, align: 'flex-end', bg: '#2B373D', color: '#fff', radius: '18px 18px 4px 18px', hasLink: false, linkLabel: '', linkGo: null } : { text: m.text, align: 'flex-start', bg: '#fff', color: '#2B373D', radius: '18px 18px 18px 4px', hasLink: !!m.linkLabel, linkLabel: m.linkLabel || '', linkGo: () => { if (m.go) m.go(); } }),
         };
       })(),
       chatInput: st.chatInput || '', setChatInput: (e) => this.setState({ chatInput: e.target.value }),
