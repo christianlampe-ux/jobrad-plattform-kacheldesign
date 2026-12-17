@@ -4,6 +4,10 @@ Klickbarer UX/UI-Prototyp der JobRad-Leasingstrecke für Mitarbeitende, mobil un
 Entstanden im Claude-Projekt „fast-lane_extended“. Verlauf und Entscheidungen: siehe `HANDOFF.md`.
 
 ## Arbeitsweise (bitte einhalten)
+- **Zu Beginn jeder Sitzung:** `git pull`, dann `HANDOFF.md` lesen (vor allem die letzten Abschnitte) – dort steht der aktuelle Stand und alle Entscheidungen.
+- **„stopp“** vom Nutzer heißt: sofort aufhören, nichts weiter ändern.
+- Keine Großbuchstaben-Texte (kein uppercase). Keine Hinweis-Banner/Notifications auf Detailseiten.
+- Vorschläge erst als Bild/Mockup zeigen, wenn der Nutzer Varianten sehen will; umsetzen erst nach Freigabe.
 - **Antworten auf Deutsch, kurz.** Immer sagen, ob eine Änderung visuell geprüft wurde (Screenshot) oder nicht.
 - **Bei Unklarheiten fragen, nicht raten.** Lieber eine kurze Rückfrage mit Optionen als eine falsche Interpretation.
 - Kleine, gezielte Änderungen. Nach jeder Änderung: Logik-Check, Build, Screenshot, Commit, Push.
@@ -50,7 +54,7 @@ Oben rechts „State“ bzw. kleine Demo-Buttons („freigeben“, „ablehnen�
 ## Marke & Gestaltung
 - Farben: Anthrazit `#2B373D`, Pink `#FFBCDF`, Maigrün `#B0E572`, Gelb `#FFFA65`.
   JobRad-Schwarz für Buttons/Icons `#1f2a2f`. Seitenhintergrund überall `#F2F1EE`. Die Desktop-Seitenleiste bleibt **weiß**; nur der aktive Unterpunkt unter „Dein Leasing“ hat `#F2F1EE`. Fehler/Abgelehnt `#db0a0a`.
-- Kacheln: Freigabe = Maigrün, Warenkorb = Gelb, Zusatzleistungen = Anthrazit, Leasingvertrag = Pink.
+- Kacheln/Heros der Detailseiten: einheitlich Pink-Fläche `#F7DBE8` (die vier Kachelfarben gibt es nicht mehr); erledigt = helles Maigrün.
 - **Buttons:** schwarze Pills (`#1f2a2f`, weiße Schrift, `border-radius:999px`). Gelb `#FFFA65` nur für CTAs auf dunklem Grund.
   **Keine grünen Buttons. Buttons nie volle Breite.**
 - **Badges** eckig (`border-radius:2px`), damit sie sich klar von Buttons unterscheiden.

@@ -252,5 +252,28 @@ Bankverbindung nicht nötig (Gehaltsumwandlung).
   Schloss-Nachweis, Daten; nach Ablehnung zusätzlich „Was muss ich bei der erneuten Anfrage beachten?“).
   Mobil: Bot-Symbol im Kopf des Formulars öffnet den Assistenten darüber, Eingaben bleiben erhalten.
   Tooltips haben „Mehr dazu fragen“ → öffnet den Assistenten mit der passenden Frage.
-- Status „In Prüfung“: gelbes Badge in Seitenleiste und Übersicht (Variante D). Badge-Farbsystem 2
+- Status „In Prüfung“: Badge in der Seitenleiste schwarz mit weißer Schrift (ohne Uhr), auf der Übersicht neben „Freigabe wird geprüft“ noch gelb (Variante D). Badge-Farbsystem 2
   (weiß + farbiges Symbol) wurde gebaut, aber auf Wunsch nicht übernommen.
+
+## 14. Weitere Änderungen (17.12., nachmittags)
+- **Angebote:** Wählt man ein Angebot, solange die Freigabe fehlt, erscheint unten in der Card ein rosa Hinweis
+  „Du brauchst noch deine Freigabe“ + schwarzer Button „Freigabe anfragen“ (→ Freigabe-Seite). Text je Händlertyp
+  (Fachhändler: mitnehmen / Online: bestellen). Abgelehnt: „Freigabe erneut anfragen“. In Prüfung: nur Text, kein Button.
+  Erteilt: kein Hinweis. Offene Frage: auch in der Detailansicht „Angebot ansehen“?
+- **Startseite (öffentlich):** Hero-Foto niedriger (Desktop max. 340 px, mobil 190 px). Neues Foto (Radfahrerin
+  im Vordergrund mittig zugeschnitten) im eigenen Slot `hero-photo-kd` – der alte Slot `hero-photo` bleibt für v3 unverändert.
+- **Leasing-Assistent am Desktop einklappbar:** Button »» im Kopf; eingeklappt erscheint der runde Bot-Button
+  unten rechts (klappt wieder auf). Bleibt beim Seitenwechsel eingeklappt. „Mehr dazu fragen“ in Tooltips und das
+  Bot-Symbol im Formular klappen ihn automatisch auf. Zustand `botCollapsed`.
+- **Freigabe-Formular:** Fortschrittsbalken (Segmente) entfernt.
+- **„Zurück“** im Hero ohne Kreis, nur Pfeil + Wort.
+- **Rate (Variante E):** Die dunkle Raten-Leiste unter dem Hero ist weg. Stattdessen eine ruhige Textzeile im Hero
+  (alle vier Detailseiten und dunkler Hero auf „Dein Leasing“, Desktop + mobil), Werte aus `rl` in `renderVals()`:
+  - nichts berechnet: „Deine Rate ist noch nicht berechnet. Wähle ein Angebot oder rechne mit dem JobRad®-Rechner“
+  - aus dem Rechner: „Deine Rate: ca. X € netto bzw. Y € brutto im Monat“ / „Aus deinem Rechner, Beispiel mit … € Radpreis · Angaben ändern“
+  - Angebot gewählt: dito / „Berechnet mit deinem Angebot „…“ · So setzt sich die Rate zusammen“
+  Mobile Raten-Leiste über der Tab-Bar gibt es im Leasing nicht mehr (nur noch im Warenkorb).
+- **Verworfen:** Vorschläge „Detailseiten vereinfachen“ (flacher Hero, weniger Inhalte) – nicht umsetzen.
+- **Prozessdarstellung (in Arbeit):** Bilder zu User-Flow, Zustandsdiagramm, Swimlanes, Sequenzdiagramm,
+  Service Blueprint und Zustandstabelle wurden gezeigt. Offen: welche Darstellung ausarbeiten, und ob als
+  draw.io/Gliffy/Whiteboard in Confluence (Atlassian-Verbindung besteht im Claude-Chat).
