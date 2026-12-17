@@ -240,8 +240,10 @@ Bankverbindung nicht nötig (Gehaltsumwandlung).
 ## 13. Leasing-Assistent statt FAQs (17.12.)
 - Desktop (ab 992 px): auf allen vier Detailseiten rechts ein dauerhaft offenes Seitenpanel „Leasing-Assistent“
   mit Begrüßung je Seite und 4 typischen Fragen + „Mit Mensch sprechen“. Der runde Hilfe-Button entfällt dort.
-- Mobil/Tablet: auf der Freigabe-Seite statt der FAQ-Liste ein Kasten „Noch Fragen zur Freigabe?“ mit 2 Fragen
-  und Eingabefeld. Antippen öffnet den Chat als Sheet mit geprüfter Antwort + Link zum nächsten Schritt.
+- Mobil/Tablet: kein Fragekasten auf den Seiten (verworfen: am Seitenende bei langen Seiten sinnlos, nur auf
+  Freigabe uneinheitlich). Der Bot-Button öffnet auf den Detailseiten direkt den Assistenten als Sheet mit
+  Begrüßung und den Fragen des jeweiligen Bereichs; Antwort mit Link zum nächsten Schritt.
+- Bei jedem Wechsel zwischen den Bereichen startet der Assistent leer mit den Fragen des neuen Bereichs.
 - Antworten sind kuratiert (`botKB()`), je Seite und Freigabe-Status (offen, in Prüfung, erteilt, abgelehnt).
   Freie Fragen laufen über die alte Stichwort-Logik, sonst Verweis aufs Service-Team.
 - Verworfen/zur Wahl gestanden: festes Eingabefeld unten (mobil, kostet ~110 px), beschrifteter Button mit Hinweis-Blase.

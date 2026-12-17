@@ -2763,7 +2763,7 @@ In der Übersicht findest du jederzeit alle Infos zu deinem Fahrrad und deinen g
   </div>
 </sc-if>
 <sc-if value="{{ fabShow }}">
-  <button onClick="{{ toggleHelpMenu }}" aria-haspopup="menu" aria-expanded="{{ helpMenuOpen }}" aria-label="Hilfe öffnen" style="position:fixed;right:16px;bottom:{{ fabBottom }}px;z-index:65;width:48px;height:48px;border-radius:999px;border:none;background:#2B373D;color:#fff;box-shadow:0 6px 18px rgba(43,55,61,0.30);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#3a4b53"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"></rect><path d="M12 4v4"></path><circle cx="12" cy="3.5" r="1.2"></circle><circle cx="9" cy="13.5" r="1.4" fill="currentColor"></circle><circle cx="15" cy="13.5" r="1.4" fill="currentColor"></circle><path d="M9.5 17h5"></path><path d="M2 13v3M22 13v3"></path></svg></button>
+  <button onClick="{{ fabClick }}" aria-haspopup="{{ fabPopup }}" aria-expanded="{{ helpMenuOpen }}" aria-label="{{ fabLabel }}" style="position:fixed;right:16px;bottom:{{ fabBottom }}px;z-index:65;width:48px;height:48px;border-radius:999px;border:none;background:#2B373D;color:#fff;box-shadow:0 6px 18px rgba(43,55,61,0.30);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#3a4b53"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"></rect><path d="M12 4v4"></path><circle cx="12" cy="3.5" r="1.2"></circle><circle cx="9" cy="13.5" r="1.4" fill="currentColor"></circle><circle cx="15" cy="13.5" r="1.4" fill="currentColor"></circle><path d="M9.5 17h5"></path><path d="M2 13v3M22 13v3"></path></svg></button>
 </sc-if>
 <sc-if value="{{ helpMenuOpen }}">
   <div style="position:fixed;inset:0;z-index:64" onClick="{{ closeHelpMenu }}"></div>
@@ -2782,15 +2782,16 @@ In der Übersicht findest du jederzeit alle Infos zu deinem Fahrrad und deinen g
         <button onClick="{{ closeChat }}" aria-label="Chat schließen" style="width:44px;height:44px;border:none;background:#f2f4f5;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
       </div>
       <div ref="{{ chatRef }}" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f7f9fa">
+        <sc-if value="{{ botSheetCtx }}"><div style="align-self:flex-start;max-width:88%;padding:10px 14px;border-radius:18px 18px 18px 4px;background:#fff;color:#2B373D;font:400 14px/1.45 Calmetta">Hi {{ botFirstName }}! Du bist gerade bei <b style="font-weight:600">{{ botCtxLabel }}</b>. Das fragen viele an dieser Stelle:</div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><sc-for list="{{ botQs }}" as="bq" hint-placeholder-count="4"><button onClick="{{ bq.ask }}" style="min-height:36px;border:1.5px solid #d0dade;background:#fff;border-radius:999px;padding:6px 12px;font:500 14px/1.3 Calmetta;color:#2B373D;cursor:pointer;text-align:left" style-hover="background:#f2f4f5;border-color:#2B373D">{{ bq.q }}</button></sc-for></div></sc-if>
         <sc-for list="{{ chatMsgs }}" as="cm" hint-placeholder-count="2">
           <div style="display:flex;justify-content: {{ cm.align }}"><div style="max-width:82%;padding:10px 14px;border-radius: {{ cm.radius }};background: {{ cm.bg }};color: {{ cm.color }};font:400 14px/1.45 Calmetta;white-space:pre-line">{{ cm.text }}<sc-if value="{{ cm.hasLink }}"><button onClick="{{ cm.linkGo }}" style="display:block;margin-top:8px;border:none;background:none;padding:0;font:600 14px Calmetta;color:#2B373D;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left">{{ cm.linkLabel }}</button></sc-if></div></div>
         </sc-for>
       </div>
-      <div style="flex:none;padding:10px 12px 0;display:flex;gap:8px;overflow-x:auto">
+      <sc-if value="{{ botSheetNoCtx }}"><div style="flex:none;padding:10px 12px 0;display:flex;gap:8px;overflow-x:auto">
         <sc-for list="{{ chatChips }}" as="ch" hint-placeholder-count="4">
           <button onClick="{{ ch.ask }}" style="flex:none;min-height:36px;border:1.5px solid #d0dade;background:#fff;border-radius:999px;padding:0 12px;font:500 13px Calmetta;color:#2B373D;cursor:pointer;white-space:nowrap" style-hover="background:#f2f4f5">{{ ch.q }}</button>
         </sc-for>
-      </div>
+      </div></sc-if>
       <div style="flex:none;display:flex;gap:8px;padding:10px 12px 18px">
         <input type="text" value="{{ chatInput }}" onChange="{{ setChatInput }}" onKeyDown="{{ chatKey }}" placeholder="Frag mich etwas zum Leasing …" aria-label="Nachricht" style="flex:1;min-width:0;height:48px;border:1.5px solid #d0dade;border-radius:24px;padding:0 16px;font:400 16px Calmetta;color:#2B373D;outline:none">
         <button onClick="{{ sendChat }}" aria-label="Senden" style="width:48px;height:48px;border:none;border-radius:999px;background:#1f2a2f;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
@@ -4615,11 +4616,11 @@ class Component extends DCLogic {
       fabShow: !(!isMobile && !isTablet && area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') && !!st.loggedIn && !st.toast && !st.chatOpen && !st.stepListOpen && !st.showState && area !== 'ag' && area !== 'haendlerportal', fabBottom: tabBar ? 84 + (rateBarShow ? 48 : 0) : (rateBarShow ? 74 : (isMobile ? 18 : 24)), helpMenuBottom: ((tabBar ? 84 + (rateBarShow ? 48 : 0) : (rateBarShow ? 74 : (isMobile ? 18 : 24)))) + 58,
       chatOpen: !!st.chatOpen, chatRef: (() => { const n = (st.chatMsgs || []).length; if (this._chatRefN !== n) { this._chatRefN = n; this._chatRef = (el) => { if (el) setTimeout(() => { el.scrollTop = el.scrollHeight; }, 0); }; } return this._chatRef; })(),
       openChat: () => this.setState({ chatOpen: true }),
-      helpMenuOpen: !!st.helpMenuOpen, toggleHelpMenu: () => this.setState({ helpMenuOpen: !this.state.helpMenuOpen }), closeHelpMenu: () => this.setState({ helpMenuOpen: false }),
+      fabClick: () => { if (area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') this.setState({ chatOpen: true, helpMenuOpen: false }); else this.setState({ helpMenuOpen: !this.state.helpMenuOpen }); }, fabPopup: (area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') ? 'dialog' : 'menu', fabLabel: (area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') ? 'Leasing-Assistent öffnen' : 'Hilfe öffnen', helpMenuOpen: !!st.helpMenuOpen, toggleHelpMenu: () => this.setState({ helpMenuOpen: !this.state.helpMenuOpen }), closeHelpMenu: () => this.setState({ helpMenuOpen: false }),
       helpMenuChat: () => this.setState({ helpMenuOpen: false, chatOpen: true }), helpMenuCenter: () => { this.setState({ helpMenuOpen: false }); this.goHelp(); }, closeChat: () => this.setState({ chatOpen: false }),
       chatBackdrop: isMobile ? 'rgba(17,23,26,0.45)' : 'transparent', chatAlign: isMobile ? 'stretch' : 'flex-end', chatOuterPad: isMobile ? '0' : '0 24px 24px 0',
       chatW: isMobile ? '100%' : '380px', chatH: isMobile ? '78%' : '560px', chatRadius: isMobile ? '22px 22px 0 0' : '20px',
-      chatMsgs: (st.chatMsgs || []).filter((m, i) => i === 0 || (i >= (this._botEnterIdx || 1) && (m.page || null) === ((area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') ? step : null))).map(m => m.from === 'me' ? { text: m.text, align: 'flex-end', bg: '#2B373D', color: '#fff', radius: '18px 18px 4px 18px', hasLink: false, linkLabel: '', linkGo: null } : { text: m.text, align: 'flex-start', bg: '#fff', color: '#2B373D', radius: '18px 18px 18px 4px', hasLink: !!m.linkLabel, linkLabel: m.linkLabel || '', linkGo: () => { this.setState({ chatOpen: false }); if (m.go) m.go(); } }),
+      chatMsgs: (st.chatMsgs || []).filter((m, i) => (i === 0 && !((area === 'leasing' && sec === 'antrag' && step !== 'uebersicht'))) || (i >= (this._botEnterIdx || 1) && (m.page || null) === ((area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') ? step : null))).map(m => m.from === 'me' ? { text: m.text, align: 'flex-end', bg: '#2B373D', color: '#fff', radius: '18px 18px 4px 18px', hasLink: false, linkLabel: '', linkGo: null } : { text: m.text, align: 'flex-start', bg: '#fff', color: '#2B373D', radius: '18px 18px 18px 4px', hasLink: !!m.linkLabel, linkLabel: m.linkLabel || '', linkGo: () => { this.setState({ chatOpen: false }); if (m.go) m.go(); } }),
       ...(() => {
         const openL = checkItems.filter(x => !x.done).map(x => x.label);
         const page = (area === 'leasing' && sec === 'antrag' && step !== 'uebersicht') ? step : null;
@@ -4636,7 +4637,7 @@ class Component extends DCLogic {
         const send = () => { const v = (this.state.chatInput || '').trim(); if (!v) return; this.chatAsk(v, openL); if (!botPanelShow) this.setState({ chatOpen: true }); };
         return {
           chatChips: ctxChips.map(q => ({ q, ask: ask(q) })),
-          botPanelShow, botCardShow: !botPanelShow && page === 'freigabe',
+          botPanelShow, botCardShow: false, botSheetCtx: !!page, botSheetNoCtx: !page,
           botCtxLabel: page ? labels[page][0] : '', botCtxAbout: page ? labels[page][1] : '',
           botFirstName: ((st.user && st.user.first) || 'Lena'),
           botQs: [...kb.list, kb.human].map(x => ({ q: x.q, ask: ask(x.q) })),
