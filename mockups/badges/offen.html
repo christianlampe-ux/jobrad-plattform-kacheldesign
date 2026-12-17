@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Badge „Offen“ passend zu „Erledigt“ – Vorschläge</title>
+<style>
+  @font-face{font-family:"Calmetta";font-weight:300;src:url(../tooltips/fira-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Calmetta";font-weight:400;src:url(../tooltips/fira-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Calmetta";font-weight:600;src:url(../tooltips/fira-sans-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"Calmetta";font-weight:700;src:url(../tooltips/fira-sans-latin-700-normal.woff2) format("woff2")}
+  *{box-sizing:border-box}
+  body{margin:0;background:#F2F1EE;color:#2B373D;font:400 15px/1.45 Calmetta,system-ui,sans-serif}
+  header{padding:28px 32px 6px}
+  h1{font:700 26px/1.2 Calmetta;margin:0 0 6px}
+  header p{margin:0;color:#57737e;max-width:860px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:30px;padding:22px 32px 30px}
+  .v h2{font:700 17px/1.3 Calmetta;margin:0 0 4px}
+  .v .sub{margin:0 0 10px;color:#57737e;font-size:13.5px;min-height:40px}
+  .set{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .tile{padding:14px 12px 16px;display:flex;flex-direction:column;gap:10px;min-height:96px}
+  .pink{background:#F7DBE8}.green{background:#D9ECBF}
+  .tile small{font:400 11px Calmetta;color:#57737e}
+  .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:2px;font:400 13px Calmetta;white-space:nowrap}
+  .plain{padding:5px 11px}
+  .dot{width:16px;height:16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box}
+  .now{outline:2px dashed #db0a0a;outline-offset:6px}
+  footer{padding:0 32px 40px;color:#57737e;font-size:13px;max-width:900px}
+</style>
+</head>
+<body>
+<header>
+  <h1>„Offen“ passend zu „Erledigt“: Vorschläge</h1>
+  <p>Jede Zeile zeigt den ganzen Satz Status-Badges auf seiner echten Fläche: Offen (rosa), In Prüfung (rosa, gelb), Abgelehnt (rosa) und Erledigt (grün, anthrazit mit grünem Haken, gerade umgesetzt). Gesucht ist ein „Offen“, das zur Form von „Erledigt“ passt.</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>Mein Favorit ist B: Es hat genau die Form von „Erledigt“ (dunkler Kasten, Kreis links). Nur der Kreis ist leer, so liest man „noch nicht fertig“ sofort. Damit gibt es zwei feste Paare: Offen ↔ Erledigt (gleiche Form, leer/gefüllt) und In Prüfung als Signal in Gelb.</footer>
+
+<script>
+const ok = (bg) => `<span class="dot" style="background:#B0E572"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1f2a2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>`;
+const X = `<span class="badge" style="background:#db0a0a;color:#fff"><span class="dot" style="background:#fff"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#db0a0a" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Abgelehnt</span>`;
+const PRUEF = `<span class="badge plain" style="background:#FFFA65;color:#1f2a2f">In Prüfung</span>`;
+const DONE = `<span class="badge" style="background:#2B373D;color:#fff">${ok()}Erledigt</span>`;
+
+const variants = [
+  { t:'Heute', s:'Weiß, leerer Kreis mit dunklem Rand. Liest sich gut, aber sieht aus wie aus einem anderen System als das dunkle „Erledigt“.', now:true,
+    open:`<span class="badge" style="background:#fff;color:#1f2a2f"><span class="dot" style="border:1.5px solid #1f2a2f"></span>Offen</span>` },
+  { t:'A · Weiß mit dunklem Rand', s:'Wie heute, aber mit 1,5 px Anthrazit-Rahmen um das ganze Badge. Bezieht sich auf die Farbe von „Erledigt“, bleibt aber hell.',
+    open:`<span class="badge" style="background:#fff;color:#1f2a2f;box-shadow:inset 0 0 0 1.5px #2B373D"><span class="dot" style="border:1.5px solid #1f2a2f"></span>Offen</span>` },
+  { t:'B · Anthrazit mit leerem Kreis', s:'Exakt die Form von „Erledigt“, nur der Kreis ist leer (weißer Ring). Offen und Erledigt sind ein Paar: leer → gefüllt.',
+    open:`<span class="badge" style="background:#2B373D;color:#fff"><span class="dot" style="border:1.5px solid #fff"></span>Offen</span>` },
+  { t:'C · Anthrazit-Umriss', s:'Transparent mit dunklem Rahmen und dunklem Text, leerer Kreis. Gleiche Form, aber leichter – „noch nicht ausgefüllt“.',
+    open:`<span class="badge" style="background:transparent;color:#1f2a2f;box-shadow:inset 0 0 0 1.5px #2B373D"><span class="dot" style="border:1.5px solid #1f2a2f"></span>Offen</span>` },
+  { t:'D · Anthrazit, Kreis gestrichelt', s:'Wie B, aber der Kreis ist gestrichelt – derselbe Kreis wie bei „Rad wird bestellt“ in der Card. Betont „kommt noch“.',
+    open:`<span class="badge" style="background:#2B373D;color:#fff"><span class="dot" style="border:1.5px dashed #fff"></span>Offen</span>` },
+  { t:'E · Ohne Badge', s:'„Offen“ bekommt kein Badge mehr. Die rosa Fläche und der leere Kreis in der Aufgabe sagen es schon. Nur Abweichungen (In Prüfung, Abgelehnt, Erledigt) werden markiert.',
+    open:`<span style="font:400 12px Calmetta;color:#57737e">(kein Badge)</span>` },
+];
+
+const g = document.getElementById('grid');
+variants.forEach(v => {
+  const d = document.createElement('div'); d.className='v';
+  d.innerHTML = `<h2>${v.t}</h2><p class="sub">${v.s}</p>
+   <div class="set ${v.now?'now':''}">
+     <div class="tile pink"><small>Offen</small>${v.open}</div>
+     <div class="tile pink"><small>In Prüfung</small>${PRUEF}</div>
+     <div class="tile pink"><small>Abgelehnt</small>${X}</div>
+     <div class="tile green"><small>Erledigt</small>${DONE}</div>
+   </div>`;
+  g.appendChild(d);
+});
+</script>
+</body>
+</html>

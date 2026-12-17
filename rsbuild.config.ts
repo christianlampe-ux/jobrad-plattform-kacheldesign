@@ -32,6 +32,7 @@ export default defineConfig({
 			{ from: ".image-slots.state.json" }, // Fotos der Bild-Slots (z. B. Startseite)
 			{ from: "vendor", to: "vendor" },
 			{ from: "assets", to: "assets" },
+			{ from: "mockups", to: "mockups" }, // Prozess-Grafiken und Mockups (z. B. mockups/prozess/H-standalone.html)
 		],
 	},
 });

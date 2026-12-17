@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Badge „Erledigt“ auf grünem Grund – Vorschläge</title>
+<style>
+  @font-face{font-family:"Calmetta";font-weight:300;src:url(../tooltips/fira-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Calmetta";font-weight:400;src:url(../tooltips/fira-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Calmetta";font-weight:600;src:url(../tooltips/fira-sans-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"Calmetta";font-weight:700;src:url(../tooltips/fira-sans-latin-700-normal.woff2) format("woff2")}
+  *{box-sizing:border-box}
+  body{margin:0;background:#F2F1EE;color:#2B373D;font:400 15px/1.45 Calmetta,system-ui,sans-serif}
+  header{padding:28px 32px 8px}
+  h1{font:700 26px/1.2 Calmetta;margin:0 0 6px}
+  header p{margin:0;color:#57737e;max-width:820px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:28px;padding:24px 32px 40px}
+  .v h2{font:700 17px/1.3 Calmetta;margin:0 0 4px}
+  .v .sub{margin:0 0 10px;color:#57737e;font-size:13.5px;min-height:40px}
+  .hero{background:#D9ECBF;padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px}
+  .hero.pink{background:#F7DBE8}
+  .back{font:500 15px Calmetta;display:flex;align-items:center;gap:8px}
+  .title{font:300 34px/1.2 Calmetta}
+  .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:2px;font:400 13px Calmetta;white-space:nowrap}
+  .dot{width:16px;height:16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .row{display:flex;gap:10px;margin-top:10px}
+  .row .hero{flex:1;padding:14px 16px}
+  .row .title{font-size:20px}
+  .mini{font-size:11.5px;color:#57737e;margin:6px 0 0}
+  .now{outline:2px dashed #db0a0a;outline-offset:6px}
+  footer{padding:0 32px 40px;color:#57737e;font-size:13px;max-width:900px}
+</style>
+</head>
+<body>
+<header>
+  <h1>„Erledigt“-Badge auf grünem Hero: fünf Vorschläge</h1>
+  <p>Oben jeweils die grüne Fläche einer erledigten Detailseite (#D9ECBF), darunter klein im Vergleich mit „Offen“ (rosa) und „In Prüfung“, damit das System zusammenpasst.</p>
+</header>
+
+<div class="grid">
+
+<!-- Heute -->
+<div class="v">
+  <h2>Heute</h2>
+  <p class="sub">Helles Maigrün (#C8ED9C) auf hellem Grün: zu wenig Kontrast, das Badge verschwindet fast.</p>
+  <div class="hero now"><span class="back">← Zurück</span><span class="title">Angebote</span>
+    <span class="badge" style="background:#C8ED9C;color:#1f2a2f"><span class="dot" style="background:#1f2a2f"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#C8ED9C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Erledigt</span></div>
+</div>
+
+<!-- A -->
+<div class="v">
+  <h2>A · Weiß mit grünem Haken</h2>
+  <p class="sub">Weißes Badge wie „Offen“, nur mit vollem Maigrün-Kreis. Hebt sich auf jedem Grund ab, Grün bleibt als Bedeutung erhalten.</p>
+  <div class="hero"><span class="back">← Zurück</span><span class="title">Angebote</span>
+    <span class="badge" style="background:#fff;color:#1f2a2f"><span class="dot" style="background:#B0E572"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1f2a2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Erledigt</span></div>
+  <div class="row">
+    <div class="hero pink"><span class="title">Freigabe</span><span class="badge" style="background:#fff;color:#1f2a2f"><span class="dot" style="border:1.5px solid #1f2a2f"></span>Offen</span></div>
+    <div class="hero pink"><span class="title">Freigabe</span><span class="badge" style="background:#2B373D;color:#fff"><span class="dot" style="background:#fff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v7.5l5 3"/></svg></span>In Prüfung</span></div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="v">
+  <h2>B · Anthrazit mit grünem Haken</h2>
+  <p class="sub">Gleiche Form wie „In Prüfung“, nur Haken statt Uhr. Stärkster Kontrast; alle Status-Badges sind dann dunkel bis auf „Offen“.</p>
+  <div class="hero"><span class="back">← Zurück</span><span class="title">Angebote</span>
+    <span class="badge" style="background:#2B373D;color:#fff"><span class="dot" style="background:#B0E572"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1f2a2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Erledigt</span></div>
+  <div class="row">
+    <div class="hero pink"><span class="title">Freigabe</span><span class="badge" style="background:#fff;color:#1f2a2f"><span class="dot" style="border:1.5px solid #1f2a2f"></span>Offen</span></div>
+    <div class="hero pink"><span class="title">Freigabe</span><span class="badge" style="background:#2B373D;color:#fff"><span class="dot" style="background:#fff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2B373D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v7.5l5 3"/></svg></span>In Prüfung</span></div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="v">
+  <h2>C · Volles Maigrün mit dunklem Rahmen</h2>
+  <p class="sub">Bleibt grün, aber kräftiger (#B0E572) und mit 1 px Anthrazit-Rahmen. Kleinster Eingriff, Kontrast nur mittel.</p>
+  <div class="hero"><span class="back">← Zurück</span><span class="title">Angebote</span>
+    <span class="badge" style="background:#B0E572;color:#1f2a2f;border:1px solid #1f2a2f"><span class="dot" style="background:#1f2a2f"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#B0E572" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Erledigt</span></div>
+</div>
+
+<!-- D -->
+<div class="v">
+  <h2>D · Ohne Fläche, nur Haken und Text</h2>
+  <p class="sub">Kein Badge-Kasten, nur ein großer Haken-Kreis und „Erledigt“ in fetter Schrift. Die grüne Fläche selbst ist schon das Signal.</p>
+  <div class="hero"><span class="back">← Zurück</span><span class="title">Angebote</span>
+    <span class="badge" style="padding:0;gap:8px;font:600 14px Calmetta;color:#1f2a2f"><span class="dot" style="width:22px;height:22px;background:#1f2a2f"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B0E572" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Erledigt</span></div>
+</div>
+
+<!-- E -->
+<div class="v">
+  <h2>E · Hero-Fläche kräftiger statt Badge ändern</h2>
+  <p class="sub">Badge bleibt wie heute, aber die erledigte Fläche wird volles Maigrün (#B0E572). Dann trägt das helle Badge wieder. Ändert aber Farben auf allen erledigten Seiten.</p>
+  <div class="hero" style="background:#B0E572"><span class="back">← Zurück</span><span class="title">Angebote</span>
+    <span class="badge" style="background:#fff;color:#1f2a2f"><span class="dot" style="background:#1f2a2f"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#B0E572" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Erledigt</span></div>
+</div>
+
+</div>
+<footer>Mein Favorit ist A: Es nutzt die vorhandene Form von „Offen“, bleibt hell und ruhig, und der grüne Kreis zeigt sofort „fertig“. B wäre die konsequenteste Lösung, wenn alle Status gleich stark sein sollen.</footer>
+</body>
+</html>
